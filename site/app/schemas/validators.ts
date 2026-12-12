@@ -1,3 +1,4 @@
+import { maxQuadOutside } from "../lib/perspective.ts";
 import type { ManualQuads } from "./index";
 
 type ManualQuad = ManualQuads[string];
@@ -114,11 +115,13 @@ export function validateManualQuadForImage(
     throw new SchemaValidationError(`${filename}: image dimensions must be finite non-negative numbers`);
   }
   const quad = validateQuad(value, `manual quad for ${filename}`);
+  const marginX = maxQuadOutside(width);
+  const marginY = maxQuadOutside(height);
   quad.forEach(([x, y], index) => {
-    if (x < 0 || x > width || y < 0 || y > height) {
+    if (x < -marginX || x > width + marginX || y < -marginY || y > height + marginY) {
       throw new SchemaValidationError(
         `manual quad for ${filename} corner ${index + 1}: point [${x}, ${y}] is outside `
-          + `image bounds 0 <= x <= ${width}, 0 <= y <= ${height}`,
+          + `extended image bounds ${-marginX} <= x <= ${width + marginX}, ${-marginY} <= y <= ${height + marginY}`,
       );
     }
   });

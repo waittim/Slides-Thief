@@ -12,6 +12,8 @@ from typing import Any
 import jsonschema
 import numpy as np
 
+from .geometry import max_quad_outside
+
 ManualQuad = list[list[float]]
 ManualQuads = dict[str, ManualQuad]
 
@@ -144,14 +146,17 @@ def validate_manual_quad_for_image(
     """Validate order, geometry, and image bounds for one manual quad."""
 
     width, height = image_size
+    margin_x = max_quad_outside(width)
+    margin_y = max_quad_outside(height)
     points = np.asarray(quad, dtype=np.float64)
     prefix = f"manual quad for {filename!r}"
 
     for corner_index, (x, y) in enumerate(points, 1):
-        if not (0 <= x <= width and 0 <= y <= height):
+        if not (-margin_x <= x <= width + margin_x and -margin_y <= y <= height + margin_y):
             raise ContractValidationError(
-                f"{prefix} corner {corner_index} is outside image bounds "
-                f"(x={x:g}, y={y:g}; expected 0 <= x <= {width} and 0 <= y <= {height})"
+                f"{prefix} corner {corner_index} is outside image bounds including the allowed margin "
+                f"(x={x:g}, y={y:g}; expected {-margin_x} <= x <= {width + margin_x} "
+                f"and {-margin_y} <= y <= {height + margin_y})"
             )
 
     canonical = _order_quad(points)

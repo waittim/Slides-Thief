@@ -153,17 +153,13 @@ export function quadHandlePositions(quad: Quad, padX: number, padY: number, scal
   }));
 }
 
-export const QUAD_OUTSIDE_RATIO = 0.3;
-
-export function maxQuadOutside(size: number) {
-  return Math.round(size * QUAD_OUTSIDE_RATIO);
-}
-
-export function clampQuadCoordinate(value: number, size: number, maxOutside: number) {
-  return Math.max(-maxOutside, Math.min(size + maxOutside, value));
-}
-
-export { extrapolateCorner, type ExtrapolateCornerOptions } from "./perspective.ts";
+export {
+  clampQuadCoordinate,
+  extrapolateCorner,
+  maxQuadOutside,
+  QUAD_OUTSIDE_RATIO,
+  type ExtrapolateCornerOptions,
+} from "./perspective.ts";
 
 export { adaptQuadToDimensions, applyQuadToSlide } from "./slide-transitions.ts";
 

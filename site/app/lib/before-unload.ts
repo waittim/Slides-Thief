@@ -1,3 +1,5 @@
+import type { ExportArtifact, ExportFormat } from "./types";
+
 export interface ShouldWarnOnUnloadParams {
   slideCount: number;
   isBusy: boolean;
@@ -27,19 +29,13 @@ export function shouldWarnOnUnload({
   return !hasExported;
 }
 
-/**
- * Checks if there is a fresh, non-stale export artifact (PDF or JPG).
- */
-export function hasFreshExport(exportArtifacts?: {
-  pdf?: { isStale?: boolean };
-  jpg?: { isStale?: boolean };
-}): boolean {
-  if (!exportArtifacts) {
-    return false;
-  }
-  return Boolean(
-    (exportArtifacts.pdf && !exportArtifacts.pdf.isStale) ||
-      (exportArtifacts.jpg && !exportArtifacts.jpg.isStale),
+/** A partial export leaves the skipped photos unsaved. */
+export function hasFreshExport(
+  exportArtifacts: Partial<Record<ExportFormat, Pick<ExportArtifact, "isStale" | "pageCount">>> | undefined,
+  slideCount: number,
+): boolean {
+  return [exportArtifacts?.pdf, exportArtifacts?.jpg].some(
+    (artifact) => artifact && !artifact.isStale && artifact.pageCount === slideCount,
   );
 }
 

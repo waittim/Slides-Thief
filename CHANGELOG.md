@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.4] - 2026-12-12
+
+### Fixed
+
+- PDF and JPG exports now ask before skipping photos that are waiting for correction or failed to load. You can straighten pending photos separately. Partial exports keep the unsaved-work warning active, and export statistics count only the pages produced.
+- HEIC and HEIF conversions in the CLI now use the source path and file contents to identify cached JPEGs. Reusing a work directory across batches no longer mixes up identically named photos. `--clean-converted` only removes conversions used by the current batch.
+- The web editor, batch corner adjustments, corner JSON files, and CLI review page now preserve corners up to 30% beyond each photo edge.
+- The web app keeps original filenames after HEIC and HEIF conversion. Photos such as `IMG_001.HEIC` and `IMG_001.jpg` retain separate corner entries. The web app and CLI still read unambiguous legacy names and flag conflicting matches.
+
+### Security
+
+- Updated Next.js and its ESLint configuration from 16.4.3 to 16.4.6 to address dependency audit findings.
+
 ## [3.1.3] - 2026-11-06
 
 ### Fixed
@@ -292,7 +305,8 @@ Initial public line of Slides Thief (CLI + browser-local web app). Remained at
 - Local usage shifted toward the CLI for advanced batch work; browser app became the primary interactive surface.
 - Project packaging moved to `pyproject.toml` / `src` layout.
 
-[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.1.3...HEAD
+[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.1.4...HEAD
+[3.1.4]: https://github.com/waittim/Slides-Thief/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/waittim/Slides-Thief/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/waittim/Slides-Thief/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/waittim/Slides-Thief/compare/v3.1.0...v3.1.1

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +16,7 @@ from PIL import Image
 
 from .contracts import (
     ContractValidationError,
+    ManualQuads,
     load_manual_quads,
     validate_manual_quad_for_image,
     validate_slide_lens_report,
@@ -37,6 +38,7 @@ from .geometry import (
 )
 from .image_processing import (
     DEFAULT_IMAGE_CACHE_PIXELS,
+    HEIF_EXTENSIONS,
     SUPPORTED,
     DecodedImageCache,
     _center_stats_region,
@@ -50,6 +52,38 @@ from .image_processing import (
     warp_slide_contained,
 )
 from .report import BatchSummary, ReportSlide, SlideLensReport
+
+
+def _match_manual_quads(manual: ManualQuads, sources: list[Path]) -> ManualQuads:
+    """Resolve each corner entry once, giving original filenames priority."""
+    if not manual:
+        return {}
+    filenames = {src.name for src in sources}
+    stems: dict[str, list[str]] = defaultdict(list)
+    legacy_names: dict[str, list[str]] = defaultdict(list)
+    for src in sources:
+        stems[src.stem].append(src.name)
+        if src.suffix.lower() in HEIF_EXTENSIONS:
+            # Older web exports used the JPEG conversion name.
+            legacy_names[f"{src.stem}.jpg"].append(src.name)
+
+    matched: ManualQuads = {}
+    for key, quad in manual.items():
+        if key in filenames:
+            filename = key
+        else:
+            candidates = stems.get(key) or legacy_names.get(key)
+            if not candidates:
+                raise ContractValidationError(f"manual quads entry {key!r} does not match an input filename or stem")
+            if len(candidates) > 1:
+                raise ContractValidationError(
+                    f"manual quads entry {key!r} is ambiguous. Use the full filename of each source image."
+                )
+            filename = candidates[0]
+        if filename in matched:
+            raise ContractValidationError(f"multiple manual quads entries match {filename!r}")
+        matched[filename] = quad
+    return matched
 
 
 def process(args: argparse.Namespace) -> dict:
@@ -74,18 +108,11 @@ def process(args: argparse.Namespace) -> dict:
     overlay_dir.mkdir(parents=True, exist_ok=True)
     review_image_dir.mkdir(parents=True, exist_ok=True)
 
-    manual_quads = load_manual_quads(Path(args.manual) if args.manual else None)
     sources = list_images(input_dir)
     if not sources:
         raise SystemExit(f"No supported images found in {input_dir}")
 
-    known_manual_keys = {key for src in sources for key in (src.name, src.stem)}
-    unknown_manual_keys = sorted(set(manual_quads) - known_manual_keys)
-    if unknown_manual_keys:
-        joined = ", ".join(repr(key) for key in unknown_manual_keys)
-        raise ContractValidationError(
-            f"manual quads contains entries that do not match an input filename or stem: {joined}"
-        )
+    manual_quads = _match_manual_quads(load_manual_quads(Path(args.manual) if args.manual else None), sources)
 
     # Resolve conversions once.  The cache below is keyed by these stable
     # readable paths, so repeated processing passes do not re-run the HEIF
@@ -99,7 +126,7 @@ def process(args: argparse.Namespace) -> dict:
         review_assets: dict[Path, tuple[Path, tuple[int, int]]] = {}
         for idx, src in enumerate(sources, 1):
             with image_cache.open(readable_paths[src]) as image:
-                manual = manual_quads.get(src.name) or manual_quads.get(src.stem)
+                manual = manual_quads.get(src.name)
                 if manual is not None:
                     validate_manual_quad_for_image(
                         manual,
@@ -127,8 +154,7 @@ def process(args: argparse.Namespace) -> dict:
         batch_priors = build_batch_priors(preliminary_results)
         for src in sources:
             _, diagnostics = detections[src]
-            manual = manual_quads.get(src.name) or manual_quads.get(src.stem)
-            if manual or not batch_priors:
+            if src.name in manual_quads or not batch_priors:
                 continue
             if not (diagnostics["confidence"] < 0.72 and diagnostics["needs_review"]):
                 continue
@@ -237,7 +263,10 @@ def process(args: argparse.Namespace) -> dict:
         json.dump(report_document, fh, indent=2, ensure_ascii=False)
 
     if args.clean_converted:
-        shutil.rmtree(converted_dir, ignore_errors=True)
+        # A work directory can contain conversions for other batches.
+        for source, path in readable_paths.items():
+            if path != source:
+                path.unlink(missing_ok=True)
 
     print(f"PDF: {pdf_path}")
     print(f"Report: {report_path}")

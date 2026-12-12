@@ -6,12 +6,10 @@ import {
   trackEvent,
   type ExportArtifact,
   type ExportWorkerMessage,
-  type SlideItem,
   type WorkerErrorInput,
 } from "../lib/types";
 
 export function useExportWorker(
-  slidesRef: React.MutableRefObject<SlideItem[]>,
   exportArtifactsRef: React.MutableRefObject<{ pdf?: ExportArtifact; jpg?: ExportArtifact }>,
   setExportArtifacts: React.Dispatch<React.SetStateAction<{ pdf?: ExportArtifact; jpg?: ExportArtifact }>>,
   setExporting: (exporting: boolean) => void,
@@ -55,7 +53,7 @@ export function useExportWorker(
         const format = message.format ?? "pdf";
         const buffer = message.pdf ?? message.buffer;
         trackEvent(format === "jpg" ? "jpg_export_success" : "pdf_export_success", {
-          page_count: slidesRef.current.length,
+          page_count: message.pageCount,
         });
         const prevUrl = exportArtifactsRef.current[format]?.url;
         if (prevUrl) {
@@ -67,6 +65,7 @@ export function useExportWorker(
         const url = URL.createObjectURL(blob);
         const artifact: ExportArtifact = {
           format,
+          pageCount: message.pageCount,
           url,
           filename: message.filename,
           byteLength: buffer.byteLength,
@@ -129,7 +128,7 @@ export function useExportWorker(
       });
     exportWorkerRef.current = worker;
     return worker;
-  }, [exportArtifactsRef, isIOSRef, localeRef, setBusyText, setExportArtifacts, setExporting, setWorkerError, slidesRef]);
+  }, [exportArtifactsRef, isIOSRef, localeRef, setBusyText, setExportArtifacts, setExporting, setWorkerError]);
 
   const cancelExport = useCallback(() => {
     if (exportWorkerRef.current) {

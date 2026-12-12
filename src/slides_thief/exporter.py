@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
+from .geometry import QUAD_OUTSIDE_RATIO
 from .product_metadata import PRODUCT_METADATA
 
 
@@ -374,16 +375,20 @@ function applyLocale() {{
 applyLocale();
 
 let activeIdx = 0;
+// Keep editable points in review-image pixels, independent of canvas padding and zoom.
 let points = [];
 let img = new Image();
 let scale = 1;
+let padX = 0;
+let padY = 0;
 let dragIdx = -1;
 
 function assetQuadForItem(item) {{
-  if (item.assetQuad) return item.assetQuad;
+  if (item.customQuad) return item.customQuad;
+  if (!item.sourceQuad && item.assetQuad) return item.assetQuad.slice();
 
-  // Compatibility with review data generated before sourceQuad/assetQuad
-  // were explicit. Legacy `quad` values are source-image coordinates.
+  // Prefer source coordinates to avoid a second round of thumbnail rounding.
+  // Legacy `quad` values are also source-image coordinates.
   const sourceQuad = item.sourceQuad || item.quad;
   const sourceWidth = item.origWidth || item.assetWidth || img.width;
   const sourceHeight = item.origHeight || item.assetHeight || img.height;
@@ -453,19 +458,29 @@ function updateControls() {{
 function updateHandlePositions() {{
   handleElements.forEach((handle, idx) => {{
     const point = points[idx];
-    handle.style.left = `${{point[0]}}px`;
-    handle.style.top = `${{point[1]}}px`;
+    handle.style.left = `${{padX + point[0] * scale}}px`;
+    handle.style.top = `${{padY + point[1] * scale}}px`;
   }});
 }}
 
-function setCustomQuad() {{
-  items[activeIdx].customQuad = points.map(pt => [pt[0] / scale, pt[1] / scale]);
+function setPoint(index, x, y) {{
+  const item = items[activeIdx];
+  function clamp(value, sourceSize, assetSize) {{
+    const margin = Math.round(sourceSize * {QUAD_OUTSIDE_RATIO}) * assetSize / sourceSize;
+    return Math.max(-margin, Math.min(assetSize + margin, value));
+  }}
+  points[index] = [
+    clamp(x, item.origWidth || img.width, img.width),
+    clamp(y, item.origHeight || img.height, img.height)
+  ];
+  item.customQuad = points;
+  draw();
 }}
 
 function announceCornerPosition(index) {{
   const lang = getLocale();
   const t = translations[lang] || translations.en;
-  announce(`${{t.corner}} ${{index + 1}} ${{t.moved}}: (${{Math.round(points[index][0] / scale)}}, ${{Math.round(points[index][1] / scale)}})`);
+  announce(`${{t.corner}} ${{index + 1}} ${{t.moved}}: (${{Math.round(points[index][0])}}, ${{Math.round(points[index][1])}})`);
 }}
 
 function createCornerHandles() {{
@@ -485,7 +500,6 @@ function createCornerHandles() {{
     handles.appendChild(button);
     return button;
   }});
-  updateHandlePositions();
 }}
 
 function loadPage(idx) {{
@@ -497,14 +511,7 @@ function loadPage(idx) {{
   handleElements = [];
   img = new Image();
   img.onload = () => {{
-    const maxW = Math.min(window.innerWidth - 340, 1200);
-    const maxH = window.innerHeight - 140;
-    scale = Math.min(maxW / img.width, maxH / img.height, 1);
-    cv.width = Math.round(img.width * scale);
-    cv.height = Math.round(img.height * scale);
-
-    const assetQuad = item.customQuad || assetQuadForItem(item);
-    points = assetQuad.map(pt => [pt[0] * scale, pt[1] * scale]);
+    points = assetQuadForItem(item);
     createCornerHandles();
     draw();
   }};
@@ -528,11 +535,27 @@ function loadPage(idx) {{
 }}
 
 function draw() {{
+  // Fit out-of-frame handles on load or after editing. Keep the transform stable while dragging.
+  if (dragIdx < 0) {{
+    const extraX = Math.max(0, ...points.map(([x]) => Math.max(-x, x - img.width)));
+    const extraY = Math.max(0, ...points.map(([, y]) => Math.max(-y, y - img.height)));
+    const maxW = Math.max(1, Math.min(window.innerWidth - 340, 1200));
+    const maxH = Math.max(1, window.innerHeight - 140);
+    scale = Math.min(maxW / (img.width + 2 * extraX), maxH / (img.height + 2 * extraY), 1);
+    padX = extraX * scale;
+    padY = extraY * scale;
+    cv.width = Math.ceil(img.width * scale + 2 * padX);
+    cv.height = Math.ceil(img.height * scale + 2 * padY);
+  }}
+  updateHandlePositions();
   ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.translate(padX, padY);
+  ctx.scale(scale, scale);
+  ctx.drawImage(img, 0, 0);
 
   ctx.strokeStyle = "#e24b3c";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 3 / scale;
   ctx.beginPath();
   ctx.moveTo(points[0][0], points[0][1]);
   for (let i = 1; i < 4; i++) ctx.lineTo(points[i][0], points[i][1]);
@@ -541,6 +564,7 @@ function draw() {{
 
   ctx.fillStyle = "rgba(226, 75, 60, 0.15)";
   ctx.fill();
+  ctx.restore();
 }}
 
 function canvasPointFromEvent(event) {{
@@ -548,20 +572,14 @@ function canvasPointFromEvent(event) {{
   const xScale = cv.width / rect.width || 1;
   const yScale = cv.height / rect.height || 1;
   return [
-    (event.clientX - rect.left) * xScale,
-    (event.clientY - rect.top) * yScale
+    ((event.clientX - rect.left) * xScale - padX) / scale,
+    ((event.clientY - rect.top) * yScale - padY) / scale
   ];
 }}
 
 function setPointFromEvent(index, event) {{
   const [x, y] = canvasPointFromEvent(event);
-  points[index] = [
-    Math.max(0, Math.min(cv.width, x)),
-    Math.max(0, Math.min(cv.height, y))
-  ];
-  setCustomQuad();
-  updateHandlePositions();
-  draw();
+  setPoint(index, x, y);
 }}
 
 function beginDrag(index, event) {{
@@ -584,6 +602,7 @@ function endDrag(event) {{
   announceCornerPosition(dragIdx);
   dragIdx = -1;
   dragPointerId = null;
+  draw();
 }}
 
 function moveCornerWithKeyboard(index, event) {{
@@ -596,20 +615,14 @@ function moveCornerWithKeyboard(index, event) {{
   const delta = deltas[event.key];
   if (!delta) return;
   event.preventDefault();
-  const step = event.shiftKey ? 10 : 1;
-  points[index] = [
-    Math.max(0, Math.min(cv.width, points[index][0] + delta[0] * step)),
-    Math.max(0, Math.min(cv.height, points[index][1] + delta[1] * step))
-  ];
-  setCustomQuad();
-  updateHandlePositions();
-  draw();
+  const step = (event.shiftKey ? 10 : 1) / scale;
+  setPoint(index, points[index][0] + delta[0] * step, points[index][1] + delta[1] * step);
   announceCornerPosition(index);
 }}
 
 cv.addEventListener("pointerdown", event => {{
   const [x, y] = canvasPointFromEvent(event);
-  const index = points.findIndex(pt => Math.hypot(pt[0] - x, pt[1] - y) < 24);
+  const index = points.findIndex(pt => Math.hypot(pt[0] - x, pt[1] - y) * scale < 24);
   if (index >= 0) beginDrag(index, event);
 }});
 cv.addEventListener("pointermove", updateDrag);
@@ -634,9 +647,8 @@ document.getElementById("resetBtn").onclick = () => {{
 document.getElementById("exportBtn").onclick = () => {{
   const out = {{}};
   items.forEach(item => {{
-    const assetQuad = item.customQuad || assetQuadForItem(item);
-    const sourceQuad = sourceQuadForItem(item, assetQuad);
-    out[item.filename] = sourceQuad.map(pt => [Math.round(pt[0]), Math.round(pt[1])]);
+    const sourceQuad = sourceQuadForItem(item, assetQuadForItem(item));
+    out[item.filename] = sourceQuad.map(pt => pt.map(value => Math.round(value * 100) / 100));
   }});
   const jsonStr = JSON.stringify(out, null, 2);
   navigator.clipboard.writeText(jsonStr);

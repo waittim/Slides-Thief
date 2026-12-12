@@ -182,7 +182,6 @@ export function useImportPipeline({
                 ? {
                     ...slide,
                     file: normalizedFile,
-                    name: normalizedFile.name,
                     url,
                     quad: null,
                     autoDetection: null,

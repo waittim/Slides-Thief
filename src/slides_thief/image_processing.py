@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import subprocess
 from collections import OrderedDict
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
@@ -21,6 +23,7 @@ SUPPORTED = {
     for extension in item["extensions"]
 }
 DEFAULT_IMAGE_CACHE_PIXELS = 32_000_000
+HEIF_EXTENSIONS = {".heic", ".heif"}
 
 
 def load_rgb_image(path: Path) -> Image.Image:
@@ -105,22 +108,36 @@ def list_images(input_dir: Path) -> list[Path]:
 
 
 def convert_with_sips(src: Path, dst: Path) -> Path:
+    """Publish a conversion only after sips has produced a readable JPEG."""
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
-        return dst
-    subprocess.run(
-        ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "95", str(src), "--out", str(dst)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    with TemporaryDirectory(dir=dst.parent) as staging:
+        output = Path(staging) / "converted.jpg"
+        subprocess.run(
+            ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "95", str(src), "--out", str(output)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        with Image.open(output, formats=["JPEG"]) as image:
+            # Decode at reduced resolution to catch truncated JPEG streams.
+            image.draft("RGB", (1, 1))
+            image.load()
+        output.replace(dst)
     return dst
 
 
 def readable_image(src: Path, converted_dir: Path) -> Path:
-    if src.suffix.lower() in {".heic", ".heif"}:
-        return convert_with_sips(src, converted_dir / f"{src.stem}.jpg")
-    return src
+    if src.suffix.lower() not in HEIF_EXTENSIONS:
+        return src
+
+    # Camera filenames repeat across folders. Replacing a file can also
+    # preserve its size and timestamp, so include its bytes in the key.
+    key = hashlib.sha256(bytes(src.resolve()) + b"\0")
+    with src.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            key.update(chunk)
+    cached = converted_dir / f"{key.hexdigest()}.jpg"
+    return cached if cached.is_file() else convert_with_sips(src, cached)
 
 
 def _center_stats_region(arr: np.ndarray, inset: float = 0.1) -> np.ndarray:

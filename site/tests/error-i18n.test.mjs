@@ -75,6 +75,8 @@ test("all 9 locales have complete errorUiCopy definitions", () => {
     assert.equal(typeof localeCopy.cornersImportNoMatch, "function");
     assert.ok(localeCopy.cornersImportNoMatch("page-1").includes("page-1"));
 
+    assert.ok(localeCopy.cornersImportAmbiguous("page-1").includes("page-1"));
+
     assert.equal(typeof localeCopy.cornersImportDuplicate, "function");
     assert.ok(localeCopy.cornersImportDuplicate("page-1").includes("page-1"));
 

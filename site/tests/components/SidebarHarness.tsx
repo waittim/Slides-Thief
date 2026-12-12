@@ -85,6 +85,7 @@ export function SidebarHarness({
       ? {
           pdf: {
             format: "pdf" as const,
+            pageCount: readySlides.length,
             url: "blob:http://localhost/test-pdf",
             filename: "deck.pdf",
             byteLength: 1024,
@@ -96,6 +97,7 @@ export function SidebarHarness({
       ? {
           jpg: {
             format: "jpg" as const,
+            pageCount: readySlides.length,
             url: "blob:http://localhost/test-jpg",
             filename: readySlides.length === 1 ? "deck.jpg" : "deck-jpgs.zip",
             byteLength: 2048,

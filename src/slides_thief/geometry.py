@@ -11,6 +11,12 @@ from .detection.config import DETECTION_CONFIG
 from .product_metadata import PAPER_PRESETS, RATIO_PRESETS
 
 _MASK_CONFIG = DETECTION_CONFIG["maskLines"]
+QUAD_OUTSIDE_RATIO = 0.3
+
+
+def max_quad_outside(size: float) -> int:
+    """Match the web editor's Math.round, including half-pixel margins."""
+    return math.floor(size * QUAD_OUTSIDE_RATIO + 0.5)
 
 
 @dataclass
@@ -157,20 +163,25 @@ def extrapolate_corner(
     p_v = q[v_idx]
     p_opp = q[opp_idx]
 
+    def with_corner(point: np.ndarray) -> np.ndarray:
+        res = q.copy()
+        res[k] = point
+        if image_width is not None and image_height is not None:
+            for axis, size in enumerate((image_width, image_height)):
+                margin = max_quad_outside(size)
+                res[k, axis] = max(-margin, min(size + margin, res[k, axis]))
+        return res
+
     affine_point = p_h + p_v - p_opp
     if mode == "affine":
-        res = q.copy()
-        res[k] = affine_point
-        return res
+        return with_corner(affine_point)
 
     v_h_opp = p_v - p_opp
     v_v_opp = p_h - p_opp
     l_h_opp = float(np.linalg.norm(v_h_opp))
     l_v_opp = float(np.linalg.norm(v_v_opp))
     if l_h_opp < 1e-6 or l_v_opp < 1e-6:
-        res = q.copy()
-        res[k] = affine_point
-        return res
+        return with_corner(affine_point)
 
     u_h_opp = v_h_opp / l_h_opp
     u_v_opp = v_v_opp / l_v_opp
@@ -192,12 +203,4 @@ def extrapolate_corner(
         if s > 0.05 * l_h_opp and t > 0.05 * l_v_opp and s < 10.0 * l_h_opp and t < 10.0 * l_v_opp:
             result_point = p_h + s * ray_h
 
-    if image_width is not None and image_height is not None:
-        max_outside_x = round(image_width * 0.3)
-        max_outside_y = round(image_height * 0.3)
-        result_point[0] = max(-max_outside_x, min(image_width + max_outside_x, result_point[0]))
-        result_point[1] = max(-max_outside_y, min(image_height + max_outside_y, result_point[1]))
-
-    res = q.copy()
-    res[k] = np.round(result_point, 2)
-    return res
+    return with_corner(np.round(result_point, 2))

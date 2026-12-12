@@ -21,6 +21,7 @@ export type AppErrorCode =
   // Manual corners import
   | "corners-import-no-images"
   | "corners-import-no-match"
+  | "corners-import-ambiguous"
   | "corners-import-duplicate"
   | "corners-import-dimensions-not-ready"
   | "corners-import-empty"
@@ -70,6 +71,7 @@ export const APP_ERROR_CODES: AppErrorCode[] = [
   "canvas-encode-failed",
   "corners-import-no-images",
   "corners-import-no-match",
+  "corners-import-ambiguous",
   "corners-import-duplicate",
   "corners-import-dimensions-not-ready",
   "corners-import-empty",

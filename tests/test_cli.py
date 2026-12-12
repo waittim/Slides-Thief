@@ -274,7 +274,21 @@ def test_manual_review_html_exports_dragged_asset_quad_in_source_space(tmp_path:
         canvas.listeners.pointermove({ clientX: 150, clientY: 150, pointerId: 1, currentTarget: canvas });
         window.listeners.pointerup({ pointerId: 1, currentTarget: window });
         elements.get("exportBtn").onclick();
-        process.stdout.write(exported);
+        const inside = JSON.parse(exported);
+
+        canvas.listeners.pointerdown({ clientX: 150, clientY: 150, pointerId: 2, pointerType: "mouse", button: 0, currentTarget: canvas, preventDefault() {} });
+        canvas.listeners.pointermove({ clientX: -75, clientY: -75, pointerId: 2, currentTarget: canvas });
+        window.listeners.pointerup({ pointerId: 2, currentTarget: window });
+        elements.get("exportBtn").onclick();
+        const outside = JSON.parse(exported);
+        const handle = elements.get("handles").children[0];
+        handle.listeners.keydown({ key: "ArrowLeft", preventDefault() {} });
+        elements.get("exportBtn").onclick();
+        const adjusted = JSON.parse(exported);
+        handle.listeners.pointerdown({ clientX: -2000, clientY: -2000, pointerId: 3, pointerType: "mouse", button: 0, currentTarget: handle, preventDefault() {} });
+        window.listeners.pointerup({ pointerId: 3, currentTarget: window });
+        elements.get("exportBtn").onclick();
+        process.stdout.write(JSON.stringify([inside, outside, adjusted, JSON.parse(exported)]));
         """
     )
     completed = subprocess.run(
@@ -284,9 +298,10 @@ def test_manual_review_html_exports_dragged_asset_quad_in_source_space(tmp_path:
         text=True,
     )
 
-    assert json.loads(completed.stdout) == {
-        "slide.jpg": [[500, 500], [3500, 300], [3600, 2550], [300, 2700]]
-    }
+    assert json.loads(completed.stdout) == [
+        {"slide.jpg": [corner, [3500, 300], [3600, 2550], [300, 2700]]}
+        for corner in ([500, 500], [-250, -250], [-253.75, -250], [-1200, -900])
+    ]
 
 
 def test_manual_review_html_escapes_untrusted_data_and_uses_accessible_controls(tmp_path: Path) -> None:

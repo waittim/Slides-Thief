@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const { exportManualQuads } = await import(
+const { exportManualQuads, matchManualQuads } = await import(
   new URL("../app/lib/export-utils.ts", import.meta.url).href
 );
 const {
@@ -21,6 +21,7 @@ test("exportManualQuads formats slides into valid ManualQuads object", () => {
   const slides = [
     {
       id: "1",
+      name: dummyFile.name,
       file: dummyFile,
       width: 120,
       height: 100,
@@ -57,10 +58,24 @@ test("manual-quads parser rejects malformed corners with a useful path", () => {
   );
 });
 
-test("manual-quads image validator rejects out-of-bounds corners", () => {
+test("export and re-import retain all four rounded editor margins and fractional coordinates", () => {
+  const slide = {
+    id: "1",
+    name: "slide.jpg",
+    file: { name: "slide.jpg" },
+    width: 95,
+    height: 55,
+    quad: [[-29, -0.25], [85, -17], [124, 50], [-1, 72]],
+  };
+  const parsed = parseManualQuadsJson(JSON.stringify(exportManualQuads([slide])));
+  assert.deepEqual(parsed[slide.name], slide.quad);
+  assert.deepEqual(matchManualQuads([slide], parsed).get(slide.id), slide.quad);
+});
+
+test("manual-quads image validator rejects corners beyond the editor margin", () => {
   assert.throws(
     () => validateManualQuadForImage(
-      [[-1, 10], [90, 10], [90, 90], [10, 90]],
+      [[-30.01, 10], [90, 10], [90, 90], [10, 90]],
       "slide.jpg",
       100,
       100,
@@ -69,13 +84,14 @@ test("manual-quads image validator rejects out-of-bounds corners", () => {
   );
 });
 
-test("exportManualQuads rejects coordinates outside the source image", () => {
+test("exportManualQuads rejects coordinates beyond the vertical margin", () => {
   const slide = {
     id: "1",
+    name: "slide.jpg",
     file: { name: "slide.jpg" },
     width: 100,
-    height: 100,
-    quad: [[-1, 10], [90, 10], [90, 90], [10, 90]],
+    height: 80,
+    quad: [[-1, 10], [90, 10], [90, 105], [10, 90]],
   };
   assert.throws(() => exportManualQuads([slide]), /outside.*image bounds/);
 });

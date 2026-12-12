@@ -18,21 +18,21 @@ import {
   isIOSUserAgent,
   messageFromError,
   resolvedSlideRatio,
-  stripFileExtension,
   adaptQuadToDimensions,
   applyQuadToSlide,
   resolveSlideDimensions,
 } from "./lib/slide-utils";
 import {
-  AppError,
   isAppError,
   trackEvent,
   type ExportArtifact,
+  type ExportFormat,
   type Settings,
   type SlideItem,
   type WorkerErrorInput,
 } from "./lib/types";
-import { parseManualQuadsJson, validateManualQuadForImage } from "./schemas/validators.ts";
+import { matchManualQuads } from "./lib/export-utils";
+import { parseManualQuadsJson } from "./schemas/validators.ts";
 import { useBeforeUnload } from "./hooks/useBeforeUnload";
 import { useCanvasViewport } from "./hooks/useCanvasViewport";
 import { useDetectionWorker } from "./hooks/useDetectionWorker";
@@ -94,11 +94,10 @@ export function SlidesThiefApp() {
     setIsInfoOpen(true);
   }, []);
   const [isConfirmClearOpen, setIsConfirmClearOpen] = useState(false);
-  const [isConfirmReviewOpen, setIsConfirmReviewOpen] = useState(false);
-  const [pendingExportFormat, setPendingExportFormat] = useState<"pdf" | "jpg" | null>(null);
+  const [exportPrompt, setExportPrompt] = useState<{ kind: "review" | "partial"; format: ExportFormat } | null>(null);
   const [isReviewMode, setIsReviewMode] = useState(false);
-  const [pendingReviewExportFormat, setPendingReviewExportFormat] = useState<"pdf" | "jpg" | null>(null);
-  const isAnyModalOpen = isInfoOpen || isConfirmClearOpen || isConfirmReviewOpen;
+  const [pendingReviewExportFormat, setPendingReviewExportFormat] = useState<ExportFormat | null>(null);
+  const isAnyModalOpen = isInfoOpen || isConfirmClearOpen || exportPrompt !== null;
   const [isIOS, setIsIOS] = useState(false);
   const isIOSRef = useRef(false);
 
@@ -294,7 +293,6 @@ export function SlidesThiefApp() {
   );
 
   const { exportWorkerRef, ensureExportWorker, cancelExport, exportProgress } = useExportWorker(
-    slidesRef,
     exportArtifactsRef,
     setExportArtifacts,
     setExporting,
@@ -416,29 +414,7 @@ export function SlidesThiefApp() {
   const importManualQuads = useCallback(async (file: File) => {
     try {
       const manualQuads = parseManualQuadsJson(await file.text());
-      const currentSlides = slidesRef.current;
-      if (!currentSlides.length) throw new AppError("corners-import-no-images", "Import images before importing corner coordinates.");
-
-      const matched = new Map<string, Quad>();
-      for (const [key, quad] of Object.entries(manualQuads)) {
-        const exactMatch = currentSlides.find((slide) => slide.name === key);
-        const stemMatches = currentSlides.filter((slide) => stripFileExtension(slide.name) === key);
-        const slide = exactMatch ?? (stemMatches.length === 1 ? stemMatches[0] : undefined);
-        if (!slide) {
-          throw new AppError("corners-import-no-match", `No loaded image matches manual corners for ${JSON.stringify(key)}.`, { name: key });
-        }
-        if (matched.has(slide.id)) {
-          throw new AppError("corners-import-duplicate", `Manual corners contain duplicate entries for ${JSON.stringify(slide.name)}.`, { name: slide.name });
-        }
-        if (slide.width <= 0 || slide.height <= 0) {
-          throw new AppError("corners-import-dimensions-not-ready", `Image dimensions are not ready for ${JSON.stringify(slide.name)}.`, { name: slide.name });
-        }
-        matched.set(
-          slide.id,
-          validateManualQuadForImage(quad, slide.name, slide.width, slide.height),
-        );
-      }
-      if (!matched.size) throw new AppError("corners-import-empty", "The manual corner file does not contain any entries.");
+      const matched = matchManualQuads(slidesRef.current, manualQuads);
 
       cancelQuadDrag();
       pushHistory();
@@ -509,15 +485,10 @@ export function SlidesThiefApp() {
 
   const busy = detecting || exporting || Boolean(busyText) || dragHandle !== null;
 
-  const hasExportedCurrentSlides = useMemo(
-    () => hasFreshExport(exportArtifacts),
-    [exportArtifacts],
-  );
-
   const hasUnsavedWork = shouldWarnOnUnload({
     slideCount: slides.length,
     isBusy: busy,
-    hasExported: hasExportedCurrentSlides,
+    hasExported: hasFreshExport(exportArtifacts, slides.length),
   });
 
   useBeforeUnload(hasUnsavedWork);
@@ -558,8 +529,11 @@ export function SlidesThiefApp() {
     if (!slides.length) return text.ready;
     if (detecting) return text.stretching;
     if (exporting) return text.generating;
-    if (exportArtifacts.jpg && !exportArtifacts.pdf && !exportArtifacts.jpg.isStale) return text.generatedJpg;
-    if (exportArtifacts.pdf && !exportArtifacts.pdf.isStale) return text.generated;
+    const artifact = [exportArtifacts.pdf, exportArtifacts.jpg].find((item) => item && !item.isStale);
+    if (artifact) {
+      const label = artifact.format === "pdf" ? text.generated : text.generatedJpg;
+      return artifact.pageCount === slides.length ? label : `${label} (${artifact.pageCount}/${slides.length})`;
+    }
     if (reviewCount) return reviewText.reviewSummary(reviewCount);
     if (hasRun) return text.reviewReady;
     return typeof text.waiting === "function" ? text.waiting(slides.length) : `${slides.length} ${text.waiting}`;
@@ -938,64 +912,42 @@ export function SlidesThiefApp() {
     reDetectSlides([selectedSlide.id]);
   }, [reDetectSlides, selectedSlide]);
 
-  const performExportPdf = useCallback(() => {
+  // Check coverage at submission, including exports resumed after manual review.
+  const performExport = useCallback((format: ExportFormat, allowPartial = false) => {
+    if (busy || !readySlides.length) return;
+    if (!allowPartial && readySlides.length < slides.length) {
+      setExportPrompt({ kind: "partial", format });
+      return;
+    }
     const worker = ensureExportWorker();
     if (!worker) return;
-    const filename = normalizePdfName(pdfBaseName);
+    const filename = format === "pdf"
+      ? normalizePdfName(pdfBaseName)
+      : readySlides.length === 1 ? normalizeSingleJpgName(pdfBaseName) : normalizeJpgZipName(pdfBaseName);
     setExporting(true);
-    activeActionRef.current = "export-pdf";
+    activeActionRef.current = format === "pdf" ? "export-pdf" : "export-jpg";
     setWorkerError("");
-    setBusyText(text.generating);
+    setBusyText(format === "pdf" ? text.generating : text.generatingJpg);
     worker.postMessage({
       type: "export",
-      format: "pdf",
+      format,
       files: readySlides.map((slide) => ({ id: slide.id, name: slide.name, file: slide.file })),
       slides: readySlides.map((slide) => ({ id: slide.id, name: slide.name, quad: slide.quad })),
       settings,
       filename,
     });
-  }, [ensureExportWorker, pdfBaseName, readySlides, setWorkerError, settings, text.generating]);
+  }, [busy, ensureExportWorker, pdfBaseName, readySlides, setWorkerError, settings, slides.length, text.generating, text.generatingJpg]);
 
-  const performExportJpg = useCallback(() => {
-    const worker = ensureExportWorker();
-    if (!worker) return;
-    const filename =
-      readySlides.length === 1 ? normalizeSingleJpgName(pdfBaseName) : normalizeJpgZipName(pdfBaseName);
-    setExporting(true);
-    activeActionRef.current = "export-jpg";
-    setWorkerError("");
-    setBusyText(text.generatingJpg);
-    worker.postMessage({
-      type: "export",
-      format: "jpg",
-      files: readySlides.map((slide) => ({ id: slide.id, name: slide.name, file: slide.file })),
-      slides: readySlides.map((slide) => ({ id: slide.id, name: slide.name, quad: slide.quad })),
-      settings,
-      filename,
-    });
-  }, [ensureExportWorker, pdfBaseName, readySlides, setWorkerError, settings, text.generatingJpg]);
-
-  const exportPdf = useCallback(() => {
-    if (!readySlides.length) return;
-    const pagesNeedingReview = readySlides.filter((slide) => slide.needsReview);
-    if (pagesNeedingReview.length > 0) {
-      setPendingExportFormat("pdf");
-      setIsConfirmReviewOpen(true);
+  const requestExport = useCallback((format: ExportFormat) => {
+    if (reviewCount > 0) {
+      setExportPrompt({ kind: "review", format });
       return;
     }
-    performExportPdf();
-  }, [performExportPdf, readySlides]);
+    performExport(format);
+  }, [performExport, reviewCount]);
 
-  const exportJpg = useCallback(() => {
-    if (!readySlides.length) return;
-    const pagesNeedingReview = readySlides.filter((slide) => slide.needsReview);
-    if (pagesNeedingReview.length > 0) {
-      setPendingExportFormat("jpg");
-      setIsConfirmReviewOpen(true);
-      return;
-    }
-    performExportJpg();
-  }, [performExportJpg, readySlides]);
+  const exportPdf = useCallback(() => requestExport("pdf"), [requestExport]);
+  const exportJpg = useCallback(() => requestExport("jpg"), [requestExport]);
 
   const reviewQueue = useMemo(
     () => slides.filter((slide) => slide.status === "ready" && slide.needsReview),
@@ -1027,12 +979,8 @@ export function SlidesThiefApp() {
     const format = pendingReviewExportFormat ?? "pdf";
     setIsReviewMode(false);
     setPendingReviewExportFormat(null);
-    if (format === "pdf") {
-      performExportPdf();
-    } else if (format === "jpg") {
-      performExportJpg();
-    }
-  }, [pendingReviewExportFormat, performExportJpg, performExportPdf]);
+    performExport(format);
+  }, [pendingReviewExportFormat, performExport]);
 
   const handlePrevReviewSlide = useCallback(() => {
     if (currentReviewIndex === -1 && reviewQueue.length > 0) {
@@ -1082,11 +1030,7 @@ export function SlidesThiefApp() {
           setIsReviewMode(false);
           const format = pendingReviewExportFormat;
           setPendingReviewExportFormat(null);
-          if (format === "pdf") {
-            performExportPdf();
-          } else if (format === "jpg") {
-            performExportJpg();
-          }
+          if (format) performExport(format);
         } else {
           const currentIdx = currentQueue.findIndex((s) => s.id === targetId);
           const nextSlide = currentQueue.slice(currentIdx + 1).find((s) => s.id !== targetId) ?? remainingQueue[0];
@@ -1100,8 +1044,7 @@ export function SlidesThiefApp() {
     [
       isReviewMode,
       pendingReviewExportFormat,
-      performExportJpg,
-      performExportPdf,
+      performExport,
       pushHistory,
       selectedId,
       setSelectedId,
@@ -1111,39 +1054,31 @@ export function SlidesThiefApp() {
     ],
   );
 
-  const handleConfirmReviewExport = useCallback(() => {
-    setIsConfirmReviewOpen(false);
-    const format = pendingExportFormat;
-    setPendingExportFormat(null);
-    if (format === "pdf") {
-      performExportPdf();
-    } else if (format === "jpg") {
-      performExportJpg();
-    }
-  }, [pendingExportFormat, performExportJpg, performExportPdf]);
+  const dismissExportPrompt = useCallback(() => setExportPrompt(null), []);
+  const handleConfirmExport = () => {
+    if (!exportPrompt) return;
+    dismissExportPrompt();
+    performExport(exportPrompt.format, exportPrompt.kind === "partial");
+  };
 
-  const handleCancelReviewExport = useCallback(() => {
-    setIsConfirmReviewOpen(false);
-    const format = pendingExportFormat;
-    setPendingReviewExportFormat(format);
-    setPendingExportFormat(null);
+  const handleReviewBeforeExport = () => {
+    if (exportPrompt?.kind !== "review") return;
+    dismissExportPrompt();
+    setPendingReviewExportFormat(exportPrompt.format);
     setIsReviewMode(true);
-    const pagesNeedingReview = readySlides.filter((slide) => slide.needsReview);
-    if (pagesNeedingReview.length > 0) {
-      setSelectedId(pagesNeedingReview[0].id);
+    if (reviewQueue.length > 0) {
+      setSelectedId(reviewQueue[0].id);
       setZoomMode("fit");
     }
-  }, [pendingExportFormat, readySlides, setSelectedId, setZoomMode]);
+  };
 
-  const handleDismissReviewModal = useCallback(() => {
-    setIsConfirmReviewOpen(false);
-    setPendingExportFormat(null);
-  }, []);
-
-  const reviewSlideCount = useMemo(
-    () => readySlides.filter((slide) => slide.needsReview).length,
-    [readySlides],
-  );
+  const pendingSlides = exportPrompt?.kind === "partial"
+    ? slides.filter((slide) => slide.status === "queued")
+    : [];
+  const straightenPendingSlides = () => {
+    dismissExportPrompt();
+    reDetectSlides(pendingSlides.map((slide) => slide.id));
+  };
 
   const reviewBannerProps = useMemo(() => {
     if (!isReviewMode) return null;
@@ -1558,12 +1493,12 @@ export function SlidesThiefApp() {
       />
 
       <ConfirmModal
-        isOpen={isConfirmReviewOpen}
-        onClose={handleDismissReviewModal}
-        onCancel={handleCancelReviewExport}
-        onConfirm={handleConfirmReviewExport}
+        isOpen={exportPrompt?.kind === "review"}
+        onClose={dismissExportPrompt}
+        onCancel={handleReviewBeforeExport}
+        onConfirm={handleConfirmExport}
         title={reviewText.reviewModalTitle}
-        message={reviewText.reviewConfirmation(reviewSlideCount, pendingExportFormat ?? "pdf")}
+        message={reviewText.reviewConfirmation(reviewCount, exportPrompt?.format ?? "pdf")}
         confirmLabel={reviewText.reviewModalConfirm}
         cancelLabel={reviewText.reviewModalCancel}
         confirmVariant="primary"
@@ -1571,6 +1506,23 @@ export function SlidesThiefApp() {
         autoFocusButton="cancel"
         closeLabel={text.close}
       />
+
+      {exportPrompt?.kind === "partial" && (
+        <ConfirmModal
+          isOpen
+          onClose={dismissExportPrompt}
+          onCancel={pendingSlides.length ? straightenPendingSlides : undefined}
+          onConfirm={handleConfirmExport}
+          title={reviewText.partialExportTitle}
+          message={reviewText.partialExportMessage(readySlides.length, slides.length, exportPrompt.format)}
+          confirmLabel={reviewText.exportReadyOnly}
+          cancelLabel={pendingSlides.length ? reviewText.straightenPending : text.cancelExport}
+          confirmVariant="secondary"
+          cancelVariant="primary"
+          autoFocusButton="cancel"
+          closeLabel={text.close}
+        />
+      )}
     </div>
   );
 }

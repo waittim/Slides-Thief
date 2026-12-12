@@ -7,7 +7,7 @@ const { adaptQuadToDimensions, applyQuadToSlide } = await import(
 
 test("adaptQuadToDimensions preserves coordinates when source and target dimensions match", () => {
   const quad = [
-    [100, 100],
+    [-0.125, 100],
     [900, 120],
     [880, 580],
     [120, 560],
@@ -38,7 +38,7 @@ test("adaptQuadToDimensions scales coordinates proportionally across different r
   ]);
 });
 
-test("adaptQuadToDimensions clamps out-of-bounds coordinates safely to target image bounds", () => {
+test("adaptQuadToDimensions scales out-of-frame corners independently on both axes", () => {
   // Source with some corners outside bounds
   const sourceQuad = [
     [-200, -100],
@@ -48,21 +48,14 @@ test("adaptQuadToDimensions clamps out-of-bounds coordinates safely to target im
   ];
   const adapted = adaptQuadToDimensions(sourceQuad, 4000, 3000, 1000, 800);
 
-  // Top-left should clamp to [0, 0]
-  assert.equal(adapted[0][0], 0);
-  assert.equal(adapted[0][1], 0);
+  assert.deepEqual(adapted, [[-50, -26.67], [1050, 13.33], [1025, 853.33], [-12.5, 826.67]]);
+});
 
-  // Top-right X should clamp to 1000
-  assert.equal(adapted[1][0], 1000);
-  assert(adapted[1][1] >= 0 && adapted[1][1] <= 800);
-
-  // Bottom-right should clamp to [1000, 800]
-  assert.equal(adapted[2][0], 1000);
-  assert.equal(adapted[2][1], 800);
-
-  // Bottom-left X should clamp to 0, Y to 800
-  assert.equal(adapted[3][0], 0);
-  assert.equal(adapted[3][1], 800);
+test("adaptQuadToDimensions respects the target's rounded margins", () => {
+  const quad = [[-29, -17], [124, -17], [124, 72], [-29, 72]];
+  assert.deepEqual(adaptQuadToDimensions(quad, 95, 55, 100, 80), [
+    [-30, -24], [130, -24], [130, 104], [-30, 104],
+  ]);
 });
 
 test("adaptQuadToDimensions maintains corner order (top-left, top-right, bottom-right, bottom-left)", () => {

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from slides_thief.cli import process
+from slides_thief.cli import build_parser, process
 from slides_thief.contracts import (
     ContractValidationError,
     load_manual_quads,
@@ -118,10 +118,28 @@ def test_cli_manual_quads_loader_rejects_non_finite_coordinates(tmp_path: Path) 
         load_manual_quads(manual_path)
 
 
+def test_cli_preserves_manual_corners_at_rounded_editor_margins(tmp_path: Path) -> None:
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
+    Image.new("RGB", (95, 55), (80, 80, 80)).save(input_dir / "slide.jpg")
+    quad = [[-29, -0.25], [85, -17], [124, 50], [-1, 72]]
+    manual = tmp_path / "manual.json"
+    manual.write_text(json.dumps({"slide.jpg": quad}), encoding="utf-8")
+    args = build_parser().parse_args([
+        str(input_dir), "--manual", str(manual), "--width", "160",
+        "--output-dir", str(tmp_path / "output"), "--work-dir", str(tmp_path / "work"),
+    ])
+    result = process(args)
+    assert result["slides"][0]["method"] == "manual"
+    assert result["slides"][0]["quad"] == quad
+    assert result["review_items"][0]["sourceQuad"] == quad
+    assert result["review_items"][0]["assetQuad"] == quad
+
+
 def test_cli_manual_quad_validation_reports_bounds_and_order() -> None:
     with pytest.raises(ContractValidationError, match="outside image bounds"):
         validate_manual_quad_for_image(
-            [[-1, 10], [90, 10], [90, 90], [10, 90]],
+            [[-30.01, 10], [90, 10], [90, 90], [10, 90]],
             filename="slide.jpg",
             image_size=(100, 100),
         )
@@ -142,7 +160,7 @@ def test_process_rejects_bad_manual_quad_before_detection(tmp_path: Path, monkey
     Image.new("RGB", (100, 100), (80, 80, 80)).save(input_dir / "slide.jpg")
     manual_path = tmp_path / "manual.json"
     manual_path.write_text(
-        json.dumps({"slide.jpg": [[-1, 10], [90, 10], [90, 90], [10, 90]]}),
+        json.dumps({"slide.jpg": [[-1, 10], [90, 10], [90, 131], [10, 90]]}),
         encoding="utf-8",
     )
 

@@ -236,6 +236,10 @@ export type ReviewUiCopy = {
   reviewModalTitle: string;
   reviewModalConfirm: string;
   reviewModalCancel: string;
+  partialExportTitle: string;
+  partialExportMessage: (ready: number, total: number, format: "pdf" | "jpg") => string;
+  exportReadyOnly: string;
+  straightenPending: string;
   reviewReasonsTitle: string;
   reviewFallbackTitle: string;
   reviewReasons: Record<ReviewReason, string>;
@@ -269,6 +273,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "导出前复查",
     reviewModalConfirm: "仍然生成",
     reviewModalCancel: "先去复查",
+    partialExportTitle: "部分照片尚未就绪",
+    partialExportMessage: (ready, total, format) => `共 ${total} 张照片，本次只能导出 ${ready} 张为 ${format.toUpperCase()}。将跳过待校正或处理失败的照片。`,
+    exportReadyOnly: "仅导出已就绪的照片",
+    straightenPending: "校正待处理照片",
     reviewReasonsTitle: "复查原因",
     reviewFallbackTitle: "需手动调整四角",
     reviewReasons: {
@@ -307,6 +315,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "匯出前檢查",
     reviewModalConfirm: "仍然產生",
     reviewModalCancel: "先去檢查",
+    partialExportTitle: "部分相片尚未就緒",
+    partialExportMessage: (ready, total, format) => `共 ${total} 張相片，這次只能匯出 ${ready} 張為 ${format.toUpperCase()}。將略過待校正或處理失敗的相片。`,
+    exportReadyOnly: "僅匯出已就緒的相片",
+    straightenPending: "校正待處理相片",
     reviewReasonsTitle: "檢查原因",
     reviewFallbackTitle: "需手動調整四角",
     reviewReasons: {
@@ -347,6 +359,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "Review before export",
     reviewModalConfirm: "Export anyway",
     reviewModalCancel: "Review slides",
+    partialExportTitle: "Some photos aren’t ready",
+    partialExportMessage: (ready, total, format) => `The ${format.toUpperCase()} export will include only ${ready} of ${total} photos. Photos awaiting correction or with errors will be skipped.`,
+    exportReadyOnly: "Export ready photos only",
+    straightenPending: "Straighten pending photos",
     reviewReasonsTitle: "Reasons for review",
     reviewFallbackTitle: "Manual corner adjustment required",
     reviewReasons: {
@@ -387,6 +403,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "Revisar antes de exportar",
     reviewModalConfirm: "Exportar de todos modos",
     reviewModalCancel: "Revisar primero",
+    partialExportTitle: "Hay fotos sin procesar",
+    partialExportMessage: (ready, total, format) => `La exportación en ${format.toUpperCase()} incluirá solo ${ready} de ${total} fotos. Se omitirán las pendientes de corrección y las que tengan errores.`,
+    exportReadyOnly: "Exportar solo las listas",
+    straightenPending: "Corregir pendientes",
     reviewReasonsTitle: "Motivos de revisión",
     reviewFallbackTitle: "Se requiere ajuste manual de esquinas",
     reviewReasons: {
@@ -427,6 +447,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "Vérifier avant d’exporter",
     reviewModalConfirm: "Exporter quand même",
     reviewModalCancel: "Vérifier d’abord",
+    partialExportTitle: "Certaines photos ne sont pas prêtes",
+    partialExportMessage: (ready, total, format) => `L’export ${format.toUpperCase()} comprendra seulement ${ready} des ${total} photos. Les photos en attente de correction ou en erreur seront ignorées.`,
+    exportReadyOnly: "Exporter les photos prêtes",
+    straightenPending: "Corriger les autres",
     reviewReasonsTitle: "Raisons de vérification",
     reviewFallbackTitle: "Ajustement manuel des coins requis",
     reviewReasons: {
@@ -467,6 +491,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "Vor dem Export prüfen",
     reviewModalConfirm: "Trotzdem exportieren",
     reviewModalCancel: "Zuerst prüfen",
+    partialExportTitle: "Einige Fotos fehlen noch",
+    partialExportMessage: (ready, total, format) => `Der ${format.toUpperCase()}-Export enthält nur ${ready} von ${total} Fotos. Ausstehende oder fehlerhafte Fotos werden übersprungen.`,
+    exportReadyOnly: "Nur fertige exportieren",
+    straightenPending: "Restliche korrigieren",
     reviewReasonsTitle: "Gründe für Prüfung",
     reviewFallbackTitle: "Manuelle Eckanpassung erforderlich",
     reviewReasons: {
@@ -505,6 +533,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "エクスポート前の確認",
     reviewModalConfirm: "このまま生成",
     reviewModalCancel: "確認に戻る",
+    partialExportTitle: "一部の写真が未処理です",
+    partialExportMessage: (ready, total, format) => `${total} 枚中 ${ready} 枚のみを ${format.toUpperCase()} で書き出します。補正待ちの写真と処理に失敗した写真は除外されます。`,
+    exportReadyOnly: "処理済みのみ書き出す",
+    straightenPending: "未処理の写真を補正",
     reviewReasonsTitle: "確認が必要な理由",
     reviewFallbackTitle: "手動での四隅調整が必要です",
     reviewReasons: {
@@ -543,6 +575,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "내보내기 전 검토",
     reviewModalConfirm: "그래도 생성",
     reviewModalCancel: "먼저 검토",
+    partialExportTitle: "일부 사진이 준비되지 않았습니다",
+    partialExportMessage: (ready, total, format) => `전체 ${total}장 중 ${ready}장만 ${format.toUpperCase()}로 내보냅니다. 보정 대기 중이거나 처리에 실패한 사진은 제외됩니다.`,
+    exportReadyOnly: "준비된 사진만 내보내기",
+    straightenPending: "대기 중인 사진 보정",
     reviewReasonsTitle: "검토 권장 사유",
     reviewFallbackTitle: "수동 모서리 조정 필요",
     reviewReasons: {
@@ -583,6 +619,10 @@ export const reviewUiCopy: Record<LocaleValue, ReviewUiCopy> = {
     reviewModalTitle: "Revisar antes de exportar",
     reviewModalConfirm: "Exportar mesmo assim",
     reviewModalCancel: "Revisar primeiro",
+    partialExportTitle: "Algumas fotos não estão prontas",
+    partialExportMessage: (ready, total, format) => `A exportação em ${format.toUpperCase()} incluirá apenas ${ready} de ${total} fotos. Fotos pendentes de correção ou com erros serão ignoradas.`,
+    exportReadyOnly: "Exportar só as prontas",
+    straightenPending: "Corrigir pendentes",
     reviewReasonsTitle: "Motivos para revisão",
     reviewFallbackTitle: "Ajuste manual dos cantos necessário",
     reviewReasons: {
@@ -623,6 +663,7 @@ export type ErrorUiCopy = {
   canvasEncodeFailed: string;
   cornersImportNoImages: string;
   cornersImportNoMatch: (name: string) => string;
+  cornersImportAmbiguous: (name: string) => string;
   cornersImportDuplicate: (name: string) => string;
   cornersImportDimensionsNotReady: (name: string) => string;
   cornersImportEmpty: string;
@@ -648,6 +689,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "画布无法将图像编码为 JPEG。",
     cornersImportNoImages: "导入角点坐标前，请先导入图像。",
     cornersImportNoMatch: (name) => `已加载的图像中没有匹配 "${name}" 的角点数据。`,
+    cornersImportAmbiguous: (name) => `“${name}”匹配多张图片，请在角点文件中使用含扩展名的原始文件名。`,
     cornersImportDuplicate: (name) => `角点文件中包含重复的 "${name}" 条目。`,
     cornersImportDimensionsNotReady: (name) => `尚未获取图像 "${name}" 的尺寸信息。`,
     cornersImportEmpty: "角点文件中没有任何有效条目。",
@@ -671,6 +713,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "畫布無法將影像編碼為 JPEG。",
     cornersImportNoImages: "匯入角點座標前，請先匯入影像。",
     cornersImportNoMatch: (name) => `已載入的影像中沒有符合 "${name}" 的角點資料。`,
+    cornersImportAmbiguous: (name) => `「${name}」符合多張影像，請在角點檔案中使用含副檔名的原始檔名。`,
     cornersImportDuplicate: (name) => `角點檔案中包含重複的 "${name}" 項目。`,
     cornersImportDimensionsNotReady: (name) => `尚未取得影像 "${name}" 的尺寸資訊。`,
     cornersImportEmpty: "角點檔案中沒有任何有效項目。",
@@ -694,6 +737,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "Canvas could not encode the image as JPEG.",
     cornersImportNoImages: "Import images before importing corner coordinates.",
     cornersImportNoMatch: (name) => `No loaded image matches manual corners for "${name}".`,
+    cornersImportAmbiguous: (name) => `Multiple images match "${name}". Use the full original filename in the corners file.`,
     cornersImportDuplicate: (name) => `Manual corners contain duplicate entries for "${name}".`,
     cornersImportDimensionsNotReady: (name) => `Image dimensions are not ready for "${name}".`,
     cornersImportEmpty: "The manual corner file does not contain any entries.",
@@ -717,6 +761,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "El lienzo no pudo codificar la imagen como JPEG.",
     cornersImportNoImages: "Importa imágenes antes de importar las coordenadas de esquinas.",
     cornersImportNoMatch: (name) => `Ninguna imagen cargada coincide con las esquinas manuales de "${name}".`,
+    cornersImportAmbiguous: (name) => `Varias imágenes coinciden con «${name}». Usa el nombre de archivo original completo en el archivo de esquinas.`,
     cornersImportDuplicate: (name) => `Las esquinas manuales contienen entradas duplicadas para "${name}".`,
     cornersImportDimensionsNotReady: (name) => `Las dimensiones de la imagen no están listas para "${name}".`,
     cornersImportEmpty: "El archivo de esquinas manuales no contiene ninguna entrada.",
@@ -740,6 +785,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "Le canevas n’a pas pu encoder l’image au format JPEG.",
     cornersImportNoImages: "Importez des images avant d’importer les coordonnées des coins.",
     cornersImportNoMatch: (name) => `Aucune image chargée ne correspond aux coins manuels pour « ${name} ».`,
+    cornersImportAmbiguous: (name) => `Plusieurs images correspondent à « ${name} ». Utilisez le nom de fichier d’origine complet dans le fichier des coins.`,
     cornersImportDuplicate: (name) => `Les coins manuels contiennent des entrées en double pour « ${name} ».`,
     cornersImportDimensionsNotReady: (name) => `Les dimensions de l’image ne sont pas prêtes pour « ${name} ».`,
     cornersImportEmpty: "Le fichier de coins manuels ne contient aucune entrée.",
@@ -763,6 +809,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "Das Canvas konnte das Bild nicht als JPEG codieren.",
     cornersImportNoImages: "Importieren Sie Bilder, bevor Sie Eckkoordinaten importieren.",
     cornersImportNoMatch: (name) => `Kein geladenes Bild stimmt mit den manuellen Ecken für "${name}" überein.`,
+    cornersImportAmbiguous: (name) => `Mehrere Bilder passen zu „${name}“. Verwende in der Eckpunktdatei den vollständigen ursprünglichen Dateinamen.`,
     cornersImportDuplicate: (name) => `Manuelle Ecken enthalten doppelte Einträge für "${name}".`,
     cornersImportDimensionsNotReady: (name) => `Bildabmessungen sind für "${name}" noch nicht bereit.`,
     cornersImportEmpty: "Die manuelle Eckendatei enthält keine Einträge.",
@@ -786,6 +833,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "キャンバスで画像を JPEG としてエンコードできませんでした。",
     cornersImportNoImages: "角の座標をインポートする前に画像をインポートしてください。",
     cornersImportNoMatch: (name) => `「${name}」の手動角点に一致する読み込み済み画像がありません。`,
+    cornersImportAmbiguous: (name) => `「${name}」に一致する画像が複数あります。角点ファイルには拡張子を含む元のファイル名を指定してください。`,
     cornersImportDuplicate: (name) => `手動角点ファイルに「${name}」の重複エントリーが含まれています。`,
     cornersImportDimensionsNotReady: (name) => `画像「${name}」のサイズ情報を取得できていません。`,
     cornersImportEmpty: "手動角点ファイルにエントリーが含まれていません。",
@@ -809,6 +857,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "캔버스에서 이미지를 JPEG로 인코딩할 수 없습니다.",
     cornersImportNoImages: "모서리 좌표를 가져오기 전에 먼저 이미지를 가져오세요.",
     cornersImportNoMatch: (name) => `"${name}"의 수동 모서리와 일치하는 로드된 이미지가 없습니다.`,
+    cornersImportAmbiguous: (name) => `"${name}"에 해당하는 이미지가 여러 개입니다. 모서리 파일에 확장자를 포함한 원본 파일 이름을 입력하세요.`,
     cornersImportDuplicate: (name) => `수동 모서리 파일에 "${name}"에 대한 중복 항목이 포함되어 있습니다.`,
     cornersImportDimensionsNotReady: (name) => `이미지 "${name}"의 크기 정보를 아직 가져오지 못했습니다.`,
     cornersImportEmpty: "수동 모서리 파일에 유효한 항목이 없습니다.",
@@ -832,6 +881,7 @@ export const errorUiCopy: Record<LocaleValue, ErrorUiCopy> = {
     canvasEncodeFailed: "O canvas não conseguiu codificar a imagem como JPEG.",
     cornersImportNoImages: "Importe imagens antes de importar as coordenadas dos cantos.",
     cornersImportNoMatch: (name) => `Nenhuma imagem carregada corresponde aos cantos manuais de "${name}".`,
+    cornersImportAmbiguous: (name) => `Várias imagens correspondem a "${name}". Use o nome original completo do arquivo no arquivo de cantos.`,
     cornersImportDuplicate: (name) => `Os cantos manuais contêm entradas duplicadas para "${name}".`,
     cornersImportDimensionsNotReady: (name) => `As dimensões da imagem não estão prontas para "${name}".`,
     cornersImportEmpty: "O arquivo de cantos manuais não contém nenhuma entrada.",
@@ -2765,6 +2815,8 @@ export function formatAppError(
         return copy.cornersImportNoImages;
       case "corners-import-no-match":
         return copy.cornersImportNoMatch(String(params?.name ?? ""));
+      case "corners-import-ambiguous":
+        return copy.cornersImportAmbiguous(String(params?.name ?? ""));
       case "corners-import-duplicate":
         return copy.cornersImportDuplicate(String(params?.name ?? ""));
       case "corners-import-dimensions-not-ready":

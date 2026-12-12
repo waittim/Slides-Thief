@@ -60,60 +60,22 @@ test("shouldWarnOnUnload does not warn when all slides have been exported and ar
   );
 });
 
-test("hasFreshExport correctly evaluates presence and staleness of export artifacts", () => {
-  // Undefined / empty
-  assert.equal(hasFreshExport(undefined), false);
-  assert.equal(hasFreshExport({}), false);
-
-  // Fresh PDF export
-  assert.equal(
-    hasFreshExport({
-      pdf: { isStale: false },
-    }),
-    true,
-  );
-
-  // Stale PDF export
-  assert.equal(
-    hasFreshExport({
-      pdf: { isStale: true },
-    }),
-    false,
-  );
-
-  // Fresh JPG export
-  assert.equal(
-    hasFreshExport({
-      jpg: { isStale: false },
-    }),
-    true,
-  );
-
-  // Stale JPG export
-  assert.equal(
-    hasFreshExport({
-      jpg: { isStale: true },
-    }),
-    false,
-  );
-
-  // One fresh and one stale
-  assert.equal(
-    hasFreshExport({
-      pdf: { isStale: true },
-      jpg: { isStale: false },
-    }),
-    true,
-  );
-
-  // Both stale
-  assert.equal(
-    hasFreshExport({
-      pdf: { isStale: true },
-      jpg: { isStale: true },
-    }),
-    false,
-  );
+test("only a complete, current PDF or JPG covers the deck on unload", () => {
+  const complete = { pageCount: 2, isStale: false };
+  const stale = { pageCount: 2, isStale: true };
+  const partial = { pageCount: 1, isStale: false };
+  assert.equal(hasFreshExport(undefined, 2), false);
+  assert.equal(hasFreshExport({}, 2), false);
+  for (const format of ["pdf", "jpg"]) {
+    assert.equal(hasFreshExport({ [format]: complete }, 2), true);
+    assert.equal(hasFreshExport({ [format]: stale }, 2), false);
+    assert.equal(hasFreshExport({ [format]: partial }, 2), false);
+  }
+  assert.equal(hasFreshExport({ pdf: stale, jpg: complete }, 2), true);
+  assert.equal(hasFreshExport({ pdf: complete, jpg: stale }, 2), true);
+  assert.equal(hasFreshExport({ pdf: stale, jpg: stale }, 2), false);
+  assert.equal(hasFreshExport({ pdf: stale, jpg: partial }, 2), false);
+  assert.equal(hasFreshExport({ pdf: partial, jpg: partial }, 2), false);
 });
 
 test("handleBeforeUnloadEvent prevents default, sets returnValue, and returns empty string", () => {

@@ -62,7 +62,9 @@ export type AutoDetectionSnapshot = {
 
 type SlideBase = {
   id: string;
+  /** The image used for processing may be a JPEG converted from HEIC/HEIF. */
   file: File;
+  /** Original filename shared by the sidebar, duplicate checks and manual corner JSON. */
   name: string;
   url: string;
   width: number;
@@ -185,6 +187,7 @@ export type ExportFormat = "pdf" | "jpg";
 
 export type ExportArtifact = {
   format: ExportFormat;
+  pageCount: number;
   url: string;
   filename: string;
   byteLength: number;
@@ -202,7 +205,7 @@ export type ExportWorkerRequest = {
 
 export type ExportWorkerMessage =
   | { type: "export-progress"; format?: ExportFormat; current: number; total: number; name: string }
-  | { type: "export-complete"; format?: ExportFormat; buffer: ArrayBuffer; pdf?: ArrayBuffer; filename: string; mimeType?: string }
+  | { type: "export-complete"; format?: ExportFormat; pageCount: number; buffer: ArrayBuffer; pdf?: ArrayBuffer; filename: string; mimeType?: string }
   | { type: "error"; error: string; errorCode?: AppErrorCode; errorParams?: Record<string, string | number> };
 
 export type WorkerMessage = DetectionWorkerMessage | ExportWorkerMessage;

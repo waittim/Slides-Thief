@@ -1,4 +1,5 @@
 import { test, expect, openApp } from "./fixtures";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const fixture = fileURLToPath(new URL("../../../tests/fixtures/detection/synthetic/light-slide-dark-wall.png", import.meta.url));
@@ -10,7 +11,7 @@ test("converts a real HEIC image locally and exports it as a PDF", async ({ page
   await openApp(page);
   await page.locator('input[type="file"]').setInputFiles(heicFixture);
 
-  await expect(page.locator("button.slideSelectButton").filter({ hasText: "light-slide-dark-wall.jpg" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('button.slideSelectButton[title="light-slide-dark-wall.heic"] img')).toBeVisible({ timeout: 30_000 });
   const autoStraighten = page.getByRole("button", { name: "Auto straighten" });
   await expect(autoStraighten).toBeEnabled({ timeout: 30_000 });
   await autoStraighten.click();
@@ -30,7 +31,9 @@ test("converts a real HEIC image locally and exports it as a PDF", async ({ page
   await page.locator(".manualQuadsSummary").click();
   const cornersDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export corners" }).click();
-  expect((await cornersDownload).suggestedFilename()).toBe("manual_quads.json");
+  const corners = await cornersDownload;
+  expect(corners.suggestedFilename()).toBe("manual_quads.json");
+  expect(Object.keys(JSON.parse(await readFile(await corners.path(), "utf8")))).toEqual(["light-slide-dark-wall.heic"]);
 
   const telemetry = await page.evaluate(() =>
     ((window as Window & { dataLayer?: unknown[] }).dataLayer ?? []).map((entry) =>
@@ -47,6 +50,39 @@ test("converts a real HEIC image locally and exports it as a PDF", async ({ page
   ]);
   expect(telemetry.find((entry) => Array.isArray(entry) && entry[1] === "pdf_export_success"))
     .toEqual(["event", "pdf_export_success", { page_count: 1 }]);
+});
+
+test("keeps appended HEIC and JPEG sources separate through manual corner import and export", async ({ page }) => {
+  await openApp(page);
+  const input = page.locator('input[type="file"][accept*="image"]');
+  await input.setInputFiles(heicFixture);
+  const original = page.locator('button.slideSelectButton[title="light-slide-dark-wall.heic"] img');
+  await expect(original).toBeVisible({ timeout: 30_000 });
+
+  // Use the browser's local conversion as a second input with the same stem.
+  const jpegBytes = await original.evaluate(async (image: HTMLImageElement) => {
+    if (!image.src.startsWith("blob:")) throw new Error("Expected a local preview");
+    const data = await (await fetch(image.src)).arrayBuffer();
+    return Array.from(new Uint8Array(data));
+  });
+  await input.setInputFiles({ name: "light-slide-dark-wall.jpg", mimeType: "image/jpeg", buffer: Buffer.from(jpegBytes) });
+  await expect(page.locator("button.slideSelectButton")).toHaveCount(2);
+  await input.setInputFiles(heicFixture);
+  await expect(page.getByRole("alert")).toHaveText("Skipped 1 duplicate file");
+  await page.getByRole("button", { name: "Auto straighten" }).click();
+  await expect(page.locator(".exportPdfButton")).toBeEnabled({ timeout: 30_000 });
+  await page.locator(".manualQuadsSummary").click();
+  const quads = {
+    "light-slide-dark-wall.heic": [[-1, 20], [300, 20], [300, 210], [20, 210]],
+    "light-slide-dark-wall.jpg": [[30, 10], [290, 10], [290, 200], [30, 200]],
+  };
+  await page.locator('input[type="file"][accept*="json"]').setInputFiles({
+    name: "manual_quads.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(quads)),
+  });
+  await expect(page.locator(".cornerInput").first()).toHaveValue("-1");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export corners" }).click();
+  expect(JSON.parse(await readFile(await (await download).path(), "utf8"))).toEqual(quads);
 });
 
 test("imports, auto-detects, edits, undoes/redoes, and exports a PDF", async ({ page }) => {

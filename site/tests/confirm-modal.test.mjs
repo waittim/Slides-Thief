@@ -46,6 +46,14 @@ test("all 9 locales contain required confirmation modal copy", () => {
     assert.ok(reviewCopy.reviewModalCancel.length > 0);
     assert.equal(typeof reviewCopy.reviewConfirmation, "function");
     assert.ok(reviewCopy.reviewConfirmation(2).length > 0);
+
+    assert.ok(reviewCopy.partialExportTitle.length > 0);
+    assert.ok(reviewCopy.exportReadyOnly.length > 0);
+    assert.ok(reviewCopy.straightenPending.length > 0);
+    for (const format of ["pdf", "jpg"]) {
+      const message = reviewCopy.partialExportMessage(2, 5, format);
+      assert.ok(message.includes("2") && message.includes("5") && message.includes(format.toUpperCase()));
+    }
   }
 });
 

@@ -414,7 +414,7 @@ export function SlideSidebar({
                 byteLength={jpgArtifact.byteLength}
                 isStale={isJpgStale}
                 isIOS={isIOS}
-                multiSlideJpg={readySlides.length > 1}
+                multiSlideJpg={jpgArtifact.pageCount > 1}
                 text={text}
               />
             ) : null}

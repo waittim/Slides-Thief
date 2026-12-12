@@ -1,4 +1,5 @@
 import type { Quad } from "../detection/types";
+import { clampQuadCoordinate } from "./perspective.ts";
 import type { SlideItem } from "./types";
 
 export function cloneQuad(quad: Quad): Quad {
@@ -48,7 +49,7 @@ export function restoreAutoDetection(slide: SlideItem): SlideItem {
 
 /**
  * Adapts a quad from a source image coordinate system to a target image coordinate system
- * using normalized percentage ratios, and clamps each corner safely to [0, targetWidth] and [0, targetHeight].
+ * using normalized ratios and preserving the editor's out-of-frame allowance.
  * Preserves corner order: top-left (0), top-right (1), bottom-right (2), bottom-left (3).
  */
 export function adaptQuadToDimensions(
@@ -61,13 +62,14 @@ export function adaptQuadToDimensions(
   if (sourceWidth <= 0 || sourceHeight <= 0 || targetWidth <= 0 || targetHeight <= 0) {
     return cloneQuad(quad);
   }
-  return quad.map(([x, y]) => {
-    const u = Math.max(0, Math.min(1, x / sourceWidth));
-    const v = Math.max(0, Math.min(1, y / sourceHeight));
-    const targetX = Math.max(0, Math.min(targetWidth, Math.round(u * targetWidth * 100) / 100));
-    const targetY = Math.max(0, Math.min(targetHeight, Math.round(v * targetHeight * 100) / 100));
-    return [targetX, targetY];
-  }) as Quad;
+  function adapt(value: number, source: number, target: number) {
+    const scaled = source === target ? value : Math.round((value / source) * target * 100) / 100;
+    return clampQuadCoordinate(scaled, target);
+  }
+  return quad.map(([x, y]) => [
+    adapt(x, sourceWidth, targetWidth),
+    adapt(y, sourceHeight, targetHeight),
+  ]) as Quad;
 }
 
 /**

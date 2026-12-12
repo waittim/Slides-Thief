@@ -114,6 +114,7 @@ async function exportPdf(files: JobFile[], slides: ExportSlide[], settings: Sett
     {
       type: "export-complete",
       format: "pdf",
+      pageCount: pdf.getPageCount(),
       buffer: transfer,
       pdf: transfer,
       filename,
@@ -160,6 +161,7 @@ async function exportJpgArchive(files: JobFile[], slides: ExportSlide[], setting
       {
         type: "export-complete",
         format: "jpg",
+        pageCount: 1,
         buffer: transfer,
         filename,
         mimeType: "image/jpeg",
@@ -225,6 +227,7 @@ async function exportJpgArchive(files: JobFile[], slides: ExportSlide[], setting
     {
       type: "export-complete",
       format: "jpg",
+      pageCount: slides.length,
       buffer: transfer,
       filename,
       mimeType: "application/zip",

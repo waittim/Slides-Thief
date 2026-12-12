@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, openApp } from "./fixtures";
 
 test("persists theme preference across page reload", async ({ page }) => {
   await page.goto("/");
@@ -245,7 +245,7 @@ for (const version of [1, 2]) {
     await page.addInitScript((storedVersion) => {
       localStorage.setItem("slides_thief_user_preferences", JSON.stringify({ version: storedVersion, telemetry: false }));
     }, version);
-    await page.goto("/");
+    await openApp(page);
     const infoButton = page.locator("button.infoButton:visible").first();
     await infoButton.click();
     await page.getByRole("button", { name: /Usage analytics|使用统计/i }).click();

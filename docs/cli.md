@@ -26,6 +26,10 @@ Use a new output directory for each run. A successful run produces the requested
 
 The web app additionally accepts WebP but does not accept TIFF. See [FAQ](faq.md).
 
+The CLI identifies cached HEIC and HEIF conversions by source path and file
+contents. Different folders can share a work directory even if cameras reuse
+filenames. Earlier conversions keyed only by filename are ignored.
+
 ## Outputs
 
 - `flattened_slides.pdf` (or the name passed to `--pdf-name`)
@@ -82,16 +86,18 @@ The web app accepts 16:9, 4:3, 16:10, A4, Letter and custom source ratios. Its P
 | `--jpeg-quality` | `92` | JPEG quality for corrected images |
 | `--enhancement` | `original` | Readability pass: `original`, `clean`, `high-contrast`, or `bw` (document scan with illumination normalization and shadow removal) |
 | `--grayscale` | — | Deprecated alias for `--enhancement bw` |
-| `--clean-converted` | off | Remove intermediate converted JPEGs after the run |
+| `--clean-converted` | off | Remove only this batch's converted JPEGs after the run |
 
 ## Manual correction pass
 
-When automatic detection needs correction, edit corners in `manual_review.html`, export `manual_quads.json`, and run again with `--manual PATH_TO_JSON`. Point order is top-left, top-right, bottom-right, bottom-left.
+When automatic detection needs correction, edit corners in `manual_review.html`, export `manual_quads.json`, and run again with `--manual PATH_TO_JSON`. Point order is top-left, top-right, bottom-right, bottom-left. Use full original filenames when photos share a [filename stem](output-schema.md#manual-corner-input).
 
-The CLI validates this file before any perspective transform. Every entry must
-contain four finite `[x, y]` points, the filename or stem must match an input
-image, and all points must be inside that image in the documented order. An
-invalid entry names the manual file, source image, and corner in the error.
+The CLI checks the filename or stem and validates each set of four finite
+`[x, y]` points before applying perspective correction. The corners must form
+a convex quadrilateral in the documented order. If a corner falls outside the
+photo, the web editor, review page and CLI allow up to 30% of the image width
+on either side and 30% of the height above or below. Each margin rounds to
+the nearest whole pixel, with half pixels rounded up.
 
 ```bash
 slides-thief INPUT_DIRECTORY \

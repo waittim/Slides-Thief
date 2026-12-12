@@ -1,5 +1,16 @@
 import type { Quad } from "../detection/types";
 
+export const QUAD_OUTSIDE_RATIO = 0.3;
+
+/** Editing and JSON validation use the same allowance in source pixels on each axis. */
+export function maxQuadOutside(size: number) {
+  return Math.round(size * QUAD_OUTSIDE_RATIO);
+}
+
+export function clampQuadCoordinate(value: number, size: number, maxOutside = maxQuadOutside(size)) {
+  return Math.max(-maxOutside, Math.min(size + maxOutside, value));
+}
+
 export function solveLinearSystem(matrix: number[][], vector: number[]) {
   const n = vector.length;
   const rows = matrix.map((row, index) => [...row, vector[index]]);
@@ -103,11 +114,15 @@ export function extrapolateCorner(
     yH + yV - yOpp,
   ];
 
-  if (options?.mode === "affine") {
+  function withCorner([x, y]: [number, number]): Quad {
     const next = quad.map(([x, y]) => [x, y]) as Quad;
-    next[k] = affinePoint;
+    next[k] = options?.imageWidth && options?.imageHeight
+      ? [clampQuadCoordinate(x, options.imageWidth), clampQuadCoordinate(y, options.imageHeight)]
+      : [x, y];
     return next;
   }
+
+  if (options?.mode === "affine") return withCorner(affinePoint);
 
   // 2. Perspective ray convergence
   const vHOpp = [xV - xOpp, yV - yOpp];
@@ -115,11 +130,7 @@ export function extrapolateCorner(
   const lHOpp = Math.hypot(vHOpp[0], vHOpp[1]);
   const lVOpp = Math.hypot(vVOpp[0], vVOpp[1]);
 
-  if (lHOpp < 1e-6 || lVOpp < 1e-6) {
-    const next = quad.map(([x, y]) => [x, y]) as Quad;
-    next[k] = affinePoint;
-    return next;
-  }
+  if (lHOpp < 1e-6 || lVOpp < 1e-6) return withCorner(affinePoint);
 
   const uHOpp = [vHOpp[0] / lHOpp, vHOpp[1] / lHOpp];
   const uVOpp = [vVOpp[0] / lVOpp, vVOpp[1] / lVOpp];
@@ -159,17 +170,5 @@ export function extrapolateCorner(
     }
   }
 
-  // 3. Optional clamping if image boundaries are provided
-  if (options?.imageWidth && options?.imageHeight) {
-    const maxOutsideX = Math.round(options.imageWidth * 0.3);
-    const maxOutsideY = Math.round(options.imageHeight * 0.3);
-    resultPoint = [
-      Math.max(-maxOutsideX, Math.min(options.imageWidth + maxOutsideX, resultPoint[0])),
-      Math.max(-maxOutsideY, Math.min(options.imageHeight + maxOutsideY, resultPoint[1])),
-    ];
-  }
-
-  const next = quad.map(([x, y]) => [x, y]) as Quad;
-  next[k] = [Math.round(resultPoint[0] * 100) / 100, Math.round(resultPoint[1] * 100) / 100];
-  return next;
+  return withCorner([Math.round(resultPoint[0] * 100) / 100, Math.round(resultPoint[1] * 100) / 100]);
 }
