@@ -8,6 +8,70 @@ const readCalls = (page: Page) => page.evaluate(() => {
   return layer.map((item) => Array.from(item));
 });
 
+test("the consent bar keeps both choices visible and leaves the editor usable without a choice", async ({ page }) => {
+  await page.route("**/v1", (route) => route.abort());
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/zh-cn/");
+  const bar = page.locator(".analyticsConsentBanner");
+  const toggle = bar.locator(".analyticsConsentToggle");
+  const reject = bar.getByRole("button", { name: "拒绝" });
+  const accept = bar.getByRole("button", { name: "接受" });
+  await expect(reject).toBeInViewport({ ratio: 1 });
+  await expect(accept).toBeInViewport({ ratio: 1 });
+  expect((await reject.boundingBox())?.y).toBe((await accept.boundingBox())?.y);
+  await expect(bar.locator("p button")).toHaveCount(0);
+  const details = bar.getByRole("button", { name: "查看详情" });
+  expect((await details.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(accept).toBeHidden();
+  await expect(toggle).toContainText("无 Cookie");
+  await toggle.press("Enter");
+  await expect(reject).toBeVisible();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  expect((await readCalls(page)).filter(([cmd, action]) => cmd === "consent" && action === "update")).toHaveLength(0);
+
+  await page.locator(".emptySampleBtn").click();
+  await page.getByRole("button", { name: "自动校正", exact: true }).click();
+  await expect(page.locator(".cornerHandle")).toHaveCount(4);
+  for (const selector of [".exportPdfButton", ".exportJpgButton", ".dropzone", ".slideDeleteButton", ".inspectorToggle"]) {
+    await page.locator(selector).first().click({ trial: true });
+  }
+  await expect(accept).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(page.locator(".prefsBar")).toBeVisible();
+  await expect.poll(async () => {
+    const canvas = await page.locator(".canvasWrap canvas").first().boundingBox();
+    const banner = await bar.boundingBox();
+    return canvas && banner && canvas.y + canvas.height <= banner.y;
+  }).toBe(true);
+  await expect(reject).toBeInViewport({ ratio: 1 });
+});
+
+test("a late policy response leaves the article in place and its footer reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/v1", async (route) => {
+    await pending;
+    await route.abort();
+  });
+  await page.goto("/docs/", { waitUntil: "domcontentloaded" });
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toBeVisible();
+  const top = (await heading.boundingBox())!.y;
+  release();
+  const panel = page.locator(".readingAnalytics");
+  const reject = panel.getByRole("button", { name: "Reject" });
+  const accept = panel.getByRole("button", { name: "Accept" });
+  await expect(accept).toBeInViewport({ ratio: 1 });
+  await expect(reject).toBeInViewport({ ratio: 1 });
+  expect((await heading.boundingBox())!.y).toBeCloseTo(top, 0);
+  expect((await reject.boundingBox())?.y).toBe((await accept.boundingBox())?.y);
+  await page.locator(".readingFooter a").last().click({ trial: true });
+  await expect(accept).toBeInViewport({ ratio: 1 });
+});
+
 test("static articles and editor share the choice without leaking URLs or overriding editor settings", async ({ page }) => {
   let scripts = 0;
   await page.route("**/v1", (route) => route.abort());

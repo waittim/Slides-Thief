@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Pages build now includes the editor's initial content before JavaScript loads. Mobile users can expand the workflow steps and access help before making an analytics choice.
 - Search engines receive canonical HTML pages and language alternatives. Markdown documentation, the agent indexes and JSON contracts remain available separately.
 
+### Fixed
+
+- The analytics prompt has its own space below the editor and articles. You can collapse it without choosing, reach all editing controls and read the notice with consistent line spacing.
+
 ## [3.1.4] - 2026-12-12
 
 ### Fixed

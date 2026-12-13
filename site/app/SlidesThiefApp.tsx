@@ -46,6 +46,7 @@ import { useSlideDeck } from "./hooks/useSlideDeck";
 import { useWindowImport } from "./hooks/useWindowImport";
 import { hasFreshExport, shouldWarnOnUnload } from "./lib/before-unload";
 import { AboutModal } from "./components/AboutModal";
+import { AnalyticsConsentBanner } from "./components/AnalyticsConsentBanner";
 import { CanvasQuadEditor } from "./components/CanvasQuadEditor";
 import { generateSampleSlideFile } from "./lib/sample-slide";
 import { Header } from "./components/Header";
@@ -58,7 +59,7 @@ import { PRODUCT_METADATA } from "./product-metadata";
 const APP_VERSION = PRODUCT_METADATA.version;
 
 export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: LocaleValue }) {
-  const appRef = useRef<HTMLDivElement | null>(null);
+  const shellRef = useRef<HTMLElement | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [busyText, setBusyText] = useState("");
   const [exportArtifacts, setExportArtifacts] = useState<{ pdf?: ExportArtifact; jpg?: ExportArtifact }>({});
@@ -1182,7 +1183,10 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
   const wasEditorFirstRef = useRef(false);
 
   useEffect(() => {
-    if (showEditorFirst && !wasEditorFirstRef.current) window.scrollTo(0, 0);
+    if (showEditorFirst && !wasEditorFirstRef.current) {
+      window.scrollTo(0, 0);
+      shellRef.current?.scrollTo(0, 0);
+    }
     wasEditorFirstRef.current = showEditorFirst;
   }, [showEditorFirst]);
 
@@ -1290,7 +1294,6 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
 
   return (
     <div
-      ref={appRef}
       className="app"
       data-hydrated={preferencesReady || undefined}
       aria-busy={busy || Boolean(busyText)}
@@ -1345,6 +1348,7 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
       />
 
       <main
+        ref={shellRef}
         className={`shell ${inspectorCollapsed ? "inspectorCollapsed" : ""}`}
         aria-hidden={isAnyModalOpen || undefined}
         inert={isAnyModalOpen ? true : undefined}
@@ -1451,26 +1455,12 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
       />
 
       {showAnalyticsChoice && (
-        <section
-          className="analyticsConsentBanner"
-          aria-labelledby="analytics-consent-title"
-          aria-hidden={isAnyModalOpen || undefined}
-          inert={isAnyModalOpen ? true : undefined}
-        >
-          <div className="analyticsConsentBody">
-            <strong id="analytics-consent-title">{analyticsConsentCopy[locale].title}</strong>
-            <p>
-              {analyticsConsentCopy[locale].description}{" "}
-              <button type="button" className="analyticsConsentDetails" onClick={openTelemetryInfo}>
-                {analyticsConsentCopy[locale].details}
-              </button>
-            </p>
-          </div>
-          <div className="analyticsConsentActions">
-            <Button onClick={() => setTelemetry(false)}>{analyticsConsentCopy[locale].reject}</Button>
-            <Button variant="accent" onClick={() => setTelemetry(true)}>{analyticsConsentCopy[locale].accept}</Button>
-          </div>
-        </section>
+        <AnalyticsConsentBanner
+          locale={locale}
+          inactive={isAnyModalOpen}
+          onDetails={openTelemetryInfo}
+          onChoose={setTelemetry}
+        />
       )}
 
       <ConfirmModal

@@ -59,17 +59,16 @@ function Example({ zh }: { zh: boolean }) {
   );
 }
 
-export function ReadingPage({ page }: { page: Page }) {
+function ReadingContent({ page }: { page: Page }) {
   const { locale, heading, kind, alternates } = page;
   const text = copy[locale];
-  const analytics = analyticsConsentCopy[locale];
   const zh = locale === "zh-CN";
   const other = zh ? "en" : "zh-CN";
   const home = localUrl(homePath(locale));
   const open = zh ? "打开工具" : "Open editor";
   const isGuide = kind === "guide";
   return (
-    <>
+    <div className="readingContent">
       <header className="siteHeader">
         <div className="siteHeaderInner">
           <a className="brand" href={home}><span className="brandMark" aria-hidden="true">ST</span>Slides Thief</a>
@@ -84,19 +83,6 @@ export function ReadingPage({ page }: { page: Page }) {
           <a href={localUrl("docs/faq/")} hrefLang="en" aria-current={page.path === "docs/faq/" ? "page" : undefined}>{text.faq}</a>
           <a href={localUrl("docs/cli/")} hrefLang="en" aria-current={page.path === "docs/cli/" ? "page" : undefined}>CLI</a>
         </nav>
-        <details className="readingAnalytics" hidden data-analytics-path={page.path}
-          data-full={text.telemetryEnabled} data-off={text.telemetryDisabled} data-cookieless={analytics.limited}>
-          <summary>{analytics.title} · <span /></summary>
-          <p>{zh
-            ? "接受后 Google Analytics 可使用统计 Cookie。美国、澳大利亚和新西兰默认开启，其他及未知地区选择前仅向 Google 发送无 Cookie 访问测量信号。拒绝后停止统计。"
-            : "Accept to allow Google Analytics cookies. They are on by default in the US, Australia and New Zealand. Elsewhere, including unknown locations, Google receives only cookieless visit signals until you choose. Reject to stop analytics."}
-          </p>
-          <div>
-            <a href={localUrl("privacy.html")} hrefLang="en">{analytics.privacyNotice}</a>
-            <button type="button" data-reject="">{analytics.reject}</button>
-            <button type="button" data-accept="">{analytics.accept}</button>
-          </div>
-        </details>
         <article>
           <h1>{heading}</h1>
           {kind !== "doc" && <p className="readingLead">{page.description}</p>}
@@ -118,6 +104,30 @@ export function ReadingPage({ page }: { page: Page }) {
           <a href={localUrl("privacy.html")} hrefLang="en">{zh ? "隐私说明" : "Privacy"}</a>
         </footer>
       </main>
-    </>
+    </div>
+  );
+}
+
+export function ReadingPage({ page }: { page: Page }) {
+  const text = copy[page.locale];
+  const analytics = analyticsConsentCopy[page.locale];
+  const zh = page.locale === "zh-CN";
+  return (
+    <div className="readingLayout">
+      <ReadingContent page={page} />
+      <details className="readingAnalytics" hidden data-analytics-path={page.path}
+        data-full={text.telemetryEnabled} data-off={text.telemetryDisabled} data-cookieless={analytics.limited}>
+        <summary>{analytics.title} · <span /></summary>
+        <p>{zh
+          ? "接受后 Google Analytics 可使用统计 Cookie。美国、澳大利亚和新西兰默认开启，其他及未知地区选择前仅向 Google 发送无 Cookie 访问测量信号。拒绝后停止统计。"
+          : "Accept to allow Google Analytics cookies. They are on by default in the US, Australia and New Zealand. Elsewhere, including unknown locations, Google receives only cookieless visit signals until you choose. Reject to stop analytics."}
+        </p>
+        <div>
+          <a href={localUrl("privacy.html")} hrefLang="en">{analytics.privacyNotice}</a>
+          <button type="button" data-reject="">{analytics.reject}</button>
+          <button type="button" data-accept="">{analytics.accept}</button>
+        </div>
+      </details>
+    </div>
   );
 }
