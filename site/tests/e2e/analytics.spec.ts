@@ -1,0 +1,91 @@
+import type { Page } from "@playwright/test";
+import { test, expect, openApp } from "./fixtures";
+
+const key = "slides_thief_user_preferences";
+const tag = "script[data-analytics-id]";
+const readCalls = (page: Page) => page.evaluate(() => {
+  const layer: IArguments[] = Reflect.get(window, "dataLayer") ?? [];
+  return layer.map((item) => Array.from(item));
+});
+
+test("static articles and editor share the choice without leaking URLs or overriding editor settings", async ({ page }) => {
+  let scripts = 0;
+  await page.route("**/v1", (route) => route.abort());
+  await page.route("https://www.googletagmanager.com/**", (route) => {
+    scripts++;
+    return route.fulfill({ contentType: "application/javascript", body: "" });
+  });
+  await page.goto("/zh-cn/guides/?name=private.jpg#personal");
+  const panel = page.locator(".readingAnalytics");
+  await expect(panel.locator("summary")).toContainText("无 Cookie");
+  await expect(panel.getByRole("button", { name: "接受" })).toBeVisible();
+  await expect.poll(() => scripts).toBe(1);
+  const before = await readCalls(page);
+  expect(before[0][2].analytics_storage).toBe("denied");
+  expect(before.find(([cmd]) => cmd === "config")?.[2].page_location).toBe("https://slidesthief.com/zh-cn/guides/");
+  expect(JSON.stringify(before)).not.toMatch(/private|#personal/);
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  await panel.getByRole("button", { name: "接受" }).click();
+  await expect(panel.locator("summary")).toContainText("已启用");
+  const after = await readCalls(page);
+  expect(after.filter(([cmd]) => cmd === "config")).toHaveLength(1);
+  expect(after.at(-1)?.[2].analytics_storage).toBe("granted");
+
+  await openApp(page);
+  await expect(page.locator(tag)).toHaveCount(1);
+  expect((await readCalls(page))[0][2].analytics_storage).toBe("granted");
+  await page.locator(".prefsBar .themeSetting select").selectOption("dark");
+  await page.goto("/docs/cli/");
+  await expect(panel.locator("summary")).toContainText("Enabled");
+  expect((await readCalls(page)).find(([cmd]) => cmd === "config")?.[2].page_location).toBe("https://slidesthief.com/docs/cli/");
+  await panel.locator("summary").click();
+  await panel.getByRole("button", { name: "Reject" }).click();
+  await expect(panel.locator("summary")).toContainText("Disabled");
+  const beforeReturn = scripts;
+  await openApp(page);
+  await expect(page.locator(".prefsBar .themeSetting select")).toHaveValue("dark");
+  await expect(page.locator(tag)).toHaveCount(0);
+  await page.goto("/heic-to-pdf/");
+  await expect(panel.locator("summary")).toContainText("Disabled");
+  await expect(page.locator(tag)).toHaveCount(0);
+  expect(scripts).toBe(beforeReturn);
+});
+
+test("stored refusal beats the region even after 180 days, and privacy has no analytics", async ({ page }) => {
+  let attempts = 0;
+  await page.route(/googletagmanager\.com|google-analytics\.com|\/v1$/, (route) => {
+    attempts++;
+    return route.abort();
+  });
+  await page.goto("/privacy.html");
+  await expect(page.locator("h1")).toHaveText("Privacy notice");
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({
+    version: 3, analyticsConsent: { version: 1, granted: false, decidedAt: "2020-01-01T00:00:00Z" },
+  })), key);
+  await openApp(page);
+  await expect(page.locator(tag)).toHaveCount(0);
+  await expect(page.locator(".analyticsConsentBanner")).toHaveCount(0);
+  await page.goto("/docs/");
+  await expect(page.locator(".readingAnalytics summary")).toContainText("Disabled");
+  expect(attempts).toBe(0);
+});
+
+test("declining in another tab turns off the editor and persists across later preference saves", async ({ page, context, baseURL }) => {
+  await context.route(/googletagmanager\.com|google-analytics\.com/, (route) =>
+    route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+  await context.route("**/v1", (route) => route.abort());
+  await openApp(page);
+  await expect(page.locator(tag)).toHaveCount(1);
+  const other = await context.newPage();
+  try {
+    await other.goto(new URL("/guides/", baseURL).href);
+    await other.locator(".readingAnalytics").getByRole("button", { name: "Reject" }).click();
+    await expect.poll(() => page.evaluate(() => Reflect.get(window, "ga-disable-G-74RGGMV3PH"))).toBe(true);
+    await page.locator(".prefsBar .themeSetting select").selectOption("dark");
+    await page.reload();
+    await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
+    await expect(page.locator(tag)).toHaveCount(0);
+  } finally {
+    await other.close();
+  }
+});

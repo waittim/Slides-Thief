@@ -3,8 +3,9 @@
 This Cloudflare Worker gives the browser a binary decision before any Google
 Analytics tag loads. It returns `{"version":1,"defaultAllowed":boolean}`
 without a country code. Only `US`, `AU`, and `NZ` currently return `true`;
-unknown locations return `false`. The web app fails closed if this service is
-unavailable or its response is invalid.
+unknown locations return `false`. Without a saved choice the editor and reading pages use cookieless GA4 signals
+if the decision is false, unavailable or invalid. A saved rejection disables the
+tag and takes priority over the region. No country is returned to the browser.
 
 The Worker must be deployed before the 3.0.0 web release. The included Wrangler
 configuration uses a `workers.dev` subdomain, so it does not require moving the
@@ -14,7 +15,7 @@ Actions repository variable `ANALYTICS_POLICY_URL` to this URL before building
 GitHub Pages. Set `VITE_ANALYTICS_POLICY_URL` to the same URL
 for any Sites/SSR build. The web app's fallback URL is
 `https://analytics-policy.slidesthief.com/v1`; until a service exists there,
-an unset variable safely requires consent everywhere.
+a failed lookup uses cookieless measurement everywhere.
 The Worker allows the production Sites origin at
 `https://slides-thief.waittim.chatgpt.site` as well as the public domain and
 GitHub Pages origin.
@@ -40,9 +41,9 @@ limited to this existing Worker.
 Verify the production response from at least one `US` and one EEA/UK/CH
 network, including its CORS and `Cache-Control: no-store` headers. Local
 `wrangler dev` and the Cloudflare dashboard preview do not provide a real
-`request.cf.country` value. Check the browser network panel for zero Google
-requests before acceptance in a consent-required region and no Google tag after
-rejection or a policy outage. The consent banner's **View details** button
+`request.cf.country` value. Check the browser network panel for denied analytics storage and no custom app events
+before acceptance in a consent-required region or during a policy outage. Verify
+that a saved rejection prevents any Google tag request on later visits. The consent banner's **View details** button
 opens the app's About dialog; the choice can be changed there later.
 
 If any origin or country is added to the allowlists, review the privacy

@@ -26,11 +26,14 @@ export default defineConfig({
   plugins: [react(), {
     name: "prerender-pages",
     apply: "build",
-    async writeBundle() {
+    async writeBundle(_options, bundle) {
       // Vite has resolved the hashed entry and its CSS. Only workspaces need them.
       const entry = await readFile(resolve(outDir, "index.html"), "utf8");
       const assets = entry.match(/<head>([\s\S]+?)<\/head>/)?.[1];
       if (!assets?.includes('type="module"')) throw new Error("Missing Vite entry");
+      const reading = Object.values(bundle).find((asset) =>
+        asset.type === "chunk" && asset.isEntry && asset.name === "reading-analytics");
+      if (!reading) throw new Error("Missing reading analytics entry");
       const renderer = await createServer({
         configFile: false,
         root: projectRoot,
@@ -40,13 +43,19 @@ export default defineConfig({
       });
       try {
         const { prerender } = await renderer.ssrLoadModule("/scripts/prerender.tsx");
-        await prerender(outDir, assets);
+        await prerender(outDir, assets, base + reading.fileName);
       } finally {
         await renderer.close();
       }
     },
   }],
   build: {
+    rollupOptions: {
+      input: {
+        index: resolve(projectRoot, "pages/index.html"),
+        "reading-analytics": resolve(projectRoot, "app/reading-main.ts"),
+      },
+    },
     outDir,
     emptyOutDir: true,
     sourcemap: true,

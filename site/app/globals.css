@@ -3939,6 +3939,17 @@ canvas {
   color: var(--muted);
 }
 
+.modalTelemetryStatus {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.modalConsentActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
 .modalTelemetryLinks {
   display: flex;
   align-items: center;

@@ -22,7 +22,7 @@ Canonical detail lives in the markdown files below. This document is the expande
 
 Open https://slidesthief.com/. Select JPEG, PNG, WebP, HEIC, or HEIF photos; run automatic straightening; inspect the result; drag any incorrect corner handles; generate and download the PDF. Processing and PDF generation happen locally in the browser. Source photos are not uploaded.
 
-Usage analytics depends on region and consent and can be disabled in the About dialog. Google Analytics receives page views and app events with import/export counts, corner-adjustment events, and fixed error codes. App events never include filenames, file sizes, raw errors, source-image pixels, or generated PDFs. The choice is saved locally and can be changed at any time. The Google Analytics data stream must disable automatic file-download measurement to prevent its separate file_name parameter.
+A saved rejection blocks GA4. Without a choice, the US, Australia and New Zealand default to full analytics. All other and unknown regions send cookieless Google signals until a decision. Change the setting in About or on a reading page. In full mode Google Analytics receives page views and app events with import/export counts, corner-adjustment events, and fixed error codes. App events never include filenames, file sizes, raw errors, source-image pixels, or generated PDFs. The choice is saved locally and can be changed at any time. The Google Analytics data stream must disable automatic file-download measurement to prevent its separate file_name parameter.
 
 ### Web features
 

@@ -676,21 +676,6 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
     };
   }, [expandTelemetryOnOpen, isInfoOpen]);
 
-  useEffect(() => {
-    if (!showAnalyticsChoice || isAnyModalOpen) return;
-    const handleConsentEnter = (event: KeyboardEvent) => {
-      if (event.key !== "Enter" || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, summary, [role="button"], [contenteditable="true"]')) return;
-      if (settingsMenuRef.current?.open || moreSettingsRef.current?.open) return;
-      const actions = appRef.current?.querySelector(".analyticsConsentActions")?.getBoundingClientRect();
-      if (!actions || actions.top < 0 || actions.bottom > window.innerHeight) return;
-      event.preventDefault();
-      setTelemetry(true);
-    };
-    window.addEventListener("keydown", handleConsentEnter);
-    return () => window.removeEventListener("keydown", handleConsentEnter);
-  }, [isAnyModalOpen, moreSettingsRef, setTelemetry, settingsMenuRef, showAnalyticsChoice]);
-
   const runAutoWithSettings = useCallback(
     (overrideSettings?: Settings) => {
       const processableSlides = slides.filter(
@@ -1452,6 +1437,7 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
         locale={locale}
         telemetryEnabled={telemetry}
         telemetryReady={analyticsPolicyReady}
+        cookieless={showAnalyticsChoice}
         telemetryCheckingLabel={analyticsConsentCopy[locale].checking}
         googlePolicyLabel={analyticsConsentCopy[locale].googlePolicy}
         privacyNoticeLabel={analyticsConsentCopy[locale].privacyNotice}

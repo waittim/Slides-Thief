@@ -1,3 +1,4 @@
+import type { AnalyticsMode } from "./telemetry.ts";
 import { homeLocales } from "../paths.ts";
 import { enhancementModes, type EnhancementMode } from "../enhance.ts";
 import { sanitizePdfBaseName } from "../filename.ts";
@@ -34,33 +35,22 @@ export function isAnalyticsConsentExpired(
   if (!consent?.decidedAt) return true;
   const decidedTime = Date.parse(consent.decidedAt);
   if (!Number.isFinite(decidedTime)) return true;
-  return now - decidedTime > ANALYTICS_CONSENT_EXPIRATION_MS;
+  return decidedTime > now || now - decidedTime > ANALYTICS_CONSENT_EXPIRATION_MS;
 }
 
-/** Older telemetry:true values may have been defaults, so they are not proof of consent. */
-export function shouldEnableTelemetry(
+/** A saved refusal always wins, including old opt-outs without a timestamp.
+ * A null policy means the region check has not completed yet. */
+export function resolveAnalyticsMode(
   stored: StoredPreferences | null,
-  consentRequired: boolean,
+  consentRequired: boolean | null,
   now = Date.now(),
-): boolean {
-  if (stored?.telemetry === false) return false;
-  if (stored?.analyticsConsent) {
-    if (isAnalyticsConsentExpired(stored.analyticsConsent, now)) {
-      return false;
-    }
-    return stored.analyticsConsent.granted;
-  }
-  return !consentRequired;
-}
-
-export function hasAnalyticsChoice(
-  stored: StoredPreferences | null,
-  now = Date.now(),
-): boolean {
-  if (stored?.analyticsConsent) {
-    return !isAnalyticsConsentExpired(stored.analyticsConsent, now);
-  }
-  return stored?.telemetry === false;
+): AnalyticsMode | null {
+  const choice = stored?.analyticsConsent;
+  if (stored?.telemetry === false || choice?.granted === false) return "off";
+  if (choice?.granted) return isAnalyticsConsentExpired(choice, now) ? "cookieless" : "full";
+  // Older telemetry:true flags may have been defaults, not affirmative choices.
+  if (consentRequired === null) return null;
+  return consentRequired ? "cookieless" : "full";
 }
 
 const VALID_THEMES = new Set<ThemeValue>(["auto", "light", "dark"]);
@@ -169,6 +159,8 @@ export function sanitizeStoredPreferences(input: unknown): StoredPreferences {
 
   if (typeof record.analyticsConsent === "object" && record.analyticsConsent !== null) {
     const consent = record.analyticsConsent as Record<string, unknown>;
+    // A missing or obsolete timestamp must never turn a refusal into an opt-in.
+    if (consent.granted === false) result.telemetry = false;
     if (
       consent.version === ANALYTICS_CONSENT_VERSION &&
       typeof consent.granted === "boolean" &&

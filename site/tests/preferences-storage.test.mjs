@@ -8,8 +8,7 @@ const {
   clearStoredPreferences,
   sanitizeSettings,
   sanitizeStoredPreferences,
-  shouldEnableTelemetry,
-  hasAnalyticsChoice,
+  resolveAnalyticsMode,
   ANALYTICS_CONSENT_VERSION,
   ANALYTICS_CONSENT_EXPIRATION_DAYS,
   ANALYTICS_CONSENT_EXPIRATION_MS,
@@ -45,68 +44,39 @@ function restoreWindow() {
   delete globalThis.window;
 }
 
-test("default analytics requires an edge allowance or a recorded opt-in", () => {
-  const consent = { version: ANALYTICS_CONSENT_VERSION, granted: true, decidedAt: "2026-09-27T00:00:00.000Z" };
-  assert.equal(shouldEnableTelemetry(null, false), true);
-  assert.equal(shouldEnableTelemetry(null, true), false);
-  assert.equal(shouldEnableTelemetry({ version: 2, telemetry: true }, true), false);
-  assert.equal(shouldEnableTelemetry({ version: 2, telemetry: false }, false), false);
-  assert.equal(shouldEnableTelemetry({ version: 3, telemetry: true, analyticsConsent: consent }, true), true);
-  assert.equal(shouldEnableTelemetry({ version: 3, telemetry: false, analyticsConsent: consent }, true), false);
-  assert.equal(hasAnalyticsChoice({ version: 2, telemetry: true }), false);
-  assert.equal(hasAnalyticsChoice({ version: 2, telemetry: false }), true);
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consent }), true);
+test("analytics distinguishes pending, cookieless, full and previously rejected visitors", () => {
+  const now = Date.now();
+  const consent = { version: ANALYTICS_CONSENT_VERSION, granted: true, decidedAt: new Date(now).toISOString() };
+  for (const stored of [null, {}, { version: 2, telemetry: true }]) {
+    assert.equal(resolveAnalyticsMode(stored, null), null);
+    assert.equal(resolveAnalyticsMode(stored, false), "full");
+    assert.equal(resolveAnalyticsMode(stored, true), "cookieless");
+  }
+  for (const policy of [null, false, true]) {
+    assert.equal(resolveAnalyticsMode({ analyticsConsent: consent }, policy), "full");
+    for (const stored of [
+      { version: 2, telemetry: false },
+      { version: 3, telemetry: false, analyticsConsent: consent },
+      { telemetry: true, analyticsConsent: { ...consent, granted: false } },
+      sanitizeStoredPreferences({ analyticsConsent: { granted: false, decidedAt: "broken" } }),
+    ]) assert.equal(resolveAnalyticsMode(stored, policy), "off");
+  }
 });
 
-test("consent and opt-out expire after 180 days", () => {
-  const baseTime = Date.parse("2026-09-27T00:00:00.000Z");
-  const consentGranted = {
-    version: ANALYTICS_CONSENT_VERSION,
-    granted: true,
-    decidedAt: "2026-09-27T00:00:00.000Z",
-  };
-  const consentDenied = {
-    version: ANALYTICS_CONSENT_VERSION,
-    granted: false,
-    decidedAt: "2026-09-27T00:00:00.000Z",
-  };
-
+test("only affirmative consent expires after 180 days, refusals stay off", () => {
+  const start = Date.parse("2026-09-27T00:00:00Z");
+  const consent = { version: 1, granted: true, decidedAt: new Date(start).toISOString() };
+  const end = start + ANALYTICS_CONSENT_EXPIRATION_MS;
   assert.equal(ANALYTICS_CONSENT_EXPIRATION_DAYS, 180);
   assert.equal(ANALYTICS_CONSENT_EXPIRATION_MS, 180 * 24 * 60 * 60 * 1000);
-
-  // Invalid or missing decidedAt is considered expired
-  assert.equal(isAnalyticsConsentExpired(undefined, baseTime), true);
-  assert.equal(isAnalyticsConsentExpired({}, baseTime), true);
-  assert.equal(isAnalyticsConsentExpired({ decidedAt: "invalid" }, baseTime), true);
-
-  // Exactly within 180 days (e.g. 179 days later)
-  const day179 = baseTime + 179 * 24 * 60 * 60 * 1000;
-  assert.equal(isAnalyticsConsentExpired(consentGranted, day179), false);
-  assert.equal(isAnalyticsConsentExpired(consentDenied, day179), false);
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consentGranted }, day179), true);
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consentDenied }, day179), true);
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentGranted }, true, day179), true);
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentDenied }, true, day179), false);
-
-  // Exactly 180 days
-  const day180 = baseTime + 180 * 24 * 60 * 60 * 1000;
-  assert.equal(isAnalyticsConsentExpired(consentGranted, day180), false);
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consentGranted }, day180), true);
-
-  // Expired: 181 days later
-  const day181 = baseTime + 181 * 24 * 60 * 60 * 1000;
-  assert.equal(isAnalyticsConsentExpired(consentGranted, day181), true);
-  assert.equal(isAnalyticsConsentExpired(consentDenied, day181), true);
-
-  // Expired choice means hasAnalyticsChoice is false -> prompts again
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consentGranted }, day181), false);
-  assert.equal(hasAnalyticsChoice({ analyticsConsent: consentDenied }, day181), false);
-
-  // When expired, telemetry cannot be enabled until user re-consents
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentGranted }, true, day181), false);
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentDenied }, true, day181), false);
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentGranted }, false, day181), false);
-  assert.equal(shouldEnableTelemetry({ analyticsConsent: consentDenied }, false, day181), false);
+  assert.equal(isAnalyticsConsentExpired(undefined, start), true);
+  assert.equal(isAnalyticsConsentExpired({ decidedAt: "invalid" }, start), true);
+  assert.equal(isAnalyticsConsentExpired(consent, start - 1000), true);
+  for (const policy of [null, true, false]) {
+    assert.equal(resolveAnalyticsMode({ analyticsConsent: consent }, policy, end), "full");
+    assert.equal(resolveAnalyticsMode({ analyticsConsent: consent }, policy, end + 1), "cookieless");
+    assert.equal(resolveAnalyticsMode({ analyticsConsent: { ...consent, granted: false } }, policy, end + 1), "off");
+  }
 });
 
 test("sanitizeSettings handles empty or non-object input by returning defaultSettings", () => {

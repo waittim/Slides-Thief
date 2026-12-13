@@ -7,8 +7,8 @@ directly at:
 
 The app processes photos, adjusts slide corners, and generates a PDF locally in
 the browser. It does not require installation and does not upload source photos
-to a server. Usage analytics depends on region and consent.
-You can change your choice in About. See [Privacy](../docs/privacy.md) for details.
+to a server. The editor and reading pages share one analytics choice.
+Change it in About or under Usage analytics on a guide or documentation page. See [Privacy](../docs/privacy.md) for details.
 
 ## User Features
 
@@ -96,7 +96,14 @@ Guides and docs in the static build work without the application bundle.
   [Search Console](https://search.google.com/search-console). Compare non-brand
   clicks, impressions and CTR by page over comparable periods. In GA4, enabled
   editor page views use only known language paths. Query strings, fragments and
-  referrers are excluded. Static articles do not load analytics.
+  referrers are excluded. Reading pages use their catalog paths and a small
+  script that runs independently of the editor. The standalone privacy notice
+  has no analytics script.
+- A saved refusal prevents loading GA4. The US, Australia and New Zealand
+  default to full measurement. Other and unknown locations use Consent Mode
+  with analytics storage denied and no app events until acceptance. Consent
+  expires in 180 days. A refusal persists until changed or local data is cleared.
+  Keep advertising consent denied in every mode.
 
 ## Agent discovery
 

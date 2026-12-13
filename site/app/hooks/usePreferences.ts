@@ -3,18 +3,9 @@ import { syncHomeLanguage } from "../home";
 import { localUrl } from "../paths";
 import type { LocaleValue } from "../i18n";
 import { copy, detectBrowserLocale } from "../i18n";
-import {
-  ANALYTICS_CONSENT_VERSION,
-  hasAnalyticsChoice,
-  isAnalyticsConsentExpired,
-  loadStoredPreferences,
-  saveStoredPreferences,
-  shouldEnableTelemetry,
-  type AnalyticsConsent,
-  type StoredPreferences,
-} from "../lib/preferenceStorage";
-import { requiresAnalyticsConsent } from "../lib/analyticsPolicy";
-import { setTelemetryOptOut } from "../lib/telemetry";
+import { loadStoredPreferences, saveStoredPreferences, type StoredPreferences } from "../lib/preferenceStorage";
+import { startAnalytics } from "../lib/analyticsSession";
+import type { AnalyticsMode } from "../lib/telemetry";
 import { defaultSettings, type Settings, type ThemeValue } from "../lib/types";
 
 const MOBILE_BREAKPOINT = "(max-width: 834px)";
@@ -28,20 +19,14 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
   const [pdfBaseName, setPdfBaseName] = useState("flattened_slides");
   const [theme, setTheme] = useState<ThemeValue>("auto");
   const [locale, setLocale] = useState<LocaleValue>(initialLocale);
-  const [telemetry, setTelemetryState] = useState(false);
-  const [showAnalyticsChoice, setShowAnalyticsChoice] = useState(false);
-  const [analyticsPolicyReady, setAnalyticsPolicyReady] = useState(false);
+  const [analyticsMode, setAnalyticsMode] = useState<AnalyticsMode | null>(null);
+  const analyticsRef = useRef<ReturnType<typeof startAnalytics> | null>(null);
 
   const localeRef = useRef<LocaleValue>(initialLocale);
   const explicitLocaleRef = useRef<LocaleValue | null>(null);
   const themeRef = useRef<ThemeValue>("auto");
   const pdfBaseNameRef = useRef("flattened_slides");
-  const telemetryRef = useRef<boolean>(false);
-  const analyticsConsentRef = useRef<AnalyticsConsent | null>(null);
-  const storedPreferencesRef = useRef<StoredPreferences | null>(null);
   const preferencesLoadedRef = useRef(false);
-  const consentRequiredRef = useRef<boolean | null>(null);
-  const telemetryTouchedRef = useRef(false);
   const settingsRef = useRef<Settings>(defaultSettings);
   const settingsMenuRef = useRef<HTMLDetailsElement | null>(null);
   const moreSettingsRef = useRef<HTMLDetailsElement | null>(null);
@@ -59,11 +44,8 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
     pdfBaseNameRef.current = pdfBaseName;
   }, [pdfBaseName]);
 
-  useEffect(() => {
-    telemetryRef.current = telemetry;
-  }, [telemetry]);
-
   const savePreferences = useCallback((overrides?: Partial<StoredPreferences>) => {
+    const stored = loadStoredPreferences();
     saveStoredPreferences({
       version: 3,
       theme: overrides?.theme ?? themeRef.current,
@@ -73,8 +55,8 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
           : explicitLocaleRef.current,
       settings: overrides?.settings ?? settingsRef.current,
       pdfBaseName: overrides?.pdfBaseName ?? pdfBaseNameRef.current,
-      telemetry: overrides?.telemetry ?? storedPreferencesRef.current?.telemetry,
-      analyticsConsent: overrides?.analyticsConsent ?? analyticsConsentRef.current ?? undefined,
+      telemetry: stored?.telemetry,
+      analyticsConsent: stored?.analyticsConsent,
     });
   }, []);
 
@@ -119,38 +101,8 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
     [savePreferences],
   );
 
-  const updateTelemetry = useCallback(
-    (enabled: boolean) => {
-      telemetryTouchedRef.current = true;
-      const consent: AnalyticsConsent = {
-        version: ANALYTICS_CONSENT_VERSION,
-        granted: enabled,
-        decidedAt: new Date().toISOString(),
-      };
-      analyticsConsentRef.current = consent;
-      storedPreferencesRef.current = { ...storedPreferencesRef.current, telemetry: enabled, analyticsConsent: consent };
-      telemetryRef.current = enabled;
-      setTelemetryState(enabled);
-      setShowAnalyticsChoice(false);
-      setTelemetryOptOut(!enabled);
-      savePreferences({ telemetry: enabled, analyticsConsent: consent });
-    },
-    [savePreferences],
-  );
-
-  const syncTelemetry = useCallback(() => {
-    if (!preferencesLoadedRef.current || consentRequiredRef.current === null) return;
-    setAnalyticsPolicyReady(true);
-    if (telemetryTouchedRef.current) return;
-    const stored = storedPreferencesRef.current;
-    const enabled = shouldEnableTelemetry(stored, consentRequiredRef.current);
-    telemetryRef.current = enabled;
-    setTelemetryState(enabled);
-    const shouldPrompt = consentRequiredRef.current
-      ? !hasAnalyticsChoice(stored)
-      : Boolean(stored?.analyticsConsent && isAnalyticsConsentExpired(stored.analyticsConsent));
-    setShowAnalyticsChoice(shouldPrompt);
-    setTelemetryOptOut(!enabled);
+  const updateTelemetry = useCallback((enabled: boolean) => {
+    analyticsRef.current?.choose(enabled);
   }, []);
 
   useEffect(() => {
@@ -167,10 +119,7 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
     fixedLanguageRef.current = window.location.pathname !== localUrl("");
     const timeoutId = window.setTimeout(() => {
       const stored = loadStoredPreferences();
-      storedPreferencesRef.current = stored;
-      analyticsConsentRef.current = stored?.analyticsConsent ?? null;
       preferencesLoadedRef.current = true;
-      syncTelemetry();
       if (stored) {
         if (stored.theme) {
           themeRef.current = stored.theme;
@@ -191,21 +140,16 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
       setLocale(preferred);
       if (preferred === initialLocale) syncHomeLanguage(preferred);
       // Prerendered controls become interactive only once saved values are restored.
+      analyticsRef.current = startAnalytics(setAnalyticsMode);
       setPreferencesReady(true);
     }, 0);
 
-    return () => window.clearTimeout(timeoutId);
-  }, [syncTelemetry, initialLocale]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void requiresAnalyticsConsent(controller.signal).then((required) => {
-      if (controller.signal.aborted) return;
-      consentRequiredRef.current = required;
-      syncTelemetry();
-    });
-    return () => controller.abort();
-  }, [syncTelemetry]);
+    return () => {
+      window.clearTimeout(timeoutId);
+      analyticsRef.current?.dispose();
+      analyticsRef.current = null;
+    };
+  }, [initialLocale]);
 
   useEffect(() => {
     const handleLanguageChange = () => {
@@ -285,10 +229,10 @@ export function usePreferences(markExportStale: () => void, initialLocale: Local
     setTheme: updateTheme,
     locale,
     setLocale: setUserLocale,
-    telemetry,
+    telemetry: analyticsMode === "full",
     setTelemetry: updateTelemetry,
-    showAnalyticsChoice,
-    analyticsPolicyReady,
+    showAnalyticsChoice: analyticsMode === "cookieless",
+    analyticsPolicyReady: analyticsMode !== null,
     localeRef,
     settingsMenuRef,
     moreSettingsRef,

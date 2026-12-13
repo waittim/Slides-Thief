@@ -10,7 +10,7 @@ export {
   GA_MEASUREMENT_ID,
   type GtagWindow,
   isTelemetryOptedOut,
-  setTelemetryOptOut,
+  setTelemetryMode,
   trackEvent,
 } from "./telemetry.ts";
 

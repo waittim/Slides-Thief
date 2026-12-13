@@ -39,6 +39,7 @@ export const analyticsConsentCopy: Record<LocaleValue, {
   reject: string;
   details: string;
   checking: string;
+  limited: string;
   googlePolicy: string;
   privacyNotice: string;
   privacyContact: string;
@@ -46,15 +47,15 @@ export const analyticsConsentCopy: Record<LocaleValue, {
   openExternal: string;
   privacyNoticeUpdated: string;
 }> = {
-  "zh-CN": { title: "使用统计", description: "我们希望使用 Google Analytics 了解网站使用情况，以改进 Slides Thief。您可以拒绝，之后也可在“关于”中更改选择。", accept: "接受", reject: "拒绝", details: "查看详情", checking: "正在检查统计设置", googlePolicy: "Google 隐私政策", privacyNotice: "本站隐私说明", privacyContact: "隐私请求联系方式", backToAbout: "返回关于", openExternal: "在新窗口打开", privacyNoticeUpdated: "最后更新：2026年9月27日" },
-  "zh-TW": { title: "使用統計", description: "我們希望使用 Google Analytics 了解網站使用情況，以改進 Slides Thief。您可以拒絕，之後也可在「關於」中變更選擇。", accept: "接受", reject: "拒絕", details: "查看詳情", checking: "正在檢查統計設定", googlePolicy: "Google 隱私權政策", privacyNotice: "本站隱私權說明", privacyContact: "隱私請求聯絡方式", backToAbout: "返回關於", openExternal: "在開新視窗開啟", privacyNoticeUpdated: "最後更新：2026年9月27日" },
-  en: { title: "Usage analytics", description: "We would like to use Google Analytics to understand site usage and improve Slides Thief. You can decline and change your choice later in About.", accept: "Accept", reject: "Reject", details: "View details", checking: "Checking analytics settings", googlePolicy: "Google Privacy Policy", privacyNotice: "Site privacy notice", privacyContact: "Privacy request contact", backToAbout: "Back to About", openExternal: "Open in new window", privacyNoticeUpdated: "Last updated: September 27, 2026." },
-  es: { title: "Estadísticas de uso", description: "Nos gustaría usar Google Analytics para entender el uso del sitio y mejorar Slides Thief. Puede rechazarlo y cambiar su elección después en Acerca de.", accept: "Aceptar", reject: "Rechazar", details: "Ver detalles", checking: "Comprobando la configuración de estadísticas", googlePolicy: "Política de privacidad de Google", privacyNotice: "Aviso de privacidad del sitio", privacyContact: "Contacto para solicitudes de privacidad", backToAbout: "Volver a Acerca de", openExternal: "Abrir en nueva ventana", privacyNoticeUpdated: "Última actualización: 27 de septiembre de 2026." },
-  fr: { title: "Statistiques d’utilisation", description: "Nous souhaitons utiliser Google Analytics pour comprendre l’utilisation du site et améliorer Slides Thief. Vous pouvez refuser et modifier votre choix dans À propos.", accept: "Accepter", reject: "Refuser", details: "Voir les détails", checking: "Vérification des paramètres statistiques", googlePolicy: "Règles de confidentialité de Google", privacyNotice: "Avis de confidentialité du site", privacyContact: "Contact pour les demandes de confidentialité", backToAbout: "Retour à À propos", openExternal: "Ouvrir dans une nouvelle fenêtre", privacyNoticeUpdated: "Dernière mise à jour : 27 septembre 2026." },
-  de: { title: "Nutzungsstatistik", description: "Wir möchten mit Google Analytics die Nutzung der Website verstehen und Slides Thief verbessern. Sie können ablehnen und Ihre Wahl später unter Info ändern.", accept: "Akzeptieren", reject: "Ablehnen", details: "Details anzeigen", checking: "Statistikeinstellungen werden geprüft", googlePolicy: "Datenschutzerklärung von Google", privacyNotice: "Datenschutzhinweise dieser Website", privacyContact: "Kontakt für Datenschutzanfragen", backToAbout: "Zurück zu Info", openExternal: "In neuem Fenster öffnen", privacyNoticeUpdated: "Zuletzt aktualisiert: 27. September 2026." },
-  ja: { title: "利用統計", description: "サイトの利用状況を把握し Slides Thief を改善するため、Google Analytics を使用したいと考えています。拒否でき、後で「情報」から変更できます。", accept: "許可", reject: "拒否", details: "詳細を見る", checking: "統計設定を確認中", googlePolicy: "Google のプライバシー ポリシー", privacyNotice: "サイトのプライバシー通知", privacyContact: "プライバシーに関する連絡先", backToAbout: "情報に戻る", openExternal: "新しいウィンドウで開く", privacyNoticeUpdated: "最終更新日：2026年9月27日" },
-  ko: { title: "사용 통계", description: "사이트 이용 현황을 파악하고 Slides Thief를 개선하기 위해 Google Analytics를 사용하려 합니다. 거부할 수 있으며 나중에 정보에서 변경할 수 있습니다.", accept: "허용", reject: "거부", details: "자세히 보기", checking: "통계 설정 확인 중", googlePolicy: "Google 개인정보처리방침", privacyNotice: "사이트 개인정보처리 안내", privacyContact: "개인정보 요청 연락처", backToAbout: "정보로 돌아가기", openExternal: "새 창에서 열기", privacyNoticeUpdated: "마지막 업데이트: 2026년 9월 27일" },
-  "pt-BR": { title: "Estatísticas de uso", description: "Gostaríamos de usar o Google Analytics para entender o uso do site e melhorar o Slides Thief. Você pode recusar e mudar sua escolha depois em Sobre.", accept: "Aceitar", reject: "Recusar", details: "Ver detalhes", checking: "Verificando configurações de estatísticas", googlePolicy: "Política de Privacidade do Google", privacyNotice: "Aviso de privacidade do site", privacyContact: "Contato para solicitações de privacidade", backToAbout: "Voltar para Sobre", openExternal: "Abrir em nova janela", privacyNoticeUpdated: "Última atualização: 27 de setembro de 2026." },
+  "zh-CN": { title: "使用统计", description: "选择前，Google Analytics 仅接收无 Cookie 访问测量信号。接受后可使用统计 Cookie 并记录应用操作，拒绝后停止统计。", limited: "无 Cookie", accept: "接受", reject: "拒绝", details: "查看详情", checking: "正在检查统计设置", googlePolicy: "Google 隐私政策", privacyNotice: "本站隐私说明", privacyContact: "隐私请求联系方式", backToAbout: "返回关于", openExternal: "在新窗口打开", privacyNoticeUpdated: "更新日期为 2026 年 12 月 13 日。" },
+  "zh-TW": { title: "使用統計", description: "選擇前，Google Analytics 僅接收無 Cookie 的瀏覽訊號。接受後可使用統計 Cookie 並記錄應用程式操作，拒絕後停止統計。", limited: "無 Cookie", accept: "接受", reject: "拒絕", details: "查看詳情", checking: "正在檢查統計設定", googlePolicy: "Google 隱私權政策", privacyNotice: "本站隱私權說明", privacyContact: "隱私請求聯絡方式", backToAbout: "返回關於", openExternal: "在開新視窗開啟", privacyNoticeUpdated: "更新日期為 2026 年 12 月 13 日。" },
+  en: { title: "Usage analytics", description: "Google Analytics receives cookieless visit signals until you choose. Accept to allow analytics cookies and app events. Reject to stop analytics.", limited: "No cookies", accept: "Accept", reject: "Reject", details: "View details", checking: "Checking analytics settings", googlePolicy: "Google Privacy Policy", privacyNotice: "Site privacy notice", privacyContact: "Privacy request contact", backToAbout: "Back to About", openExternal: "Open in new window", privacyNoticeUpdated: "Last updated on December 13, 2026." },
+  es: { title: "Estadísticas de uso", description: "Google Analytics recibe señales de visita sin cookies hasta que elijas. Aceptar permite cookies y eventos de uso. Rechazar detiene las estadísticas.", limited: "Sin cookies", accept: "Aceptar", reject: "Rechazar", details: "Ver detalles", checking: "Comprobando la configuración de estadísticas", googlePolicy: "Política de privacidad de Google", privacyNotice: "Aviso de privacidad del sitio", privacyContact: "Contacto para solicitudes de privacidad", backToAbout: "Volver a Acerca de", openExternal: "Abrir en nueva ventana", privacyNoticeUpdated: "Actualizado el 13 de diciembre de 2026." },
+  fr: { title: "Statistiques d’utilisation", description: "Google Analytics reçoit des signaux de visite sans cookies en attendant votre choix. Accepter autorise les cookies et les événements d’utilisation. Refuser arrête les statistiques.", limited: "Sans cookies", accept: "Accepter", reject: "Refuser", details: "Voir les détails", checking: "Vérification des paramètres statistiques", googlePolicy: "Règles de confidentialité de Google", privacyNotice: "Avis de confidentialité du site", privacyContact: "Contact pour les demandes de confidentialité", backToAbout: "Retour à À propos", openExternal: "Ouvrir dans une nouvelle fenêtre", privacyNoticeUpdated: "Mis à jour le 13 décembre 2026." },
+  de: { title: "Nutzungsstatistik", description: "Bis zur Auswahl erhält Google Analytics Besuchssignale ohne Cookies. Zustimmen erlaubt Analyse-Cookies und App-Ereignisse. Ablehnen stoppt die Analyse.", limited: "Ohne Cookies", accept: "Akzeptieren", reject: "Ablehnen", details: "Details anzeigen", checking: "Statistikeinstellungen werden geprüft", googlePolicy: "Datenschutzerklärung von Google", privacyNotice: "Datenschutzhinweise dieser Website", privacyContact: "Kontakt für Datenschutzanfragen", backToAbout: "Zurück zu Info", openExternal: "In neuem Fenster öffnen", privacyNoticeUpdated: "Aktualisiert am 13. Dezember 2026." },
+  ja: { title: "利用統計", description: "選択するまで Google Analytics に Cookie を使わない訪問シグナルのみを送信します。許可すると解析用 Cookie と操作の記録が有効になり、拒否すると計測が停止します。", limited: "Cookie なし", accept: "許可", reject: "拒否", details: "詳細を見る", checking: "統計設定を確認中", googlePolicy: "Google のプライバシー ポリシー", privacyNotice: "サイトのプライバシー通知", privacyContact: "プライバシーに関する連絡先", backToAbout: "情報に戻る", openExternal: "新しいウィンドウで開く", privacyNoticeUpdated: "2026年12月13日更新。" },
+  ko: { title: "사용 통계", description: "선택 전에는 Google Analytics에 쿠키 없는 방문 신호만 전송됩니다. 허용하면 분석 쿠키와 앱 이벤트 기록을 사용하며 거부하면 통계가 중지됩니다.", limited: "쿠키 없음", accept: "허용", reject: "거부", details: "자세히 보기", checking: "통계 설정 확인 중", googlePolicy: "Google 개인정보처리방침", privacyNotice: "사이트 개인정보처리 안내", privacyContact: "개인정보 요청 연락처", backToAbout: "정보로 돌아가기", openExternal: "새 창에서 열기", privacyNoticeUpdated: "2026년 12월 13일 업데이트." },
+  "pt-BR": { title: "Estatísticas de uso", description: "Até você escolher, o Google Analytics recebe sinais de visita sem cookies. Aceitar permite cookies de análise e eventos do app. Recusar interrompe a medição.", limited: "Sem cookies", accept: "Aceitar", reject: "Recusar", details: "Ver detalhes", checking: "Verificando configurações de estatísticas", googlePolicy: "Política de Privacidade do Google", privacyNotice: "Aviso de privacidade do site", privacyContact: "Contato para solicitações de privacidade", backToAbout: "Voltar para Sobre", openExternal: "Abrir em nova janela", privacyNoticeUpdated: "Atualizado em 13 de dezembro de 2026." },
 };
 
 export { localeOptions } from "./paths.ts";
@@ -1028,7 +1029,7 @@ export const copy = {
     infoDesc: "Slides Thief 是一款本地运行的浏览器工具，可以将拍摄的倾斜幻灯片或文档快速矫正并整理成清晰的 PDF。",
     infoPrivacy: "照片与生成的 PDF 仅在您的浏览器本地处理，绝不会上传至任何远程服务器。",
     telemetryTitle: "使用统计",
-    telemetryDesc: "Google Analytics 会接收页面访问、导入数量、导出页数、下载次数、角点调整次数及固定错误码等通用信息以改进产品。应用事件不含文件名、文件大小、原始错误文本、照片像素或 PDF；可随时更改选择。",
+    telemetryDesc: "在美国、澳大利亚和新西兰，Google Analytics 默认使用统计 Cookie。其他或未知地区在您选择前只发送无 Cookie 访问测量信号。完整统计包括页面浏览、导入数量、导出页数、下载、角点调整和固定错误码。拒绝后停止统计。应用事件不含文件名、文件大小、原始错误信息、照片或 PDF。",
     telemetryEnabled: "已启用",
     telemetryDisabled: "已禁用",
     infoRepo: "开源仓库",
@@ -1226,7 +1227,7 @@ export const copy = {
     infoDesc: "Slides Thief 是一款本地運行的瀏覽器工具，可以將拍攝的傾斜投影片或文件快速矯正並整理成清晰的 PDF。",
     infoPrivacy: "相片與產生的 PDF 僅在您的瀏覽器本機處理，絕不會上傳至任何遠端伺服器。",
     telemetryTitle: "使用統計",
-    telemetryDesc: "在適用地區，使用統計預設開啟；其他地區需您同意。Google Analytics 會接收頁面瀏覽、匯入數量、匯出頁數、下載次數、角點調整次數及固定錯誤碼。應用程式事件不含檔案名稱、檔案大小、原始錯誤文字、相片像素或 PDF；可隨時變更選擇。",
+    telemetryDesc: "在美國、澳洲及紐西蘭，Google Analytics 預設使用統計 Cookie。其他或未知地區在您選擇前只傳送無 Cookie 的瀏覽訊號。完整統計包含頁面瀏覽、匯入數量、匯出頁數、下載、角點調整及固定錯誤碼。拒絕後停止統計。事件不含檔名、檔案大小、原始錯誤訊息、相片或 PDF。",
     telemetryEnabled: "已啟用",
     telemetryDisabled: "已停用",
     infoRepo: "開源倉庫",
@@ -1425,7 +1426,7 @@ export const copy = {
     infoDesc: "Slides Thief is a browser-local tool that straightens skewed slide or document photos and organizes them into a clear PDF.",
     infoPrivacy: "Your photos and generated PDFs are processed entirely locally in your browser and are never uploaded to any remote server.",
     telemetryTitle: "Usage analytics",
-    telemetryDesc: "Usage analytics is on by default in eligible regions; elsewhere it requires your consent. Google Analytics receives page views, import counts, export page counts, download-start counts, corner-adjustment events, and fixed error codes. App events exclude file names, file sizes, raw error text, photo pixels, and PDFs. You can change your choice here anytime.",
+    telemetryDesc: "Google Analytics uses cookies by default in the US, Australia and New Zealand. Elsewhere, including unknown locations, Google gets only cookieless visit signals until you choose. Full analytics includes page views, import counts, export page counts, download starts, corner adjustments and fixed error codes. Reject to stop analytics. App events exclude file names, file sizes, raw errors, photos and PDFs.",
     telemetryEnabled: "Enabled",
     telemetryDisabled: "Disabled",
     infoRepo: "Open Source Repo",
@@ -1625,7 +1626,7 @@ export const copy = {
     infoDesc: "Slides Thief corrige localmente fotos inclinadas de diapositivas o documentos y las organiza en un PDF claro.",
     infoPrivacy: "Sus fotos y los PDF generados se procesan completamente en su navegador local y nunca se suben a ningún servidor remoto.",
     telemetryTitle: "Estadísticas de uso",
-    telemetryDesc: "Las estadísticas de uso están activadas por defecto en regiones elegibles; en otras requieren su consentimiento. Google Analytics recibe visitas, cantidades importadas, páginas exportadas, intentos de descarga, ajustes de esquinas y códigos de error fijos. Los eventos de la aplicación no incluyen nombres ni tamaños de archivo, errores sin filtrar, píxeles ni PDF. Puede cambiar su elección aquí.",
+    telemetryDesc: "Google Analytics usa cookies por defecto en EE. UU., Australia y Nueva Zelanda. En los demás lugares, incluida una ubicación desconocida, solo envía señales de visita sin cookies hasta que elijas. Las estadísticas completas incluyen visitas, cantidades importadas, páginas exportadas, descargas, ajustes de esquinas y códigos de error. Se excluyen nombres y tamaños de archivos, errores sin procesar, fotos y PDF. Puedes desactivarlas aquí.",
     telemetryEnabled: "Habilitado",
     telemetryDisabled: "Deshabilitado",
     infoRepo: "Repositorio de Código",
@@ -1831,7 +1832,7 @@ export const copy = {
     infoDesc: "Slides Thief redresse localement les photos inclinées de diapositives ou de documents et les organise dans un PDF propre.",
     infoPrivacy: "Vos photos et les fichiers PDF générés sont traités exclusivement en local dans votre navigateur et ne sont jamais téléversés vers un serveur distant.",
     telemetryTitle: "Statistiques d'utilisation",
-    telemetryDesc: "Les statistiques d’utilisation sont activées par défaut dans certaines régions ; ailleurs, votre consentement est requis. Google Analytics reçoit les pages consultées, les nombres d’imports, les nombres de pages exportées, les tentatives de téléchargement, les ajustements de coins et des codes d’erreur fixes. Les événements de l’application excluent les noms et tailles de fichiers, les erreurs brutes, les pixels et les PDF. Vous pouvez modifier votre choix ici.",
+    telemetryDesc: "Google Analytics utilise des cookies par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs, même si le lieu est inconnu, seuls des signaux de visite sans cookies sont envoyés avant votre choix. Les statistiques complètes incluent les visites, le nombre d’imports et de pages exportées, les téléchargements, les réglages des coins et les codes d’erreur. Elles excluent les noms et tailles de fichiers, les erreurs brutes, les photos et les PDF. Vous pouvez les désactiver ici.",
     telemetryEnabled: "Activé",
     telemetryDisabled: "Désactivé",
     infoRepo: "Dépôt de Code",
@@ -2037,7 +2038,7 @@ export const copy = {
     infoDesc: "Slides Thief begradigt Folien- oder Dokumentfotos lokal im Browser und organisiert sie in einer übersichtlichen PDF-Datei.",
     infoPrivacy: "Ihre Fotos und die erzeugten PDFs werden ausschließlich lokal in Ihrem Browser verarbeitet und niemals auf einen Remote-Server hochgeladen.",
     telemetryTitle: "Nutzungsstatistik",
-    telemetryDesc: "Nutzungsstatistiken sind in geeigneten Regionen standardmäßig aktiviert; andernorts ist Ihre Einwilligung erforderlich. Google Analytics erfasst Seitenaufrufe, Importzahlen, exportierte Seiten, Downloadversuche, Eckpunktanpassungen und feste Fehlercodes. App-Ereignisse enthalten keine Dateinamen oder Dateigrößen, rohen Fehlermeldungen, Fotopixel oder PDFs. Hier können Sie Ihre Wahl jederzeit ändern.",
+    telemetryDesc: "In den USA, Australien und Neuseeland nutzt Google Analytics standardmäßig Cookies. In allen anderen und unbekannten Regionen werden bis zur Auswahl nur Besuchssignale ohne Cookies gesendet. Die vollständige Analyse erfasst Aufrufe, Importzahlen, exportierte Seiten, Downloadstarts, Eckkorrekturen und Fehlercodes. Dateinamen, Dateigrößen, Fehlertexte, Fotos und PDFs sind ausgeschlossen. Hier können Sie die Analyse abschalten.",
     telemetryEnabled: "Aktiviert",
     telemetryDisabled: "Deaktiviert",
     infoRepo: "Code-Repository",
@@ -2242,7 +2243,7 @@ export const copy = {
     infoDesc: "Slides Thiefは、斜めに撮影されたスライドや文書をブラウザ内で補正し、綺麗なPDFとして整理します。",
     infoPrivacy: "写真および生成されたPDFはすべてブラウザ内でローカルに処理され、リモートサーバーにアップロードされることはありません。",
     telemetryTitle: "利用統計",
-    telemetryDesc: "対象地域では利用統計が初期設定でオンになり、それ以外では同意が必要です。Google Analytics にはページ閲覧、読み込み件数、書き出したページ数、ダウンロード開始回数、角の調整回数、固定のエラーコードが送信されます。アプリのイベントにファイル名やファイルサイズ、生のエラー文、写真の画素、PDF は含まれません。ここでいつでも変更できます。",
+    telemetryDesc: "米国、オーストラリア、ニュージーランドでは Google Analytics の解析用 Cookie が標準で有効です。その他の地域や地域が不明な場合、選択前は Cookie を使わない訪問シグナルのみを送信します。許可時は閲覧数、読み込み数、書き出しページ数、ダウンロード開始、角の調整、エラーコードを記録します。ファイル名やサイズ、エラー原文、写真、PDF は含みません。ここで停止できます。",
     telemetryEnabled: "有効",
     telemetryDisabled: "無効",
     infoRepo: "オープンソースリポジトリ",
@@ -2440,7 +2441,7 @@ export const copy = {
     infoDesc: "Slides Thief는 비스듬하게 촬영된 슬라이드나 문서를 브라우저에서 교정하고 깔끔한 PDF로 정리합니다.",
     infoPrivacy: "사진과 생성된 PDF는 모두 브라우저 로컬에서만 처리되며 원격 서버로 절대 업로드되지 않습니다.",
     telemetryTitle: "사용 통계",
-    telemetryDesc: "일부 지역에서는 사용 통계가 기본적으로 켜지며, 그 외 지역에서는 동의가 필요합니다. Google Analytics로 페이지 조회, 가져오기 수, 내보낸 페이지 수, 다운로드 시작 횟수, 모서리 조정 횟수와 고정 오류 코드가 전송됩니다. 앱 이벤트에는 파일 이름이나 크기, 원본 오류 문구, 사진 픽셀 또는 PDF가 포함되지 않습니다. 언제든 여기에서 선택을 변경할 수 있습니다.",
+    telemetryDesc: "미국, 호주, 뉴질랜드에서는 Google Analytics 쿠키가 기본으로 켜집니다. 그 외 지역이나 위치를 모를 때는 선택 전까지 쿠키 없는 방문 신호만 보냅니다. 전체 통계에는 조회, 가져온 수, 내보낸 페이지 수, 다운로드 시작, 모서리 조정 및 오류 코드가 포함됩니다. 파일 이름과 크기, 원본 오류, 사진 및 PDF는 제외됩니다. 여기에서 통계를 중지할 수 있습니다.",
     telemetryEnabled: "사용 중",
     telemetryDisabled: "사용 안 함",
     infoRepo: "오픈 소스 저장소",
@@ -2642,7 +2643,7 @@ export const copy = {
     infoDesc: "O Slides Thief corrige localmente fotos inclinadas de slides ou documentos e as organiza em um PDF limpo.",
     infoPrivacy: "Suas fotos e os PDFs gerados são processados exclusivamente de forma local no seu navegador e nunca são enviados para servidores remotos.",
     telemetryTitle: "Estatísticas de uso",
-    telemetryDesc: "As estatísticas de uso ficam ativadas por padrão em regiões elegíveis; nas demais, exigem seu consentimento. O Google Analytics recebe visualizações, quantidades importadas, páginas exportadas, tentativas de download, ajustes dos cantos e códigos de erro fixos. Os eventos do aplicativo não incluem nomes nem tamanhos de arquivos, erros brutos, pixels ou PDFs. Você pode alterar sua escolha aqui a qualquer momento.",
+    telemetryDesc: "Nos EUA, na Austrália e na Nova Zelândia, o Google Analytics usa cookies por padrão. Em outros locais, inclusive desconhecidos, só envia sinais de visita sem cookies até você escolher. A medição completa inclui visitas, contagem de importações, páginas exportadas, início de downloads, ajustes de cantos e códigos de erro. Ela exclui nomes e tamanhos de arquivos, erros brutos, fotos e PDFs. Você pode desativá-la aqui.",
     telemetryEnabled: "Ativado",
     telemetryDisabled: "Desativado",
     infoRepo: "Repositório de Código",

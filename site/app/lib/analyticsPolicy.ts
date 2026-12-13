@@ -1,4 +1,4 @@
-/** Only a configured edge decision may allow analytics without a prior choice. */
+/** Only a positive edge decision allows analytics cookies by default. */
 export const ANALYTICS_POLICY_URL = import.meta.env.VITE_ANALYTICS_POLICY_URL || "https://analytics-policy.slidesthief.com/v1";
 
 export async function requiresAnalyticsConsent(signal?: AbortSignal): Promise<boolean> {

@@ -35,7 +35,8 @@ test("renders privacy statement and interactive telemetry toggle switch", async 
   expect(Math.abs((disclosureBox!.y + disclosureBox!.height / 2) - (switchBox!.y + switchBox!.height / 2))).toBeLessThan(8);
   await disclosure.click();
   await expect(disclosure).toHaveAttribute("aria-expanded", "true");
-  await expect(component.locator(".modalTelemetryDesc")).toContainText("改进产品");
+  await expect(component.locator(".modalTelemetryDesc")).toContainText("无 Cookie");
+  await expect(component.locator(".modalTelemetryDesc")).toContainText("拒绝后停止统计");
 
   // Telemetry is on by default and can be disabled.
   await expect(telemetrySwitch).toBeVisible();

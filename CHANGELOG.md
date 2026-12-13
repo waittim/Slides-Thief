@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The editor, guides and documentation share analytics choices. Without a saved choice, GA4 uses cookies by default in the US, Australia and New Zealand. Other and unknown locations send cookieless visit signals until a decision. Rejection blocks the tag on subsequent visits. Advertising stays disabled, and the standalone privacy notice remains free of analytics.
+- Pressing Enter outside the consent controls no longer accepts analytics.
 - The Pages build now includes the editor's initial content before JavaScript loads. Mobile users can expand the workflow steps and access help before making an analytics choice.
 - Search engines receive canonical HTML pages and language alternatives. Markdown documentation, the agent indexes and JSON contracts remain available separately.
 

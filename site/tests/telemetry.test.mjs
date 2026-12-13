@@ -4,7 +4,7 @@ import test from "node:test";
 const {
   GA_MEASUREMENT_ID,
   isTelemetryOptedOut,
-  setTelemetryOptOut,
+  setTelemetryMode,
   trackEvent,
 } = await import(new URL("../app/lib/telemetry.ts", import.meta.url).href);
 
@@ -39,7 +39,7 @@ test("analytics stays inactive until preferences are checked and the enabled tag
     trackEvent("image_import", { count: 1, has_heif: false });
     assert.equal(appended.length, 0);
 
-    setTelemetryOptOut(false);
+    setTelemetryMode("full");
     assert.equal(mockWindow[`ga-disable-${GA_MEASUREMENT_ID}`], false);
     assert.equal(isTelemetryOptedOut(), false);
     assert.equal(appended.length, 1);
@@ -47,9 +47,9 @@ test("analytics stays inactive until preferences are checked and the enabled tag
     assert.equal(Array.isArray(mockWindow.dataLayer), true);
     assert.equal(Object.prototype.toString.call(mockWindow.dataLayer[0]), "[object Arguments]");
 
-    setTelemetryOptOut(true);
+    setTelemetryMode("off");
     assert.equal(isTelemetryOptedOut(), true);
-    setTelemetryOptOut(false);
+    setTelemetryMode("full");
     assert.equal(appended.length, 1, "re-enabling must not inject the script twice");
   } finally {
     globalThis.window = originalWindow;
@@ -57,7 +57,7 @@ test("analytics stays inactive until preferences are checked and the enabled tag
   }
 });
 
-test("setTelemetryOptOut(false) triggers gtag config when enabled", () => {
+test("full mode configures the tag after the consent default", () => {
   const originalWindow = globalThis.window;
   const originalDocument = globalThis.document;
   const events = [];
@@ -73,7 +73,7 @@ test("setTelemetryOptOut(false) triggers gtag config when enabled", () => {
   };
 
   try {
-    setTelemetryOptOut(false);
+    setTelemetryMode("full");
     assert.equal(mockWindow[`ga-disable-${GA_MEASUREMENT_ID}`], false);
     assert.deepEqual(events.at(-1), {
       command: "config",
@@ -113,7 +113,7 @@ test("page views use only allowlisted workspace URLs, never raw paths, queries o
         location: { pathname, search: "?filename=private.jpg", hash: "#private" },
         gtag: (...args) => calls.push(args),
       };
-      setTelemetryOptOut(false);
+      setTelemetryMode("full");
       assert.equal(calls.at(-1)[2].page_location, "https://slidesthief.com/" + path);
       assert.equal(calls.at(-1)[2].page_referrer, "");
       assert.doesNotMatch(JSON.stringify(calls), /private/);
@@ -134,7 +134,7 @@ test("opting out clears accessible GA cookies without deleting other cookies", (
     set cookie(value) { assignments.push(value); },
   };
   try {
-    setTelemetryOptOut(true);
+    setTelemetryMode("off");
     assert.equal(globalThis.window[`ga-disable-${GA_MEASUREMENT_ID}`], true);
     assert.equal(assignments.length, 4);
     assert.ok(assignments.every((value) => value.startsWith("_ga")));
@@ -174,7 +174,11 @@ test("trackEvent forwards events to gtag when telemetry is enabled", () => {
   };
   globalThis.window = mockWindow;
 
+  const oldDoc = globalThis.document;
+  globalThis.document = { querySelector: () => ({}) };
   try {
+    setTelemetryMode("full");
+    events.length = 0;
     trackEvent("image_import", { count: 3, has_heif: false });
     assert.equal(events.length, 1);
     assert.deepEqual(events[0], {
@@ -184,6 +188,7 @@ test("trackEvent forwards events to gtag when telemetry is enabled", () => {
     });
   } finally {
     globalThis.window = originalWindow;
+    globalThis.document = oldDoc;
   }
 });
 
@@ -194,7 +199,11 @@ test("trackEvent strips filenames, error text, and unknown parameters", () => {
     [`ga-disable-${GA_MEASUREMENT_ID}`]: false,
     gtag: (command, action, params) => events.push({ command, action, params }),
   };
+  const oldDoc = globalThis.document;
+  globalThis.document = { querySelector: () => ({}) };
   try {
+    setTelemetryMode("full");
+    events.length = 0;
     trackEvent("corner_adjusted", { slide_id: "private-name.heic" });
     trackEvent("processing_error", {
       error_type: "slide_error",
@@ -215,5 +224,47 @@ test("trackEvent strips filenames, error text, and unknown parameters", () => {
     assert.doesNotMatch(JSON.stringify(events), /private-name/);
   } finally {
     globalThis.window = originalWindow;
+    globalThis.document = oldDoc;
+  }
+});
+
+test("cookieless signals precede consent, custom app events require full mode and config runs only once", () => {
+  const oldWindow = globalThis.window;
+  const oldDoc = globalThis.document;
+  const scripts = [];
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args), location: { pathname: "/ko/" } };
+  globalThis.document = {
+    querySelector: () => scripts[0] ?? null,
+    createElement: () => ({ dataset: {} }),
+    head: { append: (script) => scripts.push(script) },
+  };
+  try {
+    setTelemetryMode("cookieless");
+    setTelemetryMode("cookieless");
+    assert.equal(scripts.length, 1);
+    assert.equal(scripts[0].referrerPolicy, "no-referrer");
+    assert.deepEqual(calls[0], ["consent", "default", {
+      analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    }]);
+    assert.deepEqual(calls[1], ["set", "ads_data_redaction", true]);
+    assert.equal(calls.at(-1)[2].page_location, "https://slidesthief.com/ko/");
+    trackEvent("download_started");
+    assert.equal(calls.some(([cmd]) => cmd === "event"), false);
+    setTelemetryMode("full");
+    assert.deepEqual(calls.at(-1), ["consent", "update", { ...calls[0][2], analytics_storage: "granted" }]);
+    trackEvent("download_started");
+    assert.equal(calls.at(-1)[1], "download_started");
+    setTelemetryMode("off");
+    trackEvent("download_started");
+    assert.equal(isTelemetryOptedOut(), true);
+    assert.deepEqual(calls.at(-1), ["consent", "update", calls[0][2]]);
+    setTelemetryMode("full");
+    assert.equal(scripts.length, 1);
+    assert.equal(calls.filter(([cmd]) => cmd === "config").length, 1);
+    assert.equal(calls.filter(([cmd]) => cmd === "event").length, 1);
+  } finally {
+    globalThis.window = oldWindow;
+    globalThis.document = oldDoc;
   }
 });

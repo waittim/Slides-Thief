@@ -35,6 +35,7 @@ test("emits a GitHub Pages compatible static app", async () => {
   assert.match(privacy, /mailto:support@slidesthief\.com/);
   assert.match(privacy, /<link rel="alternate" href="\.\/privacy\.md" type="text\/markdown"/i);
   assert.match(privacy, /<link rel="describedby" href="\.\/llms\.txt"[^>]*type="text\/plain"/i);
+  assert.doesNotMatch(privacy, /googletagmanager|reading-analytics|data-analytics-path|type="module"/i);
   assert.match(privacy, /<h1>Privacy notice<\/h1>/);
 
   const llms = await readFile(new URL("../dist-pages/llms.txt", import.meta.url), "utf8");
@@ -76,6 +77,7 @@ test("the sitemap lists readable pages with working links, unique metadata and r
     const relative = new URL(url).pathname.slice(1);
     const html = await readFile(new URL(relative === "privacy.html" ? relative : relative + "index.html", root), "utf8");
     contents.set(url, html);
+    assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/);
     assert.equal(html.match(/<h1\b/g)?.length, 1, url);
     assert.equal(html.match(/rel="canonical"/g)?.length, 1, url);
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
@@ -100,7 +102,9 @@ test("the sitemap lists readable pages with working links, unique metadata and r
       assert.match(html, /class="helpLinks"/);
       assert.match(html, /class="emptyWorkflow"/);
     } else {
-      assert.doesNotMatch(html, /type="module"/);
+      assert.match(html, /<script type="module"[^>]*src="\/assets\/reading-analytics-[\w-]+\.js"/);
+      assert.ok(html.includes('data-analytics-path="' + page.path + '"'));
+      assert.doesNotMatch(html, /src="\/assets\/index-[\w-]+\.js"/);
     }
     if (page.kind !== "doc") {
       assert.equal(langs[page.locale], url);

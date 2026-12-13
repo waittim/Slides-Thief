@@ -131,7 +131,7 @@ test("enables analytics by default and persists an explicit opt-out", async ({ p
   await expect.poll(() => tagRequests).toBe(3);
 });
 
-test("consent region blocks Google until acceptance and remembers rejection", async ({ page }) => {
+test("cookieless visitors can review the policy, reject analytics and re-enable it later", async ({ page }) => {
   await page.route("**/v1", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ version: 1, defaultAllowed: false }) }),
   );
@@ -143,13 +143,13 @@ test("consent region blocks Google until acceptance and remembers rejection", as
   await page.goto("/");
   const banner = page.getByRole("region", { name: /Usage analytics|使用统计/i });
   await expect(banner).toBeVisible();
-  expect(tagRequests).toBe(0);
-  await expect(page.locator('script[data-analytics-id]')).toHaveCount(0);
+  await expect.poll(() => tagRequests).toBe(1);
+  await expect(page.locator('script[data-analytics-id]')).toHaveCount(1);
   await page.locator("label.themeSetting select:visible").first().selectOption("dark");
   await page.reload();
   await expect(banner).toBeVisible();
-  expect(tagRequests).toBe(0);
-  await expect(banner.getByText(/improve Slides Thief|改进 Slides Thief/i)).toBeVisible();
+  await expect.poll(() => tagRequests).toBe(2);
+  await expect(banner.getByText(/cookieless|无 Cookie/i)).toBeVisible();
   await banner.getByRole("button", { name: /View details|查看详情/i }).click();
   await expect(page.getByRole("button", { name: /Usage analytics|使用统计/i })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("link", { name: /Google Privacy Policy|Google 隐私政策/i })).toBeVisible();
@@ -164,20 +164,22 @@ test("consent region blocks Google until acceptance and remembers rejection", as
   await page.keyboard.press("Escape");
   await banner.getByRole("button", { name: /Reject|拒绝/i }).click();
   await expect(banner).toHaveCount(0);
+  expect(await page.evaluate(() => Reflect.get(window, "ga-disable-G-74RGGMV3PH"))).toBe(true);
   await page.reload();
   await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
   await expect(banner).toHaveCount(0);
-  expect(tagRequests).toBe(0);
+  await expect(page.locator("script[data-analytics-id]")).toHaveCount(0);
+  await expect.poll(() => tagRequests).toBe(2);
 
   await page.locator("button.infoButton:visible").first().click();
   await page.getByRole("button", { name: /Usage analytics|使用统计/i }).click();
   await page.getByRole("switch", { name: /Usage analytics|使用统计/i }).click();
-  await expect.poll(() => tagRequests).toBe(1);
+  await expect.poll(() => tagRequests).toBe(3);
   await page.reload();
-  await expect.poll(() => tagRequests).toBe(2);
+  await expect.poll(() => tagRequests).toBe(4);
 });
 
-test("Enter accepts analytics from the page, while Enter on details opens About", async ({ page }) => {
+test("only explicit activation of Accept grants cookies and does not reload GA4", async ({ page }) => {
   await page.route("**/v1", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ version: 1, defaultAllowed: false }) }),
   );
@@ -194,11 +196,13 @@ test("Enter accepts analytics from the page, while Enter on details opens About"
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: /Usage analytics|使用统计/i })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("link", { name: /Google Privacy Policy|Google 隐私政策/i })).toBeVisible();
-  expect(tagRequests).toBe(0);
+  await expect.poll(() => tagRequests).toBe(1);
   await page.keyboard.press("Escape");
   await expect(banner).toBeVisible();
   await detailsButton.evaluate((element) => (element as HTMLElement).blur());
   await page.keyboard.press("Enter");
+  await expect(banner).toBeVisible();
+  await banner.getByRole("button", { name: "Accept" }).press("Enter");
   await expect(banner).toHaveCount(0);
   await expect.poll(() => tagRequests).toBe(1);
   await page.reload();
@@ -225,14 +229,15 @@ test("analytics waits for the edge decision before default-on loading", async ({
   await expect(page.locator('script[data-analytics-id]')).toHaveCount(1);
 });
 
-test("legacy enabled preference is not treated as consent, and policy failure fails closed", async ({ page }) => {
+test("legacy enabled preference and unavailable region only permit cookieless signals", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("slides_thief_user_preferences", JSON.stringify({ version: 2, telemetry: true }));
   });
   await page.route("**/v1", (route) => route.fulfill({ status: 503 }));
   await page.goto("/");
   await expect(page.getByRole("region", { name: /Usage analytics|使用统计/i })).toBeVisible();
-  await expect(page.locator('script[data-analytics-id]')).toHaveCount(0);
+  await expect(page.locator('script[data-analytics-id]')).toHaveCount(1);
+  expect(await page.evaluate(() => Reflect.get(window, "dataLayer")[0][2].analytics_storage)).toBe("denied");
 });
 
 for (const version of [1, 2]) {

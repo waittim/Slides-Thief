@@ -1,6 +1,6 @@
 # Privacy notice
 
-Last updated: September 27, 2026.
+Last updated on December 13, 2026.
 
 This is the markdown alternate of <https://slidesthief.com/privacy.html>.
 
@@ -14,17 +14,17 @@ The web app processes selected photos and creates PDFs locally in your browser. 
 
 ## Usage analytics
 
-We use Google Analytics to understand use of the website and improve the product. Before it loads, the app asks an edge service whether analytics may be enabled by default for the visitor's country. The service returns only a yes or no policy decision; the app does not store the country or IP address. For visitors in the United States, Australia, and New Zealand, analytics is enabled by default unless they opt out. In other or unknown locations, or when the service is unavailable, analytics remains off until the visitor accepts. An existing opt-out always takes precedence.
+We use Google Analytics 4 on the editor, guides and documentation. This standalone privacy page does not load analytics. We check your saved choice first. Without a choice, an edge service returns a yes or no decision about analytics cookies. The app does not store your country or IP address. Cookies and full measurement are on by default in the United States, Australia and New Zealand. In other or unknown locations, including when the service fails, the Google tag loads with analytics storage denied. Google receives limited visit signals without reading or writing analytics cookies. These requests still reach Google and can include network and browser information. Accept to allow analytics cookies and full measurement. Reject to stop analytics. Advertising storage, advertising user data and ad personalization remain disabled.
 
-When enabled, we send page views and app events for image import counts (including whether an import contains HEIC/HEIF), export page counts, download starts, corner adjustments, and fixed processing error codes. We do not send file names, file sizes, raw error messages, photo pixels, or PDFs as app event parameters. A download-start event means an attempted download or open action, not a confirmed saved file.
+With full measurement we send page views and editor events for image import counts (including whether an import contains HEIC/HEIF), export page counts, download starts, corner adjustments, and fixed processing error codes. We do not send file names, file sizes, raw error messages, photo pixels, or PDFs as app event parameters. A download-start event means an attempted download or open action, not a confirmed saved file.
 
-Google Analytics may also process browser, device, and network information and set analytics cookies. Google describes its processing in the [Google Privacy Policy](https://policies.google.com/privacy). The site's Google Analytics data stream has enhanced measurement limited to page views; automatic file-download, site-search, form, outbound-click, scroll, and video events are disabled.
+Google Analytics may also process browser, device, and network information and set analytics cookies. Google describes its processing in the [Google Privacy Policy](https://policies.google.com/privacy). The site's Google Analytics data stream has enhanced measurement limited to page views. Automatic file-download, site-search, form, outbound-click, scroll, and video events are disabled.
 
 ## Your choice and retention
 
-You can change the analytics setting at any time in the app's **About** dialog. Your choice and its timestamp are saved in this browser's local storage for 180 days (6 months), after which the app prompts for a renewed decision, or until you change the choice or clear site data. Turning analytics off stops subsequent app events and deletes accessible Google Analytics cookies on this site. A script already loaded on the current page stays present until reload; it is not requested on a later visit while analytics is off.
+You can change your choice in the editor’s **About** dialog or under **Usage analytics** on guides and documentation pages. This browser stores your choice and its date locally. After 180 days, an acceptance requires renewal and only cookieless signals are sent until you decide. A rejection stays in effect until you opt in or clear the site data. Rejecting stops further measurement and removes accessible Google Analytics cookies. A tag already loaded stays on the current page until reload. Later visits with a saved refusal do not load it.
 
-Our Google Analytics property currently retains event data for 2 months and user data for 14 months; new user activity resets the user-data retention period. These settings do not affect most aggregate reports. Google's separate processing is described in its privacy policy above. Contact us through the email address above to ask about retention or request access or deletion where applicable.
+Our Google Analytics property currently retains event data for 2 months and user data for 14 months. New user activity resets the user-data retention period. These settings do not affect most aggregate reports. Google's separate processing is described in its privacy policy above. Contact us through the email address above to ask about retention or request access or deletion where applicable.
 
 ## Your rights
 

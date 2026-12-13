@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import type { LocaleCopy, LocaleValue } from "../i18n";
+import { analyticsConsentCopy, type LocaleCopy, type LocaleValue } from "../i18n";
 import { localUrl } from "../paths";
 import { PRODUCT_METADATA } from "../product-metadata";
 import { PrivacyNoticeContent } from "./PrivacyNoticeContent";
-import { Icon, ModalShell, Switch } from "./ui";
+import { Button, Icon, ModalShell, Switch } from "./ui";
 
 interface AboutModalProps {
   isInfoOpen: boolean;
@@ -15,6 +15,7 @@ interface AboutModalProps {
   locale?: LocaleValue;
   telemetryEnabled?: boolean;
   telemetryReady?: boolean;
+  cookieless?: boolean;
   telemetryCheckingLabel?: string;
   googlePolicyLabel?: string;
   privacyNoticeLabel?: string;
@@ -41,6 +42,7 @@ function TelemetryDisclosure({
   text,
   telemetryEnabled = true,
   telemetryReady = true,
+  cookieless = false,
   telemetryCheckingLabel,
   googlePolicyLabel,
   privacyNoticeLabel,
@@ -54,6 +56,7 @@ function TelemetryDisclosure({
   | "text"
   | "telemetryEnabled"
   | "telemetryReady"
+  | "cookieless"
   | "telemetryCheckingLabel"
   | "googlePolicyLabel"
   | "privacyNoticeLabel"
@@ -65,6 +68,7 @@ function TelemetryDisclosure({
   onOpenPrivacyNotice?: () => void;
 }) {
   const [expanded, setExpanded] = useState(initiallyOpen);
+  const consent = analyticsConsentCopy[text.locale];
 
   return (
     <div className="modalTelemetry">
@@ -80,7 +84,7 @@ function TelemetryDisclosure({
           <span className="modalTelemetryTitle">{text.telemetryTitle}</span>
           <Icon name={expanded ? "chevron.up" : "chevron.down"} size={15} aria-hidden="true" />
         </button>
-        {setTelemetryEnabled && (
+        {cookieless ? <span className="modalTelemetryStatus">{consent.limited}</span> : setTelemetryEnabled && (
           <Switch
             aria-label={text.telemetryTitle}
             checked={telemetryEnabled}
@@ -92,6 +96,12 @@ function TelemetryDisclosure({
       </div>
       <div id="about-telemetry-content" className="modalTelemetryContent" hidden={!expanded}>
         <p className="modalTelemetryDesc">{text.telemetryDesc}</p>
+        {cookieless && setTelemetryEnabled && (
+          <div className="modalConsentActions">
+            <Button onClick={() => setTelemetryEnabled(false)}>{consent.reject}</Button>
+            <Button variant="accent" onClick={() => setTelemetryEnabled(true)}>{consent.accept}</Button>
+          </div>
+        )}
         <div className="modalTelemetryLinks">
           {googlePolicyLabel && (
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="modalTelemetryPolicyLink">
@@ -127,6 +137,7 @@ export function AboutModal({
   appVersion,
   telemetryEnabled = true,
   telemetryReady = true,
+  cookieless = false,
   telemetryCheckingLabel,
   googlePolicyLabel,
   privacyNoticeLabel,
@@ -248,6 +259,7 @@ export function AboutModal({
               text={text}
               telemetryEnabled={telemetryEnabled}
               telemetryReady={telemetryReady}
+              cookieless={cookieless}
               telemetryCheckingLabel={telemetryCheckingLabel}
               googlePolicyLabel={googlePolicyLabel}
               privacyNoticeLabel={privacyNoticeLabel}
