@@ -1,3 +1,4 @@
+import { homeLocales } from "../paths.ts";
 import { enhancementModes, type EnhancementMode } from "../enhance.ts";
 import { sanitizePdfBaseName } from "../filename.ts";
 import type { LocaleValue } from "../i18n.ts";
@@ -63,17 +64,7 @@ export function hasAnalyticsChoice(
 }
 
 const VALID_THEMES = new Set<ThemeValue>(["auto", "light", "dark"]);
-const VALID_LOCALES = new Set<LocaleValue>([
-  "zh-CN",
-  "zh-TW",
-  "en",
-  "es",
-  "fr",
-  "de",
-  "ja",
-  "ko",
-  "pt-BR",
-]);
+const VALID_LOCALES = new Set<LocaleValue>(homeLocales);
 const VALID_ENHANCEMENTS = new Set<EnhancementMode>(enhancementModes);
 const VALID_SOURCE_FORMATS = new Set<string>([
   ...PRODUCT_METADATA.ratios.web_source_format_ids,

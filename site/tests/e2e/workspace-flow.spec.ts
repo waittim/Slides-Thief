@@ -930,7 +930,7 @@ test("displays guided empty state on initial load and loads sample slide on clic
   // Canvas empty state elements are visible
   const emptyState = page.locator(".canvasEmptyState");
   await expect(emptyState).toBeVisible();
-  await expect(emptyState.getByText("Turn angled slide photos into flat, crystal-clear documents")).toBeVisible();
+  await expect(emptyState.getByText("Straighten slide photos and combine them into a PDF")).toBeVisible();
   await expect(emptyState.getByText(/100% local processing/i)).toBeVisible();
   await expect(emptyState.locator(".emptyWorkflow")).toBeVisible();
   await expect(emptyState.locator(".emptyTipsCard")).toBeVisible();
@@ -1009,7 +1009,7 @@ test("filename input preserves raw characters, displays inline validation hint, 
   await expect(errorDiv).toContainText(/Filename cannot contain|文件名不能包含/);
 
   // 3. Blur input by clicking elsewhere on page
-  const brandHeading = page.locator("h1.brandText");
+  const brandHeading = page.locator(".brandText");
   await brandHeading.click();
 
   // 4. Value is safely sanitized and error goes away

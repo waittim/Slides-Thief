@@ -4,6 +4,7 @@ import type { ThemeValue } from "../lib/types";
 import { Button, Icon, Select } from "./ui";
 
 export interface PreferencesControlsProps {
+  disabled?: boolean;
   infoButtonRef?: React.RefObject<HTMLButtonElement | null>;
   placement?: "bar" | "menu" | "footer";
   text: LocaleCopy;
@@ -15,6 +16,7 @@ export interface PreferencesControlsProps {
 }
 
 export function PreferencesControls({
+  disabled = false,
   infoButtonRef,
   placement = "bar",
   text,
@@ -29,6 +31,7 @@ export function PreferencesControls({
   return (
     <>
       <Button
+        disabled={disabled}
         ref={infoButtonRef}
         type="button"
         variant={isMenu ? "secondary" : "icon"}
@@ -42,7 +45,7 @@ export function PreferencesControls({
       </Button>
       <label className={`themeSetting${isMenu ? " settingsMenuTheme" : ""}`}>
         <span>{text.theme}</span>
-        <Select value={theme} onChange={(event) => setTheme(event.target.value as ThemeValue)}>
+        <Select disabled={disabled} value={theme} onChange={(event) => setTheme(event.target.value as ThemeValue)}>
           <option value="auto">{text.auto}</option>
           <option value="light">{text.light}</option>
           <option value="dark">{text.dark}</option>
@@ -50,7 +53,7 @@ export function PreferencesControls({
       </label>
       <label className={`languageSetting${isMenu ? " settingsMenuLanguage" : ""}`}>
         <span>{text.language}</span>
-        <Select value={locale} onChange={(event) => setLocale(event.target.value as LocaleValue)}>
+        <Select disabled={disabled} value={locale} onChange={(event) => setLocale(event.target.value as LocaleValue)}>
           {localeOptions.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}

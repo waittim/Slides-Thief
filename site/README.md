@@ -7,8 +7,8 @@ directly at:
 
 The app processes photos, adjusts slide corners, and generates a PDF locally in
 the browser. It does not require installation and does not upload source photos
-to a server. Google Analytics usage events are enabled by default; the About
-dialog provides an opt-out. See [Privacy](../docs/privacy.md) for details.
+to a server. Usage analytics depends on region and consent.
+You can change your choice in About. See [Privacy](../docs/privacy.md) for details.
 
 ## User Features
 
@@ -64,13 +64,39 @@ npm run build:pages
 ```
 
 The generated files are written to `dist-pages/`. This repository defaults to
-`/Slides-Thief/` as its base path, and GitHub Actions derives the correct base
-path from `GITHUB_REPOSITORY`. Override it locally with `GITHUB_PAGES_BASE=/`
-when testing a user or organization Pages site.
+`/Slides-Thief/` as its local base path. The deployment workflow sets
+`GITHUB_PAGES_BASE=/` for the custom domain. Set the same value locally
+to preview the production URL layout.
 
 Publishing is handled by `.github/workflows/deploy-pages.yml`. In the GitHub
 repository, keep Settings -> Pages -> Build and deployment -> Source set to
 GitHub Actions, then push to `main`.
+
+## Search and public pages
+
+Both builds use the routes in `app/catalog.ts`, the same head tags and the same
+React workspace. The Pages build prerenders the initial HTML before hydration.
+Guides and docs in the static build work without the application bundle.
+
+- Keep language URLs stable. The root is the default entry. Named language paths
+  override browser and saved language preferences. Language changes keep the
+  current photos in memory.
+- Edit bilingual guides under `content/` and reference docs under `../docs/`.
+  Regenerate the Markdown copies with `python3 scripts/generate_product_metadata.py`
+  from the repository root. The guide example images can be recreated from the
+  built-in sample with `node scripts/export-guide-images.mjs` in `site/`.
+- Run `npm run sitemap` after adding routes. Both builds check for drift.
+  `npm run test:pages` validates internal links, fragment targets, canonical URLs
+  and reciprocal language annotations, including the default language.
+- Google Search Console verifies the HTTPS site using a public HTML file under
+  `public/google*.html`. Keep the original name and contents available at the
+  site root across deployments. This works independently of analytics consent.
+- Keep HTTPS enforcement enabled in Pages. After deployment inspect
+  [the sitemap](https://slidesthief.com/sitemap.xml) and a localized guide in
+  [Search Console](https://search.google.com/search-console). Compare non-brand
+  clicks, impressions and CTR by page over comparable periods. In GA4, enabled
+  editor page views use only known language paths. Query strings, fragments and
+  referrers are excluded. Static articles do not load analytics.
 
 ## Agent discovery
 

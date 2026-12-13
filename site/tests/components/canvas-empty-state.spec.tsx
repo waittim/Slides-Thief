@@ -5,18 +5,19 @@ test("renders the 3-step workflow diagram, action buttons, and photography tips"
   const component = await mount(<CanvasEmptyStateHarness initialLocale="en" />);
 
   // Title and privacy badge
-  await expect(component.getByText("Turn angled slide photos into flat, crystal-clear documents")).toBeVisible();
+  await expect(component.getByText("Straighten slide photos and combine them into a PDF")).toBeVisible();
   await expect(component.getByText(/100% local processing/i)).toBeVisible();
 
   // 3-Step workflow
-  await expect(component.getByText("1. Angled Photo")).toBeVisible();
-  await expect(component.getByText("Snap slides or whiteboards from any seat in lectures or meetings")).toBeVisible();
+  const workflow = component.locator(".emptyWorkflow");
+  await expect(workflow.getByText("1. Angled Photo")).toBeVisible();
+  await expect(workflow.getByText("Snap slides or whiteboards from any seat in lectures or meetings")).toBeVisible();
 
-  await expect(component.getByText("2. Detect Corners")).toBeVisible();
-  await expect(component.getByText("Auto-detects slide boundary with precision loupe handles")).toBeVisible();
+  await expect(workflow.getByText("2. Detect Corners")).toBeVisible();
+  await expect(workflow.getByText("Auto-detects slide boundary with precision loupe handles")).toBeVisible();
 
-  await expect(component.getByText("3. Clean PDF")).toBeVisible();
-  await expect(component.getByText("Corrects perspective, optimizes contrast, and exports sharp PDFs")).toBeVisible();
+  await expect(workflow.getByText("3. Clean PDF")).toBeVisible();
+  await expect(workflow.getByText("Corrects perspective, optimizes contrast, and exports sharp PDFs")).toBeVisible();
 
   // Action buttons
   const uploadBtn = component.getByRole("button", { name: /Click or drop images/i });
@@ -62,7 +63,7 @@ test("disables action buttons when busy is true", async ({ mount }) => {
 test("renders localized copy correctly in Simplified Chinese", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="zh-CN" />);
 
-  await expect(component.getByText("倾斜 PPT 翻拍，一键还原平整清晰")).toBeVisible();
+  await expect(component.getByText("把拍歪的 PPT 照片拉正，合并成 PDF")).toBeVisible();
   await expect(component.getByText(/100% 本地处理/i)).toBeVisible();
   await expect(component.getByText("1. 偏角抓拍")).toBeVisible();
   await expect(component.getByText("2. 智能贴边")).toBeVisible();
@@ -74,7 +75,7 @@ test("renders localized copy correctly in Simplified Chinese", async ({ mount })
 test("renders localized copy correctly in Japanese", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="ja" />);
 
-  await expect(component.getByText("斜めのスライド写真、一瞬でまっすぐ鮮明に")).toBeVisible();
+  await expect(component.getByText("斜めに撮ったスライドを補正して PDF にまとめる")).toBeVisible();
   await expect(component.getByText(/100% ローカル処理/i)).toBeVisible();
   await expect(component.getByText("1. どこからでも撮影")).toBeVisible();
   await expect(component.getByText("2. スマート境界検出")).toBeVisible();

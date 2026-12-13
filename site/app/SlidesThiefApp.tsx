@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Quad } from "./detection/types";
 import { normalizeJpgZipName, normalizePdfName, normalizeSingleJpgName } from "./filename";
 import {
+  type LocaleValue,
   copy,
   analyticsConsentCopy,
   detectionMethodText,
@@ -56,11 +57,8 @@ import { PRODUCT_METADATA } from "./product-metadata";
 
 const APP_VERSION = PRODUCT_METADATA.version;
 
-export function SlidesThiefApp() {
+export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: LocaleValue }) {
   const appRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    appRef.current?.setAttribute("data-hydrated", "true");
-  }, []);
   const [dragActive, setDragActive] = useState(false);
   const [busyText, setBusyText] = useState("");
   const [exportArtifacts, setExportArtifacts] = useState<{ pdf?: ExportArtifact; jpg?: ExportArtifact }>({});
@@ -143,6 +141,7 @@ export function SlidesThiefApp() {
   }, []);
 
   const {
+    preferencesReady,
     settings,
     settingsOpen,
     setSettingsOpen,
@@ -164,7 +163,7 @@ export function SlidesThiefApp() {
     settingsMenuRef,
     moreSettingsRef,
     updateSettings,
-  } = usePreferences(markExportStale);
+  } = usePreferences(markExportStale, initialLocale);
   const text = copy[locale];
   const reviewText = reviewUiCopy[locale];
   const localizedWorkerError = useMemo(() => {
@@ -483,7 +482,7 @@ export function SlidesThiefApp() {
     selectPrevSlideDeck(() => setZoomMode("fit"));
   }, [selectPrevSlideDeck, setZoomMode]);
 
-  const busy = detecting || exporting || Boolean(busyText) || dragHandle !== null;
+  const busy = !preferencesReady || detecting || exporting || Boolean(busyText) || dragHandle !== null;
 
   const hasUnsavedWork = shouldWarnOnUnload({
     slideCount: slides.length,
@@ -682,12 +681,15 @@ export function SlidesThiefApp() {
     const handleConsentEnter = (event: KeyboardEvent) => {
       if (event.key !== "Enter" || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, summary, [role="button"], [contenteditable="true"]')) return;
+      if (settingsMenuRef.current?.open || moreSettingsRef.current?.open) return;
+      const actions = appRef.current?.querySelector(".analyticsConsentActions")?.getBoundingClientRect();
+      if (!actions || actions.top < 0 || actions.bottom > window.innerHeight) return;
       event.preventDefault();
       setTelemetry(true);
     };
     window.addEventListener("keydown", handleConsentEnter);
     return () => window.removeEventListener("keydown", handleConsentEnter);
-  }, [isAnyModalOpen, setTelemetry, showAnalyticsChoice]);
+  }, [isAnyModalOpen, moreSettingsRef, setTelemetry, settingsMenuRef, showAnalyticsChoice]);
 
   const runAutoWithSettings = useCallback(
     (overrideSettings?: Settings) => {
@@ -1256,6 +1258,7 @@ export function SlidesThiefApp() {
   const editorView = (
     <CanvasQuadEditor
       key="editor"
+      setLocale={setLocale}
       onUpload={() => inputRef.current?.click()}
       onLoadSample={handleLoadSample}
       isReviewMode={isReviewMode}
@@ -1304,6 +1307,7 @@ export function SlidesThiefApp() {
     <div
       ref={appRef}
       className="app"
+      data-hydrated={preferencesReady || undefined}
       aria-busy={busy || Boolean(busyText)}
       data-has-unsaved-work={hasUnsavedWork ? "true" : undefined}
     >
@@ -1332,6 +1336,8 @@ export function SlidesThiefApp() {
         </div>
       ) : null}
       <Header
+        hasSlides={slides.length > 0}
+        disabled={!preferencesReady}
         isInfoOpen={isAnyModalOpen}
         text={text}
         ratioUi={ratioUi}
@@ -1424,6 +1430,7 @@ export function SlidesThiefApp() {
         inert={isAnyModalOpen ? true : undefined}
       >
         <PreferencesControls
+          disabled={!preferencesReady}
           infoButtonRef={infoButtonRef}
           placement="bar"
           text={text}

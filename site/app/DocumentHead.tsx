@@ -1,0 +1,82 @@
+import type { Page } from "./catalog";
+import { homeSchema, ogLocale } from "./home";
+import { localUrl, publicUrl } from "./paths";
+
+const themeScript = `try{var p=JSON.parse(localStorage.getItem("slides_thief_user_preferences")||"{}");if(p.theme==="dark"||p.theme==="light"||p.theme==="auto"){document.documentElement.dataset.theme=p.theme;}}catch(e){}`;
+const viewport = "width=device-width, initial-scale=1, viewport-fit=cover";
+
+export function DocumentHead({ page, staticBuild = false }: { page: Page; staticBuild?: boolean }) {
+  const { title, locale, description, path, alternates, markdown } = page;
+  const url = publicUrl(path);
+  const isApp = page.kind === "home";
+  const image = publicUrl(page.kind === "guide" ? "examples/corrected.webp" : "og-image.png");
+  const schema = isApp ? homeSchema(locale) : {
+    "@context": "https://schema.org",
+    "@type": page.kind === "guide" ? "TechArticle" : "WebPage",
+    name: page.heading, headline: page.heading, url, description, inLanguage: locale,
+    about: { "@id": publicUrl("#software") },
+    author: { "@type": "Person", name: "Zekun Wang" },
+  };
+
+  return (
+    <>
+      {staticBuild ? (
+        <>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content={viewport} />
+        </>
+      ) : (
+        <script dangerouslySetInnerHTML={{ __html: `document.querySelector('meta[name="viewport"]')?.setAttribute("content", ${JSON.stringify(viewport)});` }} />
+      )}
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="application-name" content="Slides Thief" />
+      <meta name="author" content="Zekun Wang" />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <link rel="canonical" href={url} />
+      {Object.entries(alternates).map(([lang, alternate]) =>
+        <link key={lang} rel="alternate" hrefLang={lang} href={publicUrl(alternate)} />
+      )}
+      {alternates.en !== undefined && <link rel="alternate" hrefLang="x-default" href={publicUrl(alternates.en)} />}
+      {markdown && <link rel="alternate" href={localUrl(markdown)} type="text/markdown" title="Markdown" />}
+      <link rel="describedby" href={localUrl("llms.txt")} type="text/plain" title="LLM site index" />
+      <link rel="service-doc" href={localUrl("llms-full.txt")} type="text/plain" title="Full agent reference" />
+      <link rel="sitemap" href={localUrl("sitemap.xml")} type="application/xml" />
+      <link rel="icon" href={localUrl("favicon.svg")} />
+      <link rel="apple-touch-icon" href={localUrl("apple-touch-icon.png")} />
+      <link rel="mask-icon" href={localUrl("safari-pinned-tab.svg")} color="#20211f" />
+      {isApp ? (
+        <>
+          <link rel="manifest" href={localUrl("manifest.webmanifest")} />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+          <meta name="apple-mobile-web-app-title" content="Slides Thief" />
+        </>
+      ) : (
+        <>
+          <link rel="stylesheet" href={localUrl("privacy.css")} />
+          <link rel="stylesheet" href={localUrl("reading.css")} />
+        </>
+      )}
+      <meta name="theme-color" content="#20211f" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:site_name" content="Slides Thief" />
+      <meta property="og:locale" content={ogLocale[locale]} />
+      <meta property="og:type" content={page.kind === "guide" ? "article" : "website"} />
+      <meta property="og:image" content={image} />
+      <meta property="og:image:width" content={page.kind === "guide" ? "960" : "1024"} />
+      <meta property="og:image:height" content={page.kind === "guide" ? "540" : "537"} />
+      <meta property="og:image:alt" content={page.kind === "guide" ? (locale === "zh-CN" ? "校正后的示例幻灯片" : "Corrected sample slide") : "Slides Thief"} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <script type="application/ld+json" id={isApp ? "app-schema" : undefined}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }} />
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+    </>
+  );
+}

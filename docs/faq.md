@@ -3,8 +3,8 @@
 ## Are photos uploaded?
 
 No. The web application processes them locally in the browser.
-The website sends usage analytics by default; [Privacy](privacy.md) describes
-what those events contain and how to turn tracking off.
+Usage analytics depend on your location and choice. [Privacy](privacy.md) explains
+which events are collected and how to turn analytics off.
 
 ## Which formats are supported?
 

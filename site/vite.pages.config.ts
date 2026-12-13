@@ -1,7 +1,8 @@
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
+import { readFile } from "node:fs/promises";
+import { createServer, defineConfig } from "vite";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
@@ -15,13 +16,38 @@ function githubPagesBase() {
   return `/${repoName}/`;
 }
 
+const base = githubPagesBase();
+const outDir = resolve(projectRoot, "dist-pages");
+
 export default defineConfig({
   root: resolve(projectRoot, "pages"),
-  base: githubPagesBase(),
+  base,
   publicDir: resolve(projectRoot, "public"),
-  plugins: [react()],
+  plugins: [react(), {
+    name: "prerender-pages",
+    apply: "build",
+    async writeBundle() {
+      // Vite has resolved the hashed entry and its CSS. Only workspaces need them.
+      const entry = await readFile(resolve(outDir, "index.html"), "utf8");
+      const assets = entry.match(/<head>([\s\S]+?)<\/head>/)?.[1];
+      if (!assets?.includes('type="module"')) throw new Error("Missing Vite entry");
+      const renderer = await createServer({
+        configFile: false,
+        root: projectRoot,
+        base,
+        server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true },
+      });
+      try {
+        const { prerender } = await renderer.ssrLoadModule("/scripts/prerender.tsx");
+        await prerender(outDir, assets);
+      } finally {
+        await renderer.close();
+      }
+    },
+  }],
   build: {
-    outDir: resolve(projectRoot, "dist-pages"),
+    outDir,
     emptyOutDir: true,
     sourcemap: true,
   },

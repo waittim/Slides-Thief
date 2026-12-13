@@ -36,6 +36,8 @@ export function getPdfBaseNameErrorMessage(
 }
 
 interface HeaderProps {
+  hasSlides?: boolean;
+  disabled?: boolean;
   isInfoOpen: boolean;
   text: LocaleCopy;
   ratioUi: RatioUiCopy;
@@ -58,6 +60,8 @@ interface HeaderProps {
 }
 
 export function Header({
+  hasSlides = false,
+  disabled = false,
   isInfoOpen,
   text,
   ratioUi,
@@ -78,6 +82,7 @@ export function Header({
   runAutoWithSettings,
   setIsInfoOpen,
 }: HeaderProps) {
+  const Brand = hasSlides ? "h1" : "span";
   const validation = validatePdfBaseName(pdfBaseName);
   const hasError = !validation.isValid;
   const errorMessage = hasError ? getPdfBaseNameErrorMessage(validation.reason, text) : "";
@@ -98,7 +103,7 @@ export function Header({
   };
 
   const settingsMenuBody = (
-    <div className="settingsMenuBody">
+    <fieldset className="settingsMenuBody" aria-label={text.settings} disabled={disabled}>
       <SourceFormatControls
         hasRun={hasRun}
         runAutoWithSettings={runAutoWithSettings}
@@ -187,7 +192,7 @@ export function Header({
         setLocale={setLocale}
         setIsInfoOpen={setIsInfoOpen}
       />
-    </div>
+    </fieldset>
   );
 
   return (
@@ -201,7 +206,7 @@ export function Header({
             <path d="M11 18.625L16 18.0V19.0L11 19.625Z" fill="var(--logo-lines, #64717A)" />
           </svg>
         </div>
-        <h1 className="brandText">{text.brandName}</h1>
+        <Brand className="brandText">{text.brandName}</Brand>
       </div>
       <div className="settings">
         {isMobile ? (

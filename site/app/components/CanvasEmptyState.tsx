@@ -1,5 +1,6 @@
 import React from "react";
-import type { LocaleCopy } from "../i18n.ts";
+import { ProductInfo } from "../ProductInfo";
+import type { LocaleCopy, LocaleValue } from "../i18n.ts";
 import { Button } from "./ui/Button.tsx";
 import { Icon } from "./ui/Icon.tsx";
 
@@ -130,6 +131,7 @@ function WorkflowArrow() {
 
 export interface CanvasEmptyStateProps {
   text: LocaleCopy;
+  setLocale?: (locale: LocaleValue) => void;
   isMobile?: boolean;
   onUpload?: () => void;
   onLoadSample?: () => void;
@@ -138,6 +140,7 @@ export interface CanvasEmptyStateProps {
 
 export function CanvasEmptyState({
   text,
+  setLocale,
   isMobile = false,
   onUpload,
   onLoadSample,
@@ -151,7 +154,7 @@ export function CanvasEmptyState({
           <Icon name="lock.shield" size={14} />
           <span>{text.emptySubtitle}</span>
         </div>
-        <h2 className="emptyTitle">{text.emptyTitle}</h2>
+        <h1 className="emptyTitle">{text.emptyTitle}</h1>
       </div>
 
       {/* Action Stage: Hero Call to Action */}
@@ -183,7 +186,7 @@ export function CanvasEmptyState({
 
       {/* 3-Step Workflow: Outcome-Driven Visual Strip (hidden on mobile to save screen space) */}
       {!isMobile && (
-        <div className="emptyWorkflow" aria-label="Workflow overview">
+        <div className="emptyWorkflow" aria-label={text.howTo}>
         {/* Step 1: the slide as photographed, off-axis and low contrast */}
         <div className="workflowStep" data-step="1">
           <div className="workflowStepVisual" aria-hidden="true">
@@ -402,6 +405,7 @@ export function CanvasEmptyState({
           </div>
         </div>
       </details>
+      <ProductInfo text={text} setLocale={setLocale} />
     </div>
   );
 }

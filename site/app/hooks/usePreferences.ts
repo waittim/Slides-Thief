@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { syncHomeLanguage } from "../home";
+import { localUrl } from "../paths";
 import type { LocaleValue } from "../i18n";
 import { copy, detectBrowserLocale } from "../i18n";
 import {
@@ -17,19 +19,20 @@ import { defaultSettings, type Settings, type ThemeValue } from "../lib/types";
 
 const MOBILE_BREAKPOINT = "(max-width: 834px)";
 
-export function usePreferences(markExportStale: () => void) {
+export function usePreferences(markExportStale: () => void, initialLocale: LocaleValue) {
+  const [preferencesReady, setPreferencesReady] = useState(false);
   const [settings, setSettings] = useState<Settings>(defaultSettings);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
   const [pdfBaseName, setPdfBaseName] = useState("flattened_slides");
   const [theme, setTheme] = useState<ThemeValue>("auto");
-  const [locale, setLocale] = useState<LocaleValue>("en");
+  const [locale, setLocale] = useState<LocaleValue>(initialLocale);
   const [telemetry, setTelemetryState] = useState(false);
   const [showAnalyticsChoice, setShowAnalyticsChoice] = useState(false);
   const [analyticsPolicyReady, setAnalyticsPolicyReady] = useState(false);
 
-  const localeRef = useRef<LocaleValue>("en");
+  const localeRef = useRef<LocaleValue>(initialLocale);
   const explicitLocaleRef = useRef<LocaleValue | null>(null);
   const themeRef = useRef<ThemeValue>("auto");
   const pdfBaseNameRef = useRef("flattened_slides");
@@ -42,7 +45,7 @@ export function usePreferences(markExportStale: () => void) {
   const settingsRef = useRef<Settings>(defaultSettings);
   const settingsMenuRef = useRef<HTMLDetailsElement | null>(null);
   const moreSettingsRef = useRef<HTMLDetailsElement | null>(null);
-  const initialMountRef = useRef(true);
+  const fixedLanguageRef = useRef(false);
 
   useEffect(() => {
     settingsRef.current = settings;
@@ -155,20 +158,13 @@ export function usePreferences(markExportStale: () => void) {
   }, [theme]);
 
   useEffect(() => {
-    if (initialMountRef.current) {
-      initialMountRef.current = false;
-      if (locale === "en" && typeof document !== "undefined" && document.documentElement.lang && document.documentElement.lang !== "en") {
-        localeRef.current = locale;
-        return;
-      }
-    }
-    const localizedText = copy[locale];
-    document.documentElement.lang = locale;
-    document.title = localizedText.appTitle;
     localeRef.current = locale;
+    if (preferencesLoadedRef.current) syncHomeLanguage(locale);
   }, [locale]);
 
   useEffect(() => {
+    // Declared language paths win over the browser and saved preferences.
+    fixedLanguageRef.current = window.location.pathname !== localUrl("");
     const timeoutId = window.setTimeout(() => {
       const stored = loadStoredPreferences();
       storedPreferencesRef.current = stored;
@@ -188,38 +184,18 @@ export function usePreferences(markExportStale: () => void) {
           pdfBaseNameRef.current = stored.pdfBaseName;
           setPdfBaseName(stored.pdfBaseName);
         }
-        if (stored.explicitLocale) {
-          const explicit = stored.explicitLocale;
-          explicitLocaleRef.current = explicit;
-          localeRef.current = explicit;
-          setLocale((current) => {
-            if (current === explicit) {
-              if (typeof document !== "undefined") {
-                document.documentElement.lang = explicit;
-                document.title = copy[explicit].appTitle;
-              }
-            }
-            return explicit;
-          });
-          return;
-        }
+        explicitLocaleRef.current = stored.explicitLocale ?? null;
       }
-
-      const browserLocale = detectBrowserLocale();
-      localeRef.current = browserLocale;
-      setLocale((current) => {
-        if (current === browserLocale) {
-          if (typeof document !== "undefined") {
-            document.documentElement.lang = browserLocale;
-            document.title = copy[browserLocale].appTitle;
-          }
-        }
-        return browserLocale;
-      });
+      const preferred = fixedLanguageRef.current ? initialLocale : explicitLocaleRef.current ?? detectBrowserLocale();
+      localeRef.current = preferred;
+      setLocale(preferred);
+      if (preferred === initialLocale) syncHomeLanguage(preferred);
+      // Prerendered controls become interactive only once saved values are restored.
+      setPreferencesReady(true);
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
-  }, [syncTelemetry]);
+  }, [syncTelemetry, initialLocale]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -233,7 +209,7 @@ export function usePreferences(markExportStale: () => void) {
 
   useEffect(() => {
     const handleLanguageChange = () => {
-      if (explicitLocaleRef.current === null) {
+      if (!fixedLanguageRef.current && explicitLocaleRef.current === null) {
         const browserLocale = detectBrowserLocale();
         localeRef.current = browserLocale;
         setLocale(browserLocale);
@@ -294,6 +270,7 @@ export function usePreferences(markExportStale: () => void) {
   );
 
   return {
+    preferencesReady,
     settings,
     setSettings,
     settingsRef,

@@ -102,6 +102,28 @@ test("setTelemetryOptOut(false) triggers gtag config when enabled", () => {
   }
 });
 
+test("page views use only allowlisted workspace URLs, never raw paths, queries or referrers", () => {
+  const originalWindow = globalThis.window;
+  const originalDocument = globalThis.document;
+  try {
+    globalThis.document = { querySelector: () => ({}), referrer: "https://example.org/private" };
+    for (const [pathname, path] of [["/ja/", "ja/"], ["/zh-cn/", "zh-cn/"], ["/private.jpg", ""], ["/ko/x", ""]]) {
+      const calls = [];
+      globalThis.window = {
+        location: { pathname, search: "?filename=private.jpg", hash: "#private" },
+        gtag: (...args) => calls.push(args),
+      };
+      setTelemetryOptOut(false);
+      assert.equal(calls.at(-1)[2].page_location, "https://slidesthief.com/" + path);
+      assert.equal(calls.at(-1)[2].page_referrer, "");
+      assert.doesNotMatch(JSON.stringify(calls), /private/);
+    }
+  } finally {
+    globalThis.window = originalWindow;
+    globalThis.document = originalDocument;
+  }
+});
+
 test("opting out clears accessible GA cookies without deleting other cookies", () => {
   const originalWindow = globalThis.window;
   const originalDocument = globalThis.document;

@@ -19,9 +19,11 @@ Open the web app:
 
 No installation is required. Your photos are processed locally in your browser,
 and the generated PDF is created on your device. The web app does not upload
-your source photos to a server. Google Analytics usage events are on by default
-and can be disabled in the About dialog; see [Privacy](docs/privacy.md) for the
-data sent and the required analytics stream settings.
+your source photos to a server. Analytics depend on your region and preferences.
+See [Privacy](docs/privacy.md) to understand what is collected and how to opt out.
+
+[Photo correction guides](https://slidesthief.com/guides/) ·
+[FAQ](https://slidesthief.com/docs/faq/) · [CLI reference](https://slidesthief.com/docs/cli/)
 
 ## How To Use It
 

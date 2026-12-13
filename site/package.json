@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "vinext dev",
     "build:schemas": "node scripts/build-schemas.mjs",
-    "build": "npm run build:schemas && vinext build",
-    "build:pages": "npm run build:schemas && vite build --config vite.pages.config.ts",
+    "build:assets": "npm run build:schemas && npm run sitemap -- --check",
+    "build": "npm run build:assets && vinext build",
+    "build:pages": "npm run build:assets && vite build --config vite.pages.config.ts",
     "preview:pages": "vite preview --config vite.pages.config.ts --host 127.0.0.1",
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
@@ -19,7 +20,8 @@
     "test": "npm run typecheck && npm run build && GITHUB_PAGES_BASE=/ npm run build:pages && node --test tests/*.test.mjs ../analytics-policy/worker.test.mjs && npm run test:components && npm run test:e2e",
     "test:pages": "GITHUB_PAGES_BASE=/ npm run build:pages && node --test tests/static-pages.test.mjs",
     "benchmark:detection": "node scripts/evaluate-detection.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern dist-pages --ignore-pattern .next --max-warnings=0"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern dist-pages --ignore-pattern .next --max-warnings=0",
+    "sitemap": "node --experimental-strip-types scripts/build-sitemap.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
@@ -40,6 +42,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
     "json-schema-to-typescript": "^15.0.4",
+    "marked": "^18.4.1",
     "react-server-dom-webpack": "19.3.0",
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.12",

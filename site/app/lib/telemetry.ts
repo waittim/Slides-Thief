@@ -1,4 +1,5 @@
 import { isAppErrorCode } from "./errors.ts";
+import { homePath, localeForPath, publicUrl } from "../paths.ts";
 
 export const GA_MEASUREMENT_ID = "G-74RGGMV3PH";
 
@@ -50,9 +51,10 @@ export function setTelemetryOptOut(optOut: boolean): void {
     ad_personalization: "denied",
   });
   gtagWindow.gtag("js", new Date());
-  // Keep URL query strings and referrers out of automatic page views.
+  // Only known public language paths. Never send arbitrary URLs, queries or referrers.
+  const locale = localeForPath(window.location?.pathname.slice(1) ?? "") ?? "en";
   gtagWindow.gtag("config", GA_MEASUREMENT_ID, {
-    page_location: "https://slidesthief.com/",
+    page_location: publicUrl(homePath(locale)),
     page_title: "Slides Thief",
     page_referrer: "",
     allow_google_signals: false,

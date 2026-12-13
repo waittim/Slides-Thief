@@ -1,10 +1,12 @@
 # Slides Thief — Convert Angled Slide or Document Photos to PDF
 
-> Straighten skewed photos of slides or documents and export them as a clean PDF locally in your browser. No upload required. Supports JPG, PNG, WebP, HEIC, and HEIF.
+> Straighten angled photos of slides and documents, adjust the four corners and combine them into a PDF. Works in your browser with JPG, PNG, WebP and HEIC. No uploads.
 
 Detect source boundaries, correct perspective distortion, and create one PDF locally in your browser without uploading source photos.
 
 This is the markdown alternate of <https://slidesthief.com/>. The interactive app is that HTML page.
+
+[Step-by-step guides](https://slidesthief.com/guides/) · [Documentation](https://slidesthief.com/docs/) · [FAQ](https://slidesthief.com/docs/faq/)
 
 ## Supported images
 

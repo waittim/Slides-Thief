@@ -8,11 +8,9 @@ Slides Thief · PPT捕手 可以批量把拍歪的演示文稿照片拉正，并
 
 ## 在线使用
 
-打开网页版：
+[打开简体中文版](https://slidesthief.com/zh-cn/) · [使用教程](https://slidesthief.com/zh-cn/guides/) · [批量校正课件](https://slidesthief.com/zh-cn/batch-slide-correction/)
 
-[https://slidesthief.com/](https://slidesthief.com/)
-
-不需要安装软件。照片处理和 PDF 生成都在你的浏览器本地完成，网页不会把原始照片上传到服务器。Google Analytics 使用统计默认开启，可在“关于”中关闭；发送的数据及统计后台设置见[隐私说明](docs/privacy.md)。
+不需要安装软件。照片处理和 PDF 生成都在你的浏览器本地完成，网页不会把原始照片上传到服务器。使用统计取决于所在地区和个人设置，可以在“关于”中调整。详情见[隐私说明](docs/privacy.md)。
 
 ## 使用方法
 

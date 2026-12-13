@@ -4,7 +4,7 @@
 
 Browser processing is local; source photos are not uploaded. Corner order is top-left, top-right, bottom-right, bottom-left. Web UI languages: zh-CN, zh-TW, en, es, fr, de, ja, ko, pt-BR. License: MIT.
 
-Usage analytics is on by default after saved preferences are checked and can be disabled in the About dialog. App events contain counts, corner-adjustment events, and fixed error codes, never filenames, file sizes, or raw errors. Disable automatic file-download measurement in the Google Analytics data stream.
+Usage analytics depends on region and consent and can be disabled in the About dialog. App events contain counts, corner-adjustment events, and fixed error codes, never filenames, file sizes, or raw errors. Disable automatic file-download measurement in the Google Analytics data stream.
 
 <!-- BEGIN GENERATED: llms-core-en -->
 - Web formats: JPEG / JPG, PNG, WebP, HEIC / HEIF. CLI formats: JPEG / JPG, PNG, TIFF, HEIC / HEIF.
@@ -18,6 +18,8 @@ Usage analytics is on by default after saved preferences are checked and can be 
 - [Web app (markdown)](https://slidesthief.com/index.md): Markdown alternate of the homepage
 - [Documentation index](https://slidesthief.com/docs/llms.txt): Curated index for the docs under /docs/
 - [Expanded reference](https://slidesthief.com/llms-full.txt): One-file operating summary for agents that fetch a single document
+- [Photo correction guides](https://slidesthief.com/guides/): Six workflows with examples in English and Simplified Chinese
+- [Documentation](https://slidesthief.com/docs/): HTML reference and FAQ
 
 ## Docs
 

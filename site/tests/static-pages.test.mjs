@@ -13,26 +13,23 @@ test("emits a GitHub Pages compatible static app", async () => {
   const mainScript = await readFile(new URL(`../dist-pages/assets/${mainScriptName}`, import.meta.url), "utf8");
 
   assert.match(html, /<html lang="en">/i);
-  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1\.0, viewport-fit=cover"/i);
-  assert.match(html, /<title>Slides Thief - Straighten Slide &amp; Document Photos into PDFs<\/title>/i);
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/i);
+  assert.match(html, /<title>Slide Photos to PDF – Free Perspective Correction \| Slides Thief<\/title>/i);
   assert.match(html, /<link rel="canonical" href="https:\/\/slidesthief\.com\/"/i);
-  assert.match(html, /<link rel="alternate" href="\.\/index\.md" type="text\/markdown"/i);
-  assert.match(html, /<link rel="describedby" href="\.\/llms\.txt"[^>]*type="text\/plain"/i);
-  assert.match(html, /<link rel="service-doc" href="\.\/llms-full\.txt"[^>]*type="text\/plain"/i);
-  assert.match(html, /<link rel="sitemap" href="\.\/sitemap\.xml"[^>]*type="application\/xml"/i);
-  assert.match(html, /property="og:title" content="Slides Thief - Straighten Slide &amp; Document Photos into PDFs"/i);
-  assert.match(html, /"alternateName": \["PPT捕手"/);
-  assert.match(html, /"featureList": \[/);
-  assert.match(html, /<h1>Slides Thief — Convert Angled Slide or Document Photos to PDF<\/h1>/i);
+  assert.match(html, /<link rel="alternate" href="\/index\.md" type="text\/markdown"/i);
+  assert.match(html, /<link rel="describedby" href="\/llms\.txt"[^>]*type="text\/plain"/i);
+  assert.match(html, /<link rel="service-doc" href="\/llms-full\.txt"[^>]*type="text\/plain"/i);
+  assert.match(html, /<link rel="sitemap" href="\/sitemap\.xml"[^>]*type="application\/xml"/i);
+  assert.match(html, /property="og:title" content="Slide Photos to PDF – Free Perspective Correction \| Slides Thief"/i);
+  assert.match(html, /"alternateName":\["PPT捕手"/);
+  assert.match(html, /"featureList":\[/);
+  assert.match(html, /<h1 class="emptyTitle">Straighten slide photos and combine them into a PDF<\/h1>/i);
   assert.match(html, /\/assets\//);
   assert.match(html, /type="module"/);
   assert.doesNotMatch(html, /_next|__next|vinext/i);
   assert.match(robots, /Sitemap: https:\/\/slidesthief\.com\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/slidesthief\.com\/<\/loc>/);
-  assert.match(sitemap, /https:\/\/slidesthief\.com\/llms\.txt/);
-  assert.match(sitemap, /https:\/\/slidesthief\.com\/index\.md/);
-  assert.match(sitemap, /https:\/\/slidesthief\.com\/citation\.json/);
-  assert.match(sitemap, /https:\/\/slidesthief\.com\/docs\/cli\.md/);
+  assert.doesNotMatch(sitemap, /\.(json|txt|md)<\/loc>/);
   assert.match(sitemap, /https:\/\/slidesthief\.com\/privacy\.html/);
   assert.match(privacy, /Zekun Wang/);
   assert.match(privacy, /mailto:support@slidesthief\.com/);
@@ -59,4 +56,77 @@ test("emits a GitHub Pages compatible static app", async () => {
   );
   assert.match(mainScript, /\/assets\/slides-worker-[A-Za-z0-9_-]+\.js/);
   assert.match(mainScript, /\/assets\/slides-export-worker-[A-Za-z0-9_-]+\.js/);
+});
+
+test("the sitemap lists readable pages with working links, unique metadata and reciprocal languages", async () => {
+  const { pages } = await import("../app/catalog.ts");
+  const { homeLocales, publicUrl } = await import("../app/paths.ts");
+  const root = new URL("../dist-pages/", import.meta.url);
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(homeLocales.length, 9);
+  assert.equal(pages.filter((p) => p.kind === "guide").length, 12);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.deepEqual(urls.sort(), [...pages.map((page) => publicUrl(page.path)), publicUrl("privacy.html")].sort());
+
+  const titles = new Set();
+  const contents = new Map();
+  const links = new Map();
+  for (const url of urls) {
+    const relative = new URL(url).pathname.slice(1);
+    const html = await readFile(new URL(relative === "privacy.html" ? relative : relative + "index.html", root), "utf8");
+    contents.set(url, html);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, url);
+    assert.equal(html.match(/rel="canonical"/g)?.length, 1, url);
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
+    assert.doesNotMatch(html, /noindex/i);
+    const page = pages.find((entry) => entry.path === relative);
+    if (!page) continue;
+    assert.ok(html.includes('<html lang="' + page.locale + '"'), url);
+    assert.ok(html.includes("<title>" + page.title + "</title>"), url);
+    assert.ok(!titles.has(page.title), url);
+    titles.add(page.title);
+    assert.ok(html.includes('name="description" content="' + page.description + '"'), url);
+    assert.ok(html.includes(page.heading), url);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), url);
+    assert.match(html, /property="og:image" content="https:\/\/slidesthief\.com\//);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
+    assert.equal(schema.url, url);
+    assert.equal(schema.inLanguage, page.locale);
+    const langs = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], m[2]]));
+    if (page.kind === "home") {
+      assert.equal(Object.keys(langs).length, 10);
+      assert.match(html, /class="productInfo"><details><summary>/);
+      assert.match(html, /class="helpLinks"/);
+      assert.match(html, /class="emptyWorkflow"/);
+    } else {
+      assert.doesNotMatch(html, /type="module"/);
+    }
+    if (page.kind !== "doc") {
+      assert.equal(langs[page.locale], url);
+      assert.equal(langs["x-default"], langs.en);
+    }
+    links.set(url, langs);
+  }
+  for (const [url, langs] of links) {
+    for (const alternate of Object.values(langs)) assert.deepEqual(links.get(alternate), langs, url);
+  }
+  const reachable = new Set([publicUrl("")]);
+  for (const url of reachable) {
+    const html = contents.get(url);
+    for (const [, href] of html.matchAll(/<(?:a|img|link|script)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(href, url);
+      if (target.origin !== "https://slidesthief.com") continue;
+      const hash = target.hash;
+      target.hash = "";
+      if (contents.has(target.href)) {
+        if (html.includes('<a href="' + href + '"')) reachable.add(target.href);
+        if (hash) assert.ok(contents.get(target.href).includes('id="' + hash.slice(1) + '"'), url + " -> " + href);
+      } else {
+        assert.ok(!target.pathname.endsWith("/"), url + " -> " + href);
+        await readFile(new URL(target.pathname.slice(1), root));
+      }
+    }
+  }
+  assert.equal(reachable.size, urls.length);
 });

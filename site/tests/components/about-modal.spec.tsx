@@ -95,7 +95,7 @@ test("navigates into in-app privacy notice and back to about view without naviga
   ]);
 
   // Verify there is only one standalone escape hatch link (no duplicates)
-  const externalLinks = component.locator('a[href="./privacy.html"]');
+  const externalLinks = component.locator('a[href="/privacy.html"]');
   await expect(externalLinks).toHaveCount(1);
   await expect(externalLinks).toBeVisible();
   await expect(externalLinks).toHaveAttribute("target", "_blank");

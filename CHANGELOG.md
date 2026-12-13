@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The editor has shareable links for all nine interface languages. Changing the language keeps your photos and corrections in place.
+- The empty workspace links to six guides in English and Simplified Chinese, with before-and-after examples, plus HTML versions of the FAQ, CLI reference, examples and report documentation.
+
+### Changed
+
+- The Pages build now includes the editor's initial content before JavaScript loads. Mobile users can expand the workflow steps and access help before making an analytics choice.
+- Search engines receive canonical HTML pages and language alternatives. Markdown documentation, the agent indexes and JSON contracts remain available separately.
+
 ## [3.1.4] - 2026-12-12
 
 ### Fixed

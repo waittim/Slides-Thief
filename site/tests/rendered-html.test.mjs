@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render(customHeaders = {}) {
+async function render(customHeaders = {}, path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${Math.random()}`);
   const { default: worker } = await import(workerUrl.href);
 
   const fetchFn = typeof worker.fetch === "function" ? worker.fetch.bind(worker) : worker;
   return fetchFn(
-    new Request("http://localhost/", {
+    new Request("http://localhost" + path, {
       headers: { accept: "text/html", ...customHeaders },
     }),
     {
@@ -37,7 +37,7 @@ test("server-renders the Slides Thief workspace shell with SEO metadata", async 
   const viewportIndex = html.search(/<meta[^>]*name="viewport"/i);
   const viewportPatchIndex = html.indexOf("setAttribute(\"content\"");
   assert.ok(viewportIndex >= 0 && viewportPatchIndex > viewportIndex);
-  assert.match(html, /<title>Slides Thief - Straighten Slide &amp; Document Photos into PDFs<\/title>/i);
+  assert.match(html, /<title>Slide Photos to PDF – Free Perspective Correction \| Slides Thief<\/title>/i);
   assert.match(html, /<link rel="canonical" href="https:\/\/slidesthief\.com\//i);
   assert.match(html, /<link rel="alternate" href="\/index\.md" type="text\/markdown"/i);
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest"/i);
@@ -45,15 +45,16 @@ test("server-renders the Slides Thief workspace shell with SEO metadata", async 
   assert.match(html, /<link rel="describedby" href="\/llms\.txt"[^>]*type="text\/plain"/i);
   assert.match(html, /<link rel="service-doc" href="\/llms-full\.txt"[^>]*type="text\/plain"/i);
   assert.match(html, /<link rel="sitemap" href="\/sitemap\.xml"[^>]*type="application\/xml"/i);
-  assert.match(html, /property="og:title" content="Slides Thief - Straighten Slide &amp; Document Photos into PDFs"/i);
+  assert.match(html, /property="og:title" content="Slide Photos to PDF – Free Perspective Correction \| Slides Thief"/i);
   assert.match(html, /"@type":"WebApplication"/);
   assert.match(html, /"sameAs":\["https:\/\/github\.com\/waittim\/Slides-Thief"/);
   assert.match(html, /"alternateName":\["PPT捕手"/);
-  assert.match(html, /<h1 class="brandText">Slides Thief<\/h1>/);
+  assert.match(html, /<h1 class="emptyTitle">Straighten slide photos and combine them into a PDF<\/h1>/);
   assert.match(html, /Auto straighten/);
   assert.match(html, /Generate PDF/);
-  assert.match(html, /Convert angled slide or document photos into a clean PDF/);
-  assert.match(html, /<section class="productInfo" aria-hidden="true" inert/);
+  assert.match(html, /Straighten slide photos and combine them into a PDF/);
+  assert.match(html, /<div class="productInfo"><details><summary>/);
+  assert.doesNotMatch(html, /class="productInfo"[^>]*(?:aria-hidden|inert)/);
   assert.doesNotMatch(html, /导出角点/);
   assert.match(html, /class="settings"/);
   assert.match(html, /<div class="settingsMenu" role="region"/);
@@ -109,3 +110,21 @@ test("server-renders html lang attribute based on Accept-Language header", async
   assert.match(unsupportedHtml, /<html lang="en"/i);
 });
 
+
+test("server pages serve the same localized metadata and articles as Pages", async () => {
+  const { pages } = await import("../app/catalog.ts");
+  for (const page of pages) {
+    const response = await render(page.path ? { "accept-language": "fr" } : {}, "/" + page.path);
+    assert.equal(response.status, 200, page.path);
+    const html = await response.text();
+    const head = html.split("</head>")[0];
+    assert.ok(head.includes('<html lang="' + page.locale + '"'), page.path);
+    assert.ok(head.includes('<title>' + page.title + '</title>'), page.path);
+    assert.ok(head.includes('rel="canonical" href="https://slidesthief.com/' + page.path + '"'), page.path);
+    assert.equal(head.match(/rel="canonical"/g)?.length, 1);
+    assert.equal(head.match(/<title>/g)?.length, 1);
+    assert.ok(html.includes(page.heading), page.path);
+    if (page.kind === "home") assert.equal(head.match(/<link rel="alternate" hrefLang=/gi)?.length, 10);
+  }
+  assert.equal((await render({}, "/missing-locale/")).status, 404);
+});

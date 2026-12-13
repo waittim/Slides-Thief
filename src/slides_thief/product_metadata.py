@@ -3,9 +3,9 @@
 
 PRODUCT_METADATA = {'name': 'Slides Thief',
  'version': '3.1.4',
- 'title': 'Slides Thief - Straighten Slide & Document Photos into PDFs',
- 'description': 'Straighten skewed photos of slides or documents and export them as a clean PDF locally in your '
-                'browser. No upload required. Supports JPG, PNG, WebP, HEIC, and HEIF.',
+ 'title': 'Slide Photos to PDF – Free Perspective Correction | Slides Thief',
+ 'description': 'Straighten angled photos of slides and documents, adjust the four corners and combine them into a '
+                'PDF. Works in your browser with JPG, PNG, WebP and HEIC. No uploads.',
  'alternate_names': ['PPT捕手', 'Slide Photo Straightener', 'Document Photo Straightener'],
  'website': 'https://slidesthief.com/',
  'repository': 'https://github.com/waittim/Slides-Thief',

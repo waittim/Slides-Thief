@@ -157,7 +157,7 @@ test("consent region blocks Google until acceptance and remembers rejection", as
   await expect(privacyNoticeBtn).toBeVisible();
   await privacyNoticeBtn.click();
   await expect(page.locator(".modalPrivacyArticle")).toBeVisible();
-  await expect(page.locator(".modalPrivacyOpenExternal")).toHaveAttribute("href", "./privacy.html");
+  await expect(page.locator(".modalPrivacyOpenExternal")).toHaveAttribute("href", "/privacy.html");
   await page.locator(".modalBackButton").click();
   await expect(page.locator(".modalPrivacyArticle")).toBeHidden();
   await expect(page.getByRole("link", { name: /Privacy request contact|隐私请求联系方式/i })).toHaveAttribute("href", "mailto:support@slidesthief.com");
