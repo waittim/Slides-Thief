@@ -19,4 +19,4 @@ export const publicUrl = (path: string) => PRODUCT_METADATA.website + path;
 export const localUrl = (path: string) => (import.meta.env?.BASE_URL || "/") + path;
 export const homeLocales = localeOptions.map(({ value }) => value);
 export const localeForPath = (path: string) => homeLocales.find((locale) => homePath(locale) === path);
-export const guidePath = (locale: LocaleValue) => homePath(locale === "zh-CN" ? locale : "en") + "guides/";
+export const guidePath = (locale: LocaleValue) => homePath(locale) + "guides/";

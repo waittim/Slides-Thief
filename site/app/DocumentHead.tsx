@@ -1,4 +1,4 @@
-import type { Page } from "./catalog";
+import { readingCopy, type Page } from "./catalog";
 import { homeSchema, ogLocale } from "./home";
 import { localUrl, publicUrl } from "./paths";
 
@@ -37,7 +37,7 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
       {Object.entries(alternates).map(([lang, alternate]) =>
         <link key={lang} rel="alternate" hrefLang={lang} href={publicUrl(alternate)} />
       )}
-      {alternates.en !== undefined && <link rel="alternate" hrefLang="x-default" href={publicUrl(alternates.en)} />}
+      <link rel="alternate" hrefLang="x-default" href={publicUrl(alternates.en)} />
       {markdown && <link rel="alternate" href={localUrl(markdown)} type="text/markdown" title="Markdown" />}
       <link rel="describedby" href={localUrl("llms.txt")} type="text/plain" title="LLM site index" />
       <link rel="service-doc" href={localUrl("llms-full.txt")} type="text/plain" title="Full agent reference" />
@@ -69,7 +69,7 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content={page.kind === "guide" ? "960" : "1024"} />
       <meta property="og:image:height" content={page.kind === "guide" ? "540" : "537"} />
-      <meta property="og:image:alt" content={page.kind === "guide" ? (locale === "zh-CN" ? "校正后的示例幻灯片" : "Corrected sample slide") : "Slides Thief"} />
+      <meta property="og:image:alt" content={page.kind === "guide" ? readingCopy[locale].afterAlt : "Slides Thief"} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

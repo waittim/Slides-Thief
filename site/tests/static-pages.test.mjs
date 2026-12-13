@@ -61,12 +61,14 @@ test("emits a GitHub Pages compatible static app", async () => {
 
 test("the sitemap lists readable pages with working links, unique metadata and reciprocal languages", async () => {
   const { pages } = await import("../app/catalog.ts");
-  const { homeLocales, publicUrl } = await import("../app/paths.ts");
+  const { homeLocales, homePath, publicUrl } = await import("../app/paths.ts");
   const root = new URL("../dist-pages/", import.meta.url);
   const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(homeLocales.length, 9);
-  assert.equal(pages.filter((p) => p.kind === "guide").length, 12);
+  assert.equal(pages.filter((p) => p.kind === "guide").length, 6 * homeLocales.length);
+  assert.equal(pages.filter((p) => p.kind === "doc").length, 5 * homeLocales.length);
+  assert.equal(pages.filter((p) => p.kind === "guides").length, homeLocales.length);
   assert.equal(new Set(urls).size, urls.length);
   assert.deepEqual(urls.sort(), [...pages.map((page) => publicUrl(page.path)), publicUrl("privacy.html")].sort());
 
@@ -96,24 +98,42 @@ test("the sitemap lists readable pages with working links, unique metadata and r
     assert.equal(schema.url, url);
     assert.equal(schema.inLanguage, page.locale);
     const langs = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], m[2]]));
+    assert.equal(Object.keys(langs).length, homeLocales.length + 1);
+    assert.equal(langs[page.locale], url);
+    assert.equal(langs["x-default"], langs.en);
+    for (const locale of homeLocales) {
+      assert.equal(langs[locale], publicUrl(homePath(locale) + page.alternates.en), url);
+    }
+    const prefix = "/" + homePath(page.locale);
     if (page.kind === "home") {
-      assert.equal(Object.keys(langs).length, 10);
       assert.match(html, /class="productInfo"><details><summary>/);
-      assert.match(html, /class="helpLinks"/);
+      const help = html.match(/<nav class="helpLinks".*?<\/nav>/s)[0];
+      for (const path of ["guides/", "docs/", "docs/faq/"]) assert.ok(help.includes('href="' + prefix + path + '"'), url);
       assert.match(html, /class="emptyWorkflow"/);
     } else {
       assert.match(html, /<script type="module"[^>]*src="\/assets\/reading-analytics-[\w-]+\.js"/);
       assert.ok(html.includes('data-analytics-path="' + page.path + '"'));
       assert.doesNotMatch(html, /src="\/assets\/index-[\w-]+\.js"/);
-    }
-    if (page.kind !== "doc") {
-      assert.equal(langs[page.locale], url);
-      assert.equal(langs["x-default"], langs.en);
+      const switcher = html.match(/<details class="readingLanguages".*?<\/details>/s)[0];
+      for (const locale of homeLocales) {
+        assert.ok(switcher.includes('href="/' + page.alternates[locale] + '"'), url);
+      }
+      const main = html.match(/<main class="readingMain".*?<\/main>/s)[0];
+      assert.doesNotMatch(main, /\{#[\w-]+\}/);
+      for (const [, href] of main.matchAll(/<a href="(\/[^"]*\/)(?:#[^"]+)?"/g)) {
+        assert.equal(pages.find((target) => target.path === href.slice(1))?.locale, page.locale, url + " -> " + href);
+      }
+      if (page.kind === "guides") assert.equal(main.match(/<li>/g)?.length, 6, url);
     }
     links.set(url, langs);
   }
   for (const [url, langs] of links) {
     for (const alternate of Object.values(langs)) assert.deepEqual(links.get(alternate), langs, url);
+  }
+  const sectionIds = (html) => [...html.matchAll(/<h2 id="([^"]+)"/g)].map(([, id]) => id);
+  for (const page of pages.filter((entry) => entry.kind === "doc")) {
+    assert.deepEqual(sectionIds(contents.get(publicUrl(page.path))),
+      sectionIds(contents.get(publicUrl(page.alternates.en))), page.path);
   }
   const reachable = new Set([publicUrl("")]);
   for (const url of reachable) {
@@ -133,4 +153,19 @@ test("the sitemap lists readable pages with working links, unique metadata and r
     }
   }
   assert.equal(reachable.size, urls.length);
+});
+
+test("translated references keep CLI examples, options and defaults in sync", async () => {
+  const { homeLocales, homePath } = await import("../app/paths.ts");
+  for (const slug of ["cli", "examples"]) {
+    const source = await readFile(new URL("../../docs/" + slug + ".md", import.meta.url), "utf8");
+    const commands = (text) => text.match(/```bash[\s\S]*?```/g);
+    const options = (text) => text.match(/^\| `[^|]+\| [^|]+\|/gm);
+    for (const locale of homeLocales.filter((value) => value !== "en")) {
+      const path = "../content/" + homePath(locale) + "docs/" + slug + ".md";
+      const translation = await readFile(new URL(path, import.meta.url), "utf8");
+      assert.deepEqual(commands(translation), commands(source), path);
+      if (slug === "cli") assert.deepEqual(options(translation), options(source), path);
+    }
+  }
 });

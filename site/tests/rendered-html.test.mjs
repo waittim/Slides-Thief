@@ -124,7 +124,7 @@ test("server pages serve the same localized metadata and articles as Pages", asy
     assert.equal(head.match(/rel="canonical"/g)?.length, 1);
     assert.equal(head.match(/<title>/g)?.length, 1);
     assert.ok(html.includes(page.heading), page.path);
-    if (page.kind === "home") assert.equal(head.match(/<link rel="alternate" hrefLang=/gi)?.length, 10);
+    assert.equal(head.match(/<link rel="alternate" hrefLang=/gi)?.length, 10);
   }
   assert.equal((await render({}, "/missing-locale/")).status, 404);
 });

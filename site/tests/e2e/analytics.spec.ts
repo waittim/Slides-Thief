@@ -12,6 +12,7 @@ test("the consent bar keeps both choices visible and leaves the editor usable wi
   await page.route("**/v1", (route) => route.abort());
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/zh-cn/");
+  await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true", { timeout: 15000 });
   const bar = page.locator(".analyticsConsentBanner");
   const toggle = bar.locator(".analyticsConsentToggle");
   const reject = bar.getByRole("button", { name: "拒绝" });

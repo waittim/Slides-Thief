@@ -81,8 +81,14 @@ Guides and docs in the static build work without the application bundle.
 - Keep language URLs stable. The root is the default entry. Named language paths
   override browser and saved language preferences. Language changes keep the
   current photos in memory.
-- Edit bilingual guides under `content/` and reference docs under `../docs/`.
-  Regenerate the Markdown copies with `python3 scripts/generate_product_metadata.py`
+- Edit English guides in `content/` and English reference docs in `../docs/`.
+  Other languages use `content/<locale>/` for guides and `content/<locale>/docs/`
+  for reference pages. Page titles, descriptions and labels live in
+  `content/<locale>.ts`. Use the English route in Markdown links. The renderer
+  resolves it in the current language. Keep published heading IDs in translated
+  docs with a suffix such as `{#ratios}`. Keep CLI commands, options and
+  defaults in sync with the English reference.
+- Regenerate the public Markdown copies with `python3 scripts/generate_product_metadata.py`
   from the repository root. The guide example images can be recreated from the
   built-in sample with `node scripts/export-guide-images.mjs` in `site/`.
 - Run `npm run sitemap` after adding routes. Both builds check for drift.

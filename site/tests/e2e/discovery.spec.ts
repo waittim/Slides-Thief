@@ -23,7 +23,7 @@ test("direct language URLs take priority, and switching keeps the imported deck"
   expect(failures).toEqual([]);
 });
 
-test("mobile guidance opens with the keyboard and leads to bilingual guides", async ({ page }) => {
+test("mobile guidance opens with the keyboard and leads to localized guides", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/v1", (route) => route.abort());
   await page.goto("/zh-cn/");
@@ -43,6 +43,7 @@ test("mobile guidance opens with the keyboard and leads to bilingual guides", as
   await expect(page).toHaveURL(/\/zh-cn\/guides\/$/);
   await page.getByRole("link", { name: /HEIC/ }).click();
   await expect(page.locator("h1")).toContainText("iPhone");
+  await page.locator(".readingLanguages summary").press("Enter");
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/heic-to-pdf\/$/);
   await expect(page.locator("h1")).toContainText("Convert iPhone");
@@ -76,6 +77,31 @@ test("documentation links reach their HTML sections without JavaScript", async (
     await page.getByRole("link", { name: "filename stem" }).click();
     await expect(page).toHaveURL(/\/docs\/output-schema\/#manual-corner-input$/);
     await expect(page.locator("#manual-corner-input")).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
+
+test("localized reading pages keep the current topic and work without scripts on mobile", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 640 } });
+  try {
+    await page.goto("/ja/");
+    await page.locator('.helpLinks a[href="/ja/docs/"]').click();
+    await expect(page.locator("h1")).toHaveText("ドキュメント");
+    await page.locator('.readingNav a[href="/ja/docs/faq/"]').click();
+    await expect(page.locator("h1")).toHaveText("よくある質問");
+    await page.locator(".readingNav").getByText("CLI", { exact: true }).click();
+    await expect(page.locator("#ratios")).toBeVisible();
+    await expect(page.locator(".readingLanguages summary")).toHaveText("日本語");
+    await page.locator(".readingLanguages summary").click();
+    await page.getByRole("link", { name: "Deutsch" }).click();
+    await expect(page).toHaveURL(/\/de\/docs\/cli\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.locator(".readingNav [aria-current]")).toHaveText("CLI");
+    expect(await page.locator(".readingContent").evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    await page.locator('a[href$="#manual-corner-input"]').click();
+    await expect(page).toHaveURL(/\/de\/docs\/output-schema\/#manual-corner-input$/);
+    await expect(page.locator("#manual-corner-input")).toBeInViewport();
   } finally {
     await page.close();
   }

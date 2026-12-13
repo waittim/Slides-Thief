@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The editor has shareable links for all nine interface languages. Changing the language keeps your photos and corrections in place.
-- The empty workspace links to six guides in English and Simplified Chinese, with before-and-after examples, plus HTML versions of the FAQ, CLI reference, examples and report documentation.
+- The editor links to six illustrated guides, the documentation index, FAQ, CLI reference, examples and JSON formats in all nine interface languages. The language menu keeps readers on the same topic, even without JavaScript.
 
 ### Changed
 

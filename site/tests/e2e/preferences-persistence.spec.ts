@@ -316,10 +316,13 @@ test("desktop renders preferences in semantic nav while mobile unifies them in s
   await expect(telemetryDisclosure).toHaveAttribute("aria-expanded", "false");
   await expect(telemetrySwitch).toBeVisible();
   await expect(page.locator(".modalTelemetryDesc")).toBeHidden();
-  const disclosureBox = await telemetryDisclosure.boundingBox();
-  const switchBox = await telemetrySwitch.boundingBox();
-  expect(disclosureBox && switchBox).toBeTruthy();
-  expect(Math.abs((disclosureBox!.y + disclosureBox!.height / 2) - (switchBox!.y + switchBox!.height / 2))).toBeLessThan(8);
+  // Measure in one animation frame, even while the dialog is entering.
+  const offset = await page.locator(".modalTelemetryHeader").evaluate((header) => {
+    const label = header.querySelector(".modalTelemetryDisclosure")!.getBoundingClientRect();
+    const toggle = header.querySelector('[role="switch"]')!.getBoundingClientRect();
+    return Math.abs(label.y + label.height / 2 - (toggle.y + toggle.height / 2));
+  });
+  expect(offset).toBeLessThan(8);
   await telemetryDisclosure.click();
   await expect(page.locator(".modalTelemetryDesc")).toBeVisible();
   await expect(telemetrySwitch).toBeVisible();

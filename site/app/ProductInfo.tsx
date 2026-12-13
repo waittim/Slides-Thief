@@ -40,9 +40,9 @@ export function ProductInfo({ text, setLocale }: Props) {
         </div>
       </details>
       <nav className="helpLinks" aria-label={text.docs}>
-        <a href={localUrl(guidePath(locale))} hrefLang={locale === "zh-CN" ? "zh-CN" : "en"}>{text.guides}</a>
-        <a href={localUrl("docs/faq/")} hrefLang="en">{text.faq}</a>
-        <a href={localUrl("docs/")} hrefLang="en">{text.docs}</a>
+        <a href={localUrl(guidePath(locale))} hrefLang={locale}>{text.guides}</a>
+        <a href={localUrl(homePath(locale) + "docs/faq/")} hrefLang={locale}>{text.faq}</a>
+        <a href={localUrl(homePath(locale) + "docs/")} hrefLang={locale}>{text.docs}</a>
       </nav>
     </div>
   );

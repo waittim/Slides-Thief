@@ -14,11 +14,64 @@
 }
 
 .reading .siteHeaderInner {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
   gap: clamp(12px, 3vw, 24px);
   font-size: 14px;
 }
+
+.readingLanguages summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.readingLanguages summary::-webkit-details-marker { display: none; }
+.readingLanguages summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.readingLanguages[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.readingLanguages summary:focus-visible { outline: 3px solid var(--accent); }
+.readingLanguages nav {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-end: clamp(16px, 4vw, 32px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(280px, 100% - 32px);
+  max-height: min(65dvh, 100dvh - 76px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+.readingLanguages a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.readingLanguages a[aria-current] { background: var(--bg); font-weight: 700; }
+.readingLanguages a:hover { text-decoration: underline; }
+.readingLanguages a:focus-visible { outline-offset: -3px; }
 
 .reading .brand {
   display: inline-flex;
@@ -124,6 +177,17 @@
   .comparison { gap: 8px; }
 }
 
+@media (max-width: 400px) {
+  .reading .siteHeaderInner { gap: 6px; }
+  .readingNav { column-gap: 14px; }
+}
+
+@media (max-width: 360px) {
+  .reading .siteHeaderInner { padding-inline: 12px; }
+  .readingLanguages summary { font-size: 13px; gap: 6px; }
+  .reading .backLink { padding-inline: 8px; }
+}
+
 /* A late region decision must not move the article or cover its last links. */
 .readingLayout {
   height: 100vh;
@@ -196,5 +260,5 @@
 @media print {
   .readingLayout { display: block; height: auto; }
   .readingContent { overflow: visible; }
-  .readingAnalytics, .readingFooter [data-analytics-settings] { display: none; }
+  .readingAnalytics, .readingLanguages, .readingFooter [data-analytics-settings] { display: none; }
 }
