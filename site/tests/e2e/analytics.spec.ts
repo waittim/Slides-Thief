@@ -70,6 +70,36 @@ test("a late policy response leaves the article in place and its footer reachabl
   expect((await reject.boundingBox())?.y).toBe((await accept.boundingBox())?.y);
   await page.locator(".readingFooter a").last().click({ trial: true });
   await expect(accept).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("[data-analytics-settings]")).toBeHidden();
+  await panel.locator("summary").click();
+  await expect(panel.locator("summary")).toBeInViewport();
+  await panel.locator("summary").click();
+  await expect(accept).toBeVisible();
+});
+
+test("default-on analytics uses a footer control without reserving a status bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/zh-cn/guides/");
+  const panel = page.locator(".readingAnalytics");
+  const settings = page.locator(".readingFooter").getByRole("button", { name: "使用统计" });
+  await expect(settings).toBeVisible();
+  await expect(settings).not.toBeInViewport();
+  await expect(panel).toBeHidden();
+  expect(await page.locator(".readingContent").evaluate((el) => el.clientHeight)).toBe(844);
+  await settings.click();
+  await expect(panel.locator("summary")).toHaveText("使用统计 · 已启用");
+  await expect(settings).toHaveAttribute("aria-expanded", "true");
+  await panel.locator("summary").press("Enter");
+  await expect(panel).toBeHidden();
+  await expect(settings).toBeFocused();
+  await expect(settings).toHaveAttribute("aria-expanded", "false");
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  await settings.press("Enter");
+  await panel.getByRole("button", { name: "拒绝" }).click();
+  await expect(panel).toBeHidden();
+  await expect(settings).toBeFocused();
+  await settings.click();
+  await expect(panel.locator("summary")).toContainText("已禁用");
 });
 
 test("static articles and editor share the choice without leaking URLs or overriding editor settings", async ({ page }) => {
@@ -90,7 +120,8 @@ test("static articles and editor share the choice without leaking URLs or overri
   expect(JSON.stringify(before)).not.toMatch(/private|#personal/);
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
   await panel.getByRole("button", { name: "接受" }).click();
-  await expect(panel.locator("summary")).toContainText("已启用");
+  await expect(panel).toBeHidden();
+  await expect(page.locator(".readingFooter [data-analytics-settings]")).toBeVisible();
   const after = await readCalls(page);
   expect(after.filter(([cmd]) => cmd === "config")).toHaveLength(1);
   expect(after.at(-1)?.[2].analytics_storage).toBe("granted");
@@ -100,16 +131,20 @@ test("static articles and editor share the choice without leaking URLs or overri
   expect((await readCalls(page))[0][2].analytics_storage).toBe("granted");
   await page.locator(".prefsBar .themeSetting select").selectOption("dark");
   await page.goto("/docs/cli/");
+  const settings = page.locator(".readingFooter [data-analytics-settings]");
+  await expect(settings).toBeVisible();
+  await expect(panel).toBeHidden();
+  await settings.click();
   await expect(panel.locator("summary")).toContainText("Enabled");
   expect((await readCalls(page)).find(([cmd]) => cmd === "config")?.[2].page_location).toBe("https://slidesthief.com/docs/cli/");
-  await panel.locator("summary").click();
   await panel.getByRole("button", { name: "Reject" }).click();
-  await expect(panel.locator("summary")).toContainText("Disabled");
+  await expect(panel).toBeHidden();
   const beforeReturn = scripts;
   await openApp(page);
   await expect(page.locator(".prefsBar .themeSetting select")).toHaveValue("dark");
   await expect(page.locator(tag)).toHaveCount(0);
   await page.goto("/heic-to-pdf/");
+  await settings.click();
   await expect(panel.locator("summary")).toContainText("Disabled");
   await expect(page.locator(tag)).toHaveCount(0);
   expect(scripts).toBe(beforeReturn);
@@ -130,6 +165,9 @@ test("stored refusal beats the region even after 180 days, and privacy has no an
   await expect(page.locator(tag)).toHaveCount(0);
   await expect(page.locator(".analyticsConsentBanner")).toHaveCount(0);
   await page.goto("/docs/");
+  await expect(page.locator(".readingFooter [data-analytics-settings]")).toBeVisible();
+  await expect(page.locator(".readingAnalytics")).toBeHidden();
+  await page.locator(".readingFooter [data-analytics-settings]").click();
   await expect(page.locator(".readingAnalytics summary")).toContainText("Disabled");
   expect(attempts).toBe(0);
 });

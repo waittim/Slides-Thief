@@ -102,6 +102,9 @@ function ReadingContent({ page }: { page: Page }) {
           <a href={home}>{zh ? "开始校正照片" : "Straighten your photos"}</a>
           {page.markdown && <a href={localUrl(page.markdown)} type="text/markdown">Markdown</a>}
           <a href={localUrl("privacy.html")} hrefLang="en">{zh ? "隐私说明" : "Privacy"}</a>
+          <button type="button" hidden data-analytics-settings="" aria-controls="reading-analytics" aria-expanded="false">
+            {analyticsConsentCopy[locale].title}
+          </button>
         </footer>
       </main>
     </div>
@@ -115,7 +118,7 @@ export function ReadingPage({ page }: { page: Page }) {
   return (
     <div className="readingLayout">
       <ReadingContent page={page} />
-      <details className="readingAnalytics" hidden data-analytics-path={page.path}
+      <details id="reading-analytics" className="readingAnalytics" hidden data-analytics-path={page.path}
         data-full={text.telemetryEnabled} data-off={text.telemetryDisabled} data-cookieless={analytics.limited}>
         <summary>{analytics.title} · <span /></summary>
         <p>{zh

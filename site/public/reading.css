@@ -102,6 +102,19 @@
 .guideIndex h2 { margin-top: 0; font-size: 20px; }
 .guideIndex p { margin-bottom: 0; color: var(--muted); }
 .readingFooter { border-top: 1px solid var(--line); margin-top: 36px; }
+.readingFooter [data-analytics-settings] {
+  min-height: 44px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.readingFooter [data-analytics-settings]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) {
   .reading .brandMark { display: none; }
   .reading .brand { font-size: 14px; }
@@ -183,5 +196,5 @@
 @media print {
   .readingLayout { display: block; height: auto; }
   .readingContent { overflow: visible; }
-  .readingAnalytics { display: none; }
+  .readingAnalytics, .readingFooter [data-analytics-settings] { display: none; }
 }
