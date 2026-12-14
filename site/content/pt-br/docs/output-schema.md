@@ -4,11 +4,19 @@
 
 ## Dados de revisão manual {#manual-review-data}
 
-`manual_review_data.json` fornece os dados de `manual_review.html`. `origWidth`, `origHeight` e `sourceQuad` correspondem ao original. `assetWidth`, `assetHeight` e `assetQuad` correspondem ao JPEG de revisão. A página edita `assetQuad` e converte os pontos para as coordenadas originais ao exportar `manual_quads.json` para uso com `--manual`.
+`manual_review.html` inclui os registros de revisão e carrega os JPEGs da pasta vizinha `manual_review_images/`. `manual_review_data.json` é uma cópia independente para scripts. Editá-la não altera a página. `origWidth`, `origHeight` e `sourceQuad` descrevem o original. `assetWidth`, `assetHeight` e `assetQuad` descrevem a prévia. Arraste os cantos e exporte `manual_quads.json` para obter as coordenadas em pixels do original usadas por `--manual`.
 
 ## Entrada manual dos cantos {#manual-corner-input}
 
 `--manual` aceita um objeto JSON com nomes de arquivo com ou sem extensão como chaves. Cada valor contém quatro pares `[x, y]` em pixels da foto original. Superior esquerdo, superior direito, inferior direito e inferior esquerdo.
+
+Para uma foto `001.jpg` de 1000 × 600, salve estes dados como `manual_quads.json`. A partir do canto superior esquerdo, X aumenta para a direita e Y para baixo. Meça os cantos das suas fotos e [repita o processamento](/docs/examples/#manual-correction-pass) com esse arquivo.
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 O navegador e a CLI procuram o nome completo, depois um nome único sem extensão e por fim um nome JPEG único de exportações antigas de HEIC ou HEIF. Se houver `IMG_001.HEIC` e `IMG_001.jpg`, escreva os dois nomes completos. `IMG_001` é ambíguo e `IMG_001.jpg` seleciona o JPEG. Duas chaves não podem indicar a mesma foto.
 

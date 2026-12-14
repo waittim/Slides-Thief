@@ -4,11 +4,19 @@
 
 ## Données de vérification manuelle {#manual-review-data}
 
-`manual_review_data.json` alimente `manual_review.html`. `origWidth`, `origHeight` et `sourceQuad` décrivent la photo originale. `assetWidth`, `assetHeight` et `assetQuad` décrivent le JPEG de vérification. La page modifie `assetQuad` et rétablit les coordonnées d’origine lors de l’export de `manual_quads.json` pour `--manual`.
+`manual_review.html` intègre les données et charge les JPEG du dossier voisin `manual_review_images/`. `manual_review_data.json` en est une copie destinée aux scripts. La modifier ne change pas la page. `origWidth`, `origHeight` et `sourceQuad` décrivent l’original. `assetWidth`, `assetHeight` et `assetQuad` décrivent l’aperçu. Déplacez les points et exportez `manual_quads.json` pour obtenir les coordonnées en pixels de l’original attendues par `--manual`.
 
 ## Saisie manuelle des coins {#manual-corner-input}
 
 `--manual` accepte un objet JSON dont chaque clé est un nom de fichier avec ou sans extension. Chaque valeur contient quatre paires `[x, y]` en pixels de l’original. En haut à gauche, en haut à droite, en bas à droite puis en bas à gauche.
+
+Pour une image `001.jpg` de 1000 × 600, enregistrez ces données dans `manual_quads.json`. Depuis le coin supérieur gauche, X augmente vers la droite et Y vers le bas. Mesurez les coins de vos propres photos et [relancez le traitement](/docs/examples/#manual-correction-pass) avec ce fichier.
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 Le navigateur et la CLI cherchent le nom complet, puis un nom unique sans extension, puis un nom JPEG unique issu d’un ancien export HEIC ou HEIF. Si `IMG_001.HEIC` et `IMG_001.jpg` coexistent, indiquez les deux noms complets. `IMG_001` est ambigu et `IMG_001.jpg` désigne le JPEG. Deux clés ne peuvent pas désigner la même photo.
 

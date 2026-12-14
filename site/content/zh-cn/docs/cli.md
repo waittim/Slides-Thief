@@ -1,3 +1,31 @@
+## 安装 {#install}
+
+先安装 Git 和 Python 3.9 或更高版本，再按系统选择下面一组命令。如果已有项目副本，在项目根目录打开终端，跳过前两行。
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+在同一终端里继续运行[批处理示例](/docs/examples/)。如果新开的终端找不到命令，重新激活虚拟环境，或直接运行 `.venv/bin/slides-thief` 或 `.\.venv\Scripts\slides-thief.exe`。
+
 ## 处理目标 {#goal}
 
 将一个文件夹中所有支持的照片校正为 JPEG，并生成一份 PDF。请把示例中的输入和输出目录换成实际路径。
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 每次运行使用新目录。成功后应能找到 PDF、`corrected_images/` 下至少一张图片和有效的 `slide_lens_report.json`。
 
+工具只读取输入目录下的文件，不进入子目录。文件名按文本排序，所以 `1.jpg`、`10.jpg`、`2.jpg` 会依次出现。建议补零，改为 `001.jpg`、`002.jpg`、`010.jpg`。原稿比例不同的照片分批处理。
+
 ## 支持的输入格式 {#supported-input-formats}
 
 JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。后两种苹果格式需要 macOS 的 `sips` 转换。转换缓存按源路径和文件内容区分，允许不同目录共用工作区。旧版仅按文件名缓存的结果会被忽略。网页版另支持 WebP，不支持 TIFF。见[格式对照表](/docs/faq/)。
@@ -25,7 +55,8 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。后两种苹果格式需要 macOS 的 
 - `corrected_contact_sheet.jpg` — 校正结果缩略图总览
 - `detection_contact_sheet.jpg` — 角点检测缩略图总览
 - `manual_review.html` — 拖动角点的本地复核页
-- `manual_review_data.json` — 复核页面的数据
+- `manual_review_images/` — 复核用的 JPEG 预览图。移动复核页时，请将此文件夹和 `manual_review.html` 放在同一目录下。
+- `manual_review_data.json` — 供脚本读取的复核数据副本。改动它不会更新 HTML 页面。
 - `slide_lens_report.json` — 包含角点和置信度的[检测报告](/docs/output-schema/)
 
 ## 原稿与页面比例 {#ratios}

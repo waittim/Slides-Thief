@@ -48,7 +48,7 @@ JPEG / JPG, PNG, TIFF, and HEIC / HEIF. WebP is web-only. HEIC / HEIF conversion
 
 ### CLI outputs
 
-The requested PDF, `corrected_images/`, `detection_overlays/`, contact sheets, `manual_review.html`, `manual_review_data.json`, and `slide_lens_report.json`.
+The requested PDF, `corrected_images/`, `detection_overlays/`, contact sheets, `manual_review.html`, `manual_review_images/`, `manual_review_data.json`, and `slide_lens_report.json`.
 
 ### CLI ratios
 
@@ -67,7 +67,7 @@ Run `slides-thief --help` for all options. Full contract: https://slidesthief.co
 
 ### Manual correction
 
-Edit corners in `manual_review.html`, export `manual_quads.json`, then run again with `--manual PATH`. Each quad is ordered top-left, top-right, bottom-right, bottom-left.
+Keep `manual_review_images/` beside `manual_review.html`. The HTML embeds the records. The JSON snapshot `manual_review_data.json` is for scripts. Edit corners in the HTML, export `manual_quads.json`, then run again with `--manual PATH`. Each quad uses original image pixels ordered top-left, top-right, bottom-right, bottom-left.
 
 ## Discovery
 

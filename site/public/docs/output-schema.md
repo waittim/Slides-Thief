@@ -13,11 +13,19 @@ state, and four source-image corner coordinates.
 
 ## Manual review data
 
-The CLI also writes `manual_review_data.json`, which backs the generated `manual_review.html` page. Each item records `origWidth`/`origHeight` for the source photo, `assetWidth`/`assetHeight` for the review JPEG, `sourceQuad` in source-photo coordinates, and `assetQuad` in review-asset coordinates. The page edits `assetQuad` and converts it back to source coordinates when exporting `manual_quads.json`. Export that file for a second pass with `--manual`.
+`manual_review.html` embeds the review records and loads JPEGs from the adjacent `manual_review_images/` folder. `manual_review_data.json` is a separate snapshot for scripts. Editing it will not change the page. `origWidth`, `origHeight` and `sourceQuad` describe the original. `assetWidth`, `assetHeight` and `assetQuad` describe the preview. Drag points on the preview and export `manual_quads.json` to get source pixels for `--manual`.
 
 ## Manual corner input
 
 The `--manual` option accepts a JSON object keyed by source filename or filename stem. Each value is four `[x, y]` points ordered top-left, top-right, bottom-right, bottom-left.
+
+For a 1000 × 600 original named `001.jpg`, save the following as `manual_quads.json`. Measure from the top left, with X increasing to the right and Y down. Use your own corners for other photos. [Run a second pass](examples.md#manual-correction-pass) with this file.
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 The web app and CLI first match the original filename, then a unique filename
 stem, then a unique JPEG name from older HEIC or HEIF exports. For example,

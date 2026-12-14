@@ -8,8 +8,8 @@ Se a área de escrita tem 180 cm de largura por 90 cm de altura, a proporção �
 
 1. Clique em **Corrigir**. Se a moldura incluir o suporte dos marcadores, suba os dois pontos inferiores até a borda da área de escrita.
 2. Mantenha **Original** em diagramas coloridos. Teste **Nítido** em traços cinza e confira se as setas finas continuam visíveis.
-3. Organize as fotos na ordem da discussão. Se a letra ficar pequena na visão geral, fotografe cada metade de perto.
+3. Exporte a vista de 180 × 90 cm em 2:1. Se cada detalhe cobrir 90 × 90 cm, exporte os dois juntos em outro lote a 1:1. Se as áreas se sobrepuserem, use as medidas reais de cada trecho.
 
 ## Os detalhes formam uma panorâmica?
 
-Cada foto vira uma página do PDF. Coloque a visão geral primeiro e deixe uma pequena área em comum entre as fotos de perto para facilitar a leitura das conexões. Veja [como ajustar os cantos](/perspective-correction/).
+Não há montagem de panorama. Cada foto vira uma página e o lote inteiro usa uma proporção de origem. Para colocar a visão geral primeiro, junte os PDFs no aparelho. Se alguma linha ficar cortada, [ajuste os cantos](/perspective-correction/).

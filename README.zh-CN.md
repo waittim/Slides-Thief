@@ -79,7 +79,8 @@ slides-thief ~/Downloads \
 - `corrected_contact_sheet.jpg`：快速检查拉正页面的接触表。
 - `detection_contact_sheet.jpg`：快速检查识别角点的接触表。
 - `manual_review.html`：用于拖动角点的浏览器页面。
-- `manual_review_data.json`：手动校正页面使用的数据文件。
+- `manual_review_images/` 存放复核用的 JPEG 预览图，需与 `manual_review.html` 放在同一目录。
+- `manual_review_data.json` 是供脚本使用的独立副本，修改它不会更新复核页内嵌的数据。
 - `slide_lens_report.json`：包含角点和置信度的机器可读报告。
 
 常用 CLI 选项（示例之外）：

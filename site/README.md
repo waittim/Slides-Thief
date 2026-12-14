@@ -89,8 +89,9 @@ Guides and docs in the static build work without the application bundle.
   docs with a suffix such as `{#ratios}`. Keep CLI commands, options and
   defaults in sync with the English reference.
 - Regenerate the public Markdown copies with `python3 scripts/generate_product_metadata.py`
-  from the repository root. The guide example images can be recreated from the
-  built-in sample with `node scripts/export-guide-images.mjs` in `site/`.
+  from the repository root. Run `node scripts/export-guide-images.mjs` in `site/`
+  to recreate the comparisons and sample PDFs from the built-in sample and
+  [teaching fixtures](scripts/guide-inputs/README.md).
 - Run `npm run sitemap` after adding routes. Both builds check for drift.
   `npm run test:pages` validates internal links, fragment targets, canonical URLs
   and reciprocal language annotations, including the default language.

@@ -3,8 +3,8 @@
 Selecciona los archivos HEIC y HEIF junto con los JPG y PNG. El navegador convierte los HEIC a JPEG en tu dispositivo sin subir ni modificar las fotos originales.
 
 1. Espera a que aparezcan las miniaturas. Si el navegador no puede leer el formato directamente, la primera vez cargará un componente de conversión local.
-2. Elige la proporción del documento o la proyección. Una diapositiva panorámica sigue siendo horizontal aunque la foto sea vertical.
-3. Pulsa **Enderezar**. Para conservar el encuadre completo, lleva los puntos a las esquinas de la foto y usa su relación de aspecto.
+2. Elige la proporción del documento o la proyección. Una diapositiva panorámica sigue siendo horizontal aunque la foto sea vertical. Todo el lote usa la misma proporción de origen. Exporta las hojas verticales aparte de las diapositivas panorámicas.
+3. Pulsa **Enderezar** y revisa los cuatro bordes, sobre todo en diapositivas oscuras. Para aproximarte al encuadre, usa la proporción de la foto y lleva los puntos a sus esquinas. La corrección recorta un poco los bordes y el paso a JPEG pierde calidad. Guarda el HEIC original.
 4. Ordena las páginas, genera el PDF y ábrelo antes de cerrar la pestaña para detectar páginas ausentes.
 
 ## Si el teléfono se ralentiza

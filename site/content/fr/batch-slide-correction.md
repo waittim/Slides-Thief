@@ -6,7 +6,7 @@ Examinez la première photo, une photo au milieu et la dernière. Réutilisez le
 
 1. Cliquez sur **Redresser**. Choisissez une diapositive claire dont les quatre coins sont visibles et ajustez les points avec la loupe.
 2. Sélectionnez les photos de même cadrage et appliquez les coins à la sélection. Étendez le réglage aux pages suivantes uniquement si l’appareil est resté en place.
-3. Vérifiez le début et la fin de chaque groupe ainsi que les pages signalées. Relancez la détection ou corrigez les exceptions à la main avant de créer le PDF.
+3. Vérifiez chaque contour copié, en particulier le dernier. L’application des coins marque la page comme ajustée manuellement et efface son alerte de vérification. Contrôlez les bords même sans alerte. Relancez la détection ou déplacez les points sur les vues décalées, puis régénérez le PDF.
 
 ## Reproduire le traitement avec Python
 

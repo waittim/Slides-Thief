@@ -1,3 +1,31 @@
+## Installation {#install}
+
+Installieren Sie Git und Python ab Version 3.9. Wählen Sie den Block für Ihr System. Wenn Sie das Repository bereits haben, öffnen Sie das Terminal im Projektverzeichnis und überspringen Sie die ersten beiden Zeilen.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+Fahren Sie im selben Terminal mit den [Beispielen](/docs/examples/) fort. Falls ein neues Terminal den Befehl nicht kennt, aktivieren Sie die Umgebung erneut oder starten Sie `.venv/bin/slides-thief` bzw. `.\.venv\Scripts\slides-thief.exe` direkt.
+
 ## Ziel {#goal}
 
 Alle unterstützten Fotos eines Ordners entzerren, einzeln als JPEG speichern und in einem PDF zusammenfassen. Ersetzen Sie die Eingabe- und Ausgabepfade im Beispiel.
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 Verwenden Sie für jeden Lauf einen neuen Ausgabeordner. Prüfen Sie anschließend das PDF, mindestens ein Bild in `corrected_images/` und eine gültige Datei `slide_lens_report.json`.
 
+Es werden nur Dateien direkt im Eingabeordner gelesen. Die Sortierung nach Text ergibt `1.jpg`, `10.jpg`, `2.jpg`. Verwenden Sie `001.jpg`, `002.jpg`, `010.jpg`. Verarbeiten Sie jedes Seitenverhältnis der Vorlagen getrennt.
+
 ## Eingabeformate {#supported-input-formats}
 
 JPEG / JPG, PNG, TIFF sowie HEIC / HEIF. Die letzten beiden Formate benötigen `sips` unter macOS. Der Konvertierungscache berücksichtigt Pfad und Inhalt des Originals. Mehrere Ordner können sich ein Arbeitsverzeichnis teilen. Alte Einträge, die nur auf dem Dateinamen beruhen, werden ignoriert. Der Browser unterstützt WebP und kein TIFF. Siehe [Formatübersicht](/docs/faq/).
@@ -25,7 +55,8 @@ JPEG / JPG, PNG, TIFF sowie HEIC / HEIF. Die letzten beiden Formate benötigen `
 - `corrected_contact_sheet.jpg` — Kontaktbogen der korrigierten Seiten
 - `detection_contact_sheet.jpg` — Übersicht der erkannten Eckpunkte
 - `manual_review.html` — Seite zum Verschieben der Eckpunkte
-- `manual_review_data.json` — Daten für die manuelle Prüfung
+- `manual_review_images/` — JPEG-Vorschauen. Verschieben Sie diesen Ordner zusammen mit `manual_review.html`.
+- `manual_review_data.json` — Separate Kopie der Prüfdaten für Skripte. Änderungen wirken sich nicht auf die HTML-Seite aus.
 - `slide_lens_report.json` — [Erkennungsbericht](/docs/output-schema/) mit Koordinaten und Konfidenzwerten
 
 ## Seitenverhältnisse {#ratios}

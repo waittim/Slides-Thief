@@ -10,6 +10,6 @@ Se as laterais estão inclinadas na mesma direção e continuam paralelas, tente
 
 ## E se um canto ficar fora da foto?
 
-Posicione os três cantos visíveis, estime o quarto no painel de detalhes e prolongue as bordas vizinhas. Os pontos podem ultrapassar cada lado em até 30% da largura ou da altura da foto. Partes do texto que ficaram fora da foto não podem ser recuperadas.
+Posicione os três cantos visíveis. No painel de detalhes, clique em ✨ ao lado das coordenadas do canto ausente. Prolongue as duas bordas vizinhas para ajustar a estimativa. Os pontos podem ultrapassar cada lado em até 30% da largura ou da altura da foto. Não é possível recuperar texto fora da imagem.
 
 Se as bordas estão retas e os círculos continuam ovais, confira a proporção do original. O tamanho da página do PDF afeta as margens. Veja também [como digitalizar documentos](/document-scanner/).

@@ -1,4 +1,4 @@
-import { readingCopy, type Page } from "./catalog";
+import { guideExample, type Page } from "./catalog";
 import { homeSchema, ogLocale } from "./home";
 import { localUrl, publicUrl } from "./paths";
 
@@ -9,11 +9,13 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
   const { title, locale, description, path, alternates, markdown } = page;
   const url = publicUrl(path);
   const isApp = page.kind === "home";
-  const image = publicUrl(page.kind === "guide" ? "examples/corrected.webp" : "og-image.png");
+  const cover = page.kind === "guide" ? guideExample(page).after : { path: "og-image.png", width: 1024, height: 537, alt: "Slides Thief" };
+  const image = publicUrl(cover.path);
   const schema = isApp ? homeSchema(locale) : {
     "@context": "https://schema.org",
     "@type": page.kind === "guide" ? "TechArticle" : "WebPage",
     name: page.heading, headline: page.heading, url, description, inLanguage: locale,
+    image: page.kind === "guide" ? image : undefined,
     about: { "@id": publicUrl("#software") },
     author: { "@type": "Person", name: "Zekun Wang" },
   };
@@ -67,13 +69,14 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
       <meta property="og:locale" content={ogLocale[locale]} />
       <meta property="og:type" content={page.kind === "guide" ? "article" : "website"} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content={page.kind === "guide" ? "960" : "1024"} />
-      <meta property="og:image:height" content={page.kind === "guide" ? "540" : "537"} />
-      <meta property="og:image:alt" content={page.kind === "guide" ? readingCopy[locale].afterAlt : "Slides Thief"} />
+      <meta property="og:image:width" content={String(cover.width)} />
+      <meta property="og:image:height" content={String(cover.height)} />
+      <meta property="og:image:alt" content={cover.alt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      {page.kind === "guide" && <meta name="twitter:image:alt" content={cover.alt} />}
       <script type="application/ld+json" id={isApp ? "app-schema" : undefined}
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }} />
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />

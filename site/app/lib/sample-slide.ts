@@ -158,7 +158,7 @@ function drawSlideArtwork(ctx: CanvasRenderingContext2D, scale = 2): void {
  * the source up backwards means slide content converges with the slide's own edges
  * instead of staying axis-aligned inside a clipped outline.
  */
-function projectArtworkOntoQuad(
+export function projectArtworkOntoQuad(
   scene: CanvasRenderingContext2D,
   artwork: ImageData,
   quad: Quad,

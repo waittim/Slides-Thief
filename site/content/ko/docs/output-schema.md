@@ -4,11 +4,19 @@
 
 ## 수동 검토 데이터 {#manual-review-data}
 
-`manual_review_data.json`은 `manual_review.html`에서 사용합니다. `origWidth`, `origHeight`, `sourceQuad`는 원본 기준입니다. `assetWidth`, `assetHeight`, `assetQuad`는 검토용 JPEG 기준입니다. 페이지에서는 `assetQuad`를 편집하고 `manual_quads.json`을 내보낼 때 원본 좌표로 환산합니다. 다음 실행에서 `--manual`로 불러옵니다.
+`manual_review.html` 에는 검토 데이터가 포함되어 있고 같은 위치의 `manual_review_images/` 에서 JPEG를 읽습니다. `manual_review_data.json` 은 스크립트용 사본으로 수정해도 검토 페이지는 바뀌지 않습니다. `origWidth`, `origHeight`, `sourceQuad` 는 원본 기준이고 `assetWidth`, `assetHeight`, `assetQuad` 는 미리보기 기준입니다. 모서리를 옮긴 뒤 `manual_quads.json` 을 내보내면 `--manual` 에 사용할 원본 픽셀 좌표를 얻습니다.
 
 ## 모서리 직접 입력 {#manual-corner-input}
 
 `--manual`은 원본 파일 이름이나 확장자를 뺀 이름이 키인 JSON 객체를 받습니다. 각 값은 원본 픽셀 좌표 `[x, y]` 네 쌍입니다. 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서입니다.
+
+1000 × 600 크기의 `001.jpg` 를 예로 들어 아래 내용을 `manual_quads.json` 으로 저장합니다. 왼쪽 위에서 오른쪽으로 갈수록 X, 아래로 갈수록 Y가 커집니다. 다른 사진은 모서리를 다시 측정한 뒤 이 파일로 [다시 처리](/docs/examples/#manual-correction-pass)하세요.
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 브라우저와 CLI는 전체 이름, 확장자를 뺀 고유한 이름, 예전 HEIC나 HEIF 내보내기의 고유한 JPEG 이름 순으로 찾습니다. `IMG_001.HEIC`와 `IMG_001.jpg`가 함께 있으면 각각 전체 이름을 적으세요. `IMG_001`은 모호하며 `IMG_001.jpg`는 JPEG만 선택합니다. 두 키가 같은 사진을 가리킬 수 없습니다.
 

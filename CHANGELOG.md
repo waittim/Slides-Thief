@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Six guides now show their own before-and-after examples, including downloadable slide and HEIC sample PDFs. The FAQ, CLI setup, worked examples and JSON reference cover common mistakes in all nine languages.
 - The editor has shareable links for all nine interface languages. Changing the language keeps your photos and corrections in place.
 - The editor links to six illustrated guides, the documentation index, FAQ, CLI reference, examples and JSON formats in all nine interface languages. The language menu keeps readers on the same topic, even without JavaScript.
 
@@ -21,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The guides explain how to group originals by aspect ratio and check copied corners. The CLI docs identify the preview folder needed by the manual review page.
 - On guides and documentation, enabled and disabled analytics settings are accessible from the article footer without a persistent status bar.
 - The analytics prompt has its own space below the editor and articles. You can collapse it without choosing, reach all editing controls and read the notice with consistent line spacing.
 

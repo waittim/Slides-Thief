@@ -1,5 +1,9 @@
 # Frequently asked questions
 
+## Is there a fee, sign-in or watermark?
+
+The editor is free to use without an account. It adds no watermark to exported PDFs or JPEGs.
+
 ## Are photos uploaded?
 
 No. The web application processes them locally in the browser.
@@ -20,6 +24,32 @@ which events are collected and how to turn analytics off.
 
 HEIC/HEIF conversion uses the browser on the web and macOS `sips` in the CLI.
 
+## Why does the text look stretched?
+
+If a circle becomes an oval, check the proportions of the projected slide. Try 16:9, 4:3 or 16:10 using the same corners. Changing the PDF paper only changes the layout.
+
+## Can I mix portrait and landscape photos?
+
+Camera orientation can vary if the originals have the same shape. One source ratio applies to the entire batch. Export wide slides and portrait sheets separately. For one file, merge the finished PDFs with a local PDF tool.
+
+## Can I fix an incorrect detection?
+
+Yes. Drag the four handles in the web app. For the CLI, use the generated `manual_review.html`, export the JSON, and pass it to a second run with `--manual`.
+
+For a missing corner, align the other three and use the sparkle button beside its coordinates. Check the result against the adjoining edges. [See the four-corner example](https://slidesthief.com/perspective-correction/).
+
+## Why does my phone slow down?
+
+Decoded photos use more memory than the compressed files. Start with a few, close unused tabs and try a larger device for a long deck. A smaller output width helps during export. See [HEIC import](https://slidesthief.com/heic-to-pdf/).
+
+## Can I search or copy text in the PDF?
+
+The PDF contains images. For selectable text, run OCR separately and check formulas and small print.
+
+## Can I resume after closing the tab?
+
+Photos and edits are not restored on reload. Download the PDF first. To continue later, export the corners as JSON, keep the original files and names, then import the photos before the JSON. Save the order and ratio separately.
+
 ## Which output ratios are available?
 
 <!-- BEGIN GENERATED: web-summary-en -->
@@ -29,10 +59,6 @@ The web app can match the selected source ratio (including 16:10 or a custom rat
 <!-- BEGIN GENERATED: cli-summary-en -->
 The CLI adds A5 paper-ratio presets and accepts numeric custom source and output ratios. Its paper names do not set physical PDF page dimensions.
 <!-- END GENERATED: cli-summary-en -->
-
-## Can I fix an incorrect detection?
-
-Yes. Drag the four handles in the web app. For the CLI, use the generated `manual_review.html`, export the JSON, and pass it to a second run with `--manual`.
 
 ## What is the corner order?
 

@@ -1,3 +1,31 @@
+## 설치 {#install}
+
+Git과 Python 3.9 이상을 설치하고 운영체제에 맞는 명령을 실행하세요. 저장소가 이미 있다면 프로젝트 최상위 폴더에서 터미널을 열고 첫 두 줄을 건너뜁니다.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+같은 터미널에서 [일괄 처리 예제](/docs/examples/)를 실행하세요. 새 터미널에서 명령을 찾지 못하면 가상 환경을 다시 활성화하거나 `.venv/bin/slides-thief` 또는 `.\.venv\Scripts\slides-thief.exe` 를 직접 실행하세요.
+
 ## 처리 목적 {#goal}
 
 한 폴더 안의 지원 이미지들을 보정해 각각 JPEG로 저장하고 하나의 PDF로 합칩니다. 예제의 입력 및 출력 경로를 실제 폴더로 바꾸세요.
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 실행할 때마다 새 출력 폴더를 사용하세요. 완료되면 PDF와 `corrected_images/` 안에 한 장 이상의 사진, 올바른 `slide_lens_report.json`이 있는지 확인하세요.
 
+입력 폴더 바로 아래에 있는 파일만 읽습니다. 이름을 문자 순서로 정렬하므로 `1.jpg`, `10.jpg`, `2.jpg` 순으로 나옵니다. `001.jpg`, `002.jpg`, `010.jpg` 처럼 자릿수를 맞추세요. 원본 비율이 다르면 나누어 처리하세요.
+
 ## 입력 형식 {#supported-input-formats}
 
 JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 `sips`로 변환합니다. 원본의 경로와 내용을 기준으로 변환 캐시를 구분하므로 여러 폴더가 작업 디렉터리를 공유할 수 있습니다. 이름만으로 저장한 이전 캐시는 무시합니다. 웹은 WebP를 지원하고 TIFF는 지원하지 않습니다. [형식 비교표](/docs/faq/)를 확인하세요.
@@ -25,7 +55,8 @@ JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 
 - `corrected_contact_sheet.jpg` — 보정한 페이지 모음
 - `detection_contact_sheet.jpg` — 감지한 모서리 모음
 - `manual_review.html` — 모서리를 드래그해 조정하는 검토 페이지
-- `manual_review_data.json` — 검토 페이지용 데이터
+- `manual_review_images/` — 검토용 JPEG 미리보기입니다. 페이지를 옮길 때 이 폴더와 `manual_review.html` 을 같은 위치에 두세요.
+- `manual_review_data.json` — 스크립트용 검토 데이터 사본입니다. 수정해도 HTML은 바뀌지 않습니다.
 - `slide_lens_report.json` — 좌표와 신뢰도가 담긴 [감지 보고서](/docs/output-schema/)
 
 ## 원본과 출력 페이지 비율 {#ratios}

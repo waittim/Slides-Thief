@@ -3,8 +3,8 @@
 Abra HEIC e HEIF junto com JPG e PNG. O navegador converte HEIC em JPEG no aparelho, sem enviar nem alterar os arquivos originais.
 
 1. Espere as miniaturas aparecerem. Se o navegador não conseguir ler o formato diretamente, ele carregará um componente de conversão local no primeiro uso.
-2. Escolha a proporção do conteúdo. Uma folha em pé usa a orientação retrato. Um slide largo continua na horizontal mesmo em uma foto vertical.
-3. Clique em **Corrigir**. Para manter a foto inteira, arraste os pontos até os cantos da imagem e use a proporção da própria foto.
+2. Escolha a proporção do conteúdo. Uma folha em pé usa a orientação retrato. Um slide largo continua na horizontal mesmo em uma foto vertical. A proporção de origem vale para o lote inteiro. Exporte folhas em retrato e slides largos separadamente.
+3. Clique em **Corrigir** e confira as quatro bordas, sobretudo nos slides escuros. Para manter um enquadramento parecido, use a proporção da foto e arraste os pontos até os cantos dela. A correção apara um pouco as bordas e a conversão para JPEG tem perdas. Guarde o HEIC original.
 4. Ordene as páginas, gere o PDF e abra o arquivo antes de fechar a aba para ver se faltou alguma página.
 
 ## Se o celular ficar lento

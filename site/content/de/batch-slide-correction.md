@@ -6,7 +6,7 @@ Vergleichen Sie die erste, eine mittlere und die letzte Aufnahme. Übernehmen Si
 
 1. Klicken Sie auf **Begradigen**. Wählen Sie eine helle Folie mit vier sichtbaren Ecken und richten Sie die Punkte mit der Lupe aus.
 2. Markieren Sie die gleich aufgenommenen Fotos und übernehmen Sie die Punkte für die Auswahl. Wenden Sie sie nur bei unveränderter Kameraposition auf alle folgenden Seiten an.
-3. Prüfen Sie die erste und letzte Aufnahme jeder Gruppe und alle markierten Seiten. Starten Sie die Erkennung für Ausnahmen erneut oder korrigieren Sie sie vor dem PDF-Export von Hand.
+3. Prüfen Sie jeden übertragenen Umriss, besonders den letzten. Beim Übernehmen der Ecken wird die Seite als manuell bearbeitet markiert und der Prüfhinweis gelöscht. Kontrollieren Sie die Ränder auch ohne Hinweis. Erkennen Sie einzelne Folien erneut oder verschieben Sie die Punkte und erzeugen Sie das PDF neu.
 
 ## Den gleichen Stapel erneut verarbeiten
 

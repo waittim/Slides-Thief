@@ -103,7 +103,8 @@ Important outputs:
 - `corrected_contact_sheet.jpg`: quick visual review of flattened pages.
 - `detection_contact_sheet.jpg`: quick visual review of detected corners.
 - `manual_review.html`: browser UI for dragging corner points.
-- `manual_review_data.json`: data backing the manual review page.
+- `manual_review_images/` holds preview JPEGs. Keep it beside `manual_review.html`.
+- `manual_review_data.json` is a separate snapshot for scripts. The HTML embeds its own copy.
 - `slide_lens_report.json`: machine-readable report with points and confidence.
 
 Common CLI options beyond the example above:

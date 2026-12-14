@@ -4,7 +4,7 @@ Apoie a folha em uma superfície de cor contrastante, deixe espaço ao redor e m
 
 ## Configure o original e a impressão separadamente
 
-1. Escolha A4 ou Carta de acordo com a folha e marque a orientação. Essa proporção determina a largura do texto corrigido.
+1. Escolha A4 ou Carta de acordo com a folha e marque a orientação. Essa proporção determina a largura do texto corrigido. O lote inteiro usa a mesma proporção. Separe A4 de Carta e as folhas em retrato das que estão em paisagem.
 2. Clique em **Corrigir**. Posicione os pontos nas bordas da folha e use as linhas de uma tabela para conferir o alinhamento.
 3. Escolha o papel da impressora para o PDF e use margens brancas. Imprima uma página de teste antes de processar a pilha.
 

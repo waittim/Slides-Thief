@@ -1,5 +1,33 @@
 # CLI contract
 
+## Install
+
+Start with Git and Python 3.9 or later. Pick one block for your system. If you already have the repository, open its root and skip the first two lines.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+Keep this terminal open for the [worked examples](examples.md). If the command is missing in a new terminal, activate the environment again. You can also run `.venv/bin/slides-thief` or `.\.venv\Scripts\slides-thief.exe` directly.
+
 ## Goal
 
 Convert every supported image in one directory into corrected JPEG images and a single PDF.
@@ -14,6 +42,8 @@ slides-thief INPUT_DIRECTORY \
 ```
 
 Use a new output directory for each run. A successful run produces the requested PDF, at least one file under `corrected_images/`, and a valid `slide_lens_report.json`.
+
+Only files directly inside the input folder are read. Names sort as text, so `1.jpg`, `10.jpg`, `2.jpg` appear in that order. Use `001.jpg`, `002.jpg`, `010.jpg`. Use a separate run for each source ratio.
 
 ## Supported input formats
 
@@ -36,7 +66,8 @@ filenames. Earlier conversions keyed only by filename are ignored.
 - `corrected_contact_sheet.jpg`: quick visual review of flattened pages
 - `detection_contact_sheet.jpg`: quick visual review of detected corners
 - `manual_review.html`: browser UI for dragging corner points
-- `manual_review_data.json`: data backing the manual review page
+- `manual_review_images/` — Preview JPEGs. Keep this folder beside `manual_review.html` when moving the review.
+- `manual_review_data.json` — A separate copy of the review records for scripts. Editing it does not update the HTML.
 - `slide_lens_report.json`: machine-readable report with points and confidence
 
 ## Ratios

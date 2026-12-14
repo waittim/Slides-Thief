@@ -1,3 +1,31 @@
+## 安裝 {#install}
+
+先安裝 Git 和 Python 3.9 以上版本，再依作業系統選擇下方一組指令。若已有專案副本，請在專案根目錄開啟終端機，略過前兩行。
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+接著在同一個終端機執行[批次處理範例](/docs/examples/)。若新開的終端機找不到指令，請重新啟用虛擬環境，或直接執行 `.venv/bin/slides-thief` 或 `.\.venv\Scripts\slides-thief.exe`。
+
 ## 處理目標 {#goal}
 
 將資料夾中支援的照片校正為 JPEG 並合併成一份 PDF。請將以下輸入與輸出路徑換成實際資料夾。
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 每次使用新的輸出資料夾。完成後應有 PDF、`corrected_images/` 下至少一張圖片，以及有效的 `slide_lens_report.json`。
 
+程式只讀取輸入資料夾內的檔案，不會進入子資料夾。檔名依文字順序排列，因此 `1.jpg`、`10.jpg`、`2.jpg` 會依序出現。建議補零，改成 `001.jpg`、`002.jpg`、`010.jpg`。原稿比例不同的相片請分批處理。
+
 ## 支援的輸入格式 {#supported-input-formats}
 
 JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。HEIC 與 HEIF 需透過 macOS 的 `sips` 轉換。快取依來源路徑與檔案內容區分，允許不同資料夾共用工作目錄，並忽略僅依檔名儲存的舊快取。網頁版另支援 WebP，不接受 TIFF。請參閱[格式對照表](/docs/faq/)。
@@ -25,7 +55,8 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。HEIC 與 HEIF 需透過 macOS 的 `sip
 - `corrected_contact_sheet.jpg` — 校正後的縮圖總覽
 - `detection_contact_sheet.jpg` — 偵測角點的縮圖總覽
 - `manual_review.html` — 可拖曳角點的複查頁面
-- `manual_review_data.json` — 複查頁面的資料
+- `manual_review_images/` — 供檢查的 JPEG 預覽圖。移動檢查頁時，請將此資料夾與 `manual_review.html` 放在同一層。
+- `manual_review_data.json` — 供指令碼讀取的檢查資料副本。修改此檔不會更新 HTML 頁面。
 - `slide_lens_report.json` — 含角點與可信度的[偵測報告](/docs/output-schema/)
 
 ## 原稿與輸出比例 {#ratios}

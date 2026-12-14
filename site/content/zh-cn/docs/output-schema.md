@@ -4,11 +4,19 @@
 
 ## 手动复核数据 {#manual-review-data}
 
-`manual_review_data.json` 为 `manual_review.html` 提供数据。`origWidth`、`origHeight` 和 `sourceQuad` 属于原图，`assetWidth`、`assetHeight` 和 `assetQuad` 属于复核用的 JPEG。页面编辑 `assetQuad`，导出 `manual_quads.json` 时再换算回原图坐标。下一次用 `--manual` 读取。
+`manual_review.html` 内嵌复核记录，从同级的 `manual_review_images/` 读取 JPEG。`manual_review_data.json` 是给脚本使用的独立副本，修改它不会改变复核页。`origWidth`、`origHeight`、`sourceQuad` 对应原图，`assetWidth`、`assetHeight`、`assetQuad` 对应预览图。拖动角点后导出 `manual_quads.json`，即可得到供 `--manual` 使用的原图像素坐标。
 
 ## 手动指定角点 {#manual-corner-input}
 
-`--manual` 接受 JSON 对象，键为原文件名或不带扩展名的主文件名，值为四对 `[x, y]` 像素坐标。 从左上角开始，依次为左上、右上、右下、左下。
+`--manual` 接受 JSON 对象，键为原文件名或不带扩展名的主文件名，值为四对 `[x, y]` 像素坐标。从左上角开始，依次为左上、右上、右下、左下。
+
+以一张 1000 × 600 的 `001.jpg` 为例，将下列内容存为 `manual_quads.json`。原点在左上角，X 向右、Y 向下增大。换用其他照片时请重新测量角点，再用此文件[重新处理](/docs/examples/#manual-correction-pass)。
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 网页版和 CLI 先匹配完整文件名，再匹配唯一主文件名，最后兼容旧版 HEIC 或 HEIF 导出的唯一 JPEG 名称。若同时存在 `IMG_001.HEIC` 和 `IMG_001.jpg`，请分别写全名。`IMG_001` 有歧义，后者只匹配 JPEG。两个键不能指向同一张照片。
 

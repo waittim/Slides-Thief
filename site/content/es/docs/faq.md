@@ -1,3 +1,7 @@
+## ¿Hay que pagar o iniciar sesión? ¿Se añade una marca de agua? {#is-there-a-fee-sign-in-or-watermark}
+
+El editor es gratuito y no requiere cuenta. Exporta PDF y JPEG sin marcas de agua.
+
 ## ¿Se suben mis fotos? {#are-photos-uploaded}
 
 No. El navegador procesa los originales en tu dispositivo. Las estadísticas dependen de tu ubicación y tu elección. El [aviso de privacidad en inglés](/privacy.html) explica qué se mide y cómo desactivarlo.
@@ -14,13 +18,35 @@ No. El navegador procesa los originales en tu dispositivo. Las estadísticas dep
 
 El navegador convierte HEIC y HEIF localmente. La [CLI](/docs/cli/) utiliza `sips` de macOS.
 
-## ¿Qué tamaños de página puedo usar? {#which-output-ratios-are-available}
+## ¿Por qué se ve alargado el texto? {#why-does-the-text-look-stretched}
 
-En la web puedes conservar la proporción del original, incluso 16:10 o una personalizada, usar las medidas reales de A4, A3 o Carta en ambas orientaciones o indicar píxeles. El relleno automático toma un color de la diapositiva y usa blanco si no lo encuentra. La CLI también acepta proporciones numéricas y A5. Los nombres del papel solo fijan la proporción.
+Si un círculo parece un óvalo, revisa la proporción de la diapositiva proyectada. Prueba 16:9, 4:3 o 16:10 sin mover las esquinas. El papel del PDF solo afecta a la distribución.
+
+## ¿Puedo mezclar fotos horizontales y verticales? {#can-i-mix-portrait-and-landscape-photos}
+
+La orientación de la cámara puede variar si los originales tienen la misma proporción. El lote comparte una sola proporción de origen. Exporta las diapositivas panorámicas y las hojas verticales por separado. Puedes unir los PDF con una herramienta local.
 
 ## ¿Cómo corrijo una detección errónea? {#can-i-fix-an-incorrect-detection}
 
 Arrastra los cuatro puntos en el navegador. Con la CLI, abre `manual_review.html`, exporta el JSON y [repite el proceso](/docs/examples/) con `--manual`.
+
+Si falta una esquina, coloca las otras tres y pulsa el icono de destellos junto a sus coordenadas. Comprueba los dos bordes contiguos en el [ejemplo de cuatro esquinas](/perspective-correction/).
+
+## ¿Por qué va lento el móvil? {#why-does-my-phone-slow-down}
+
+Las fotos decodificadas ocupan más memoria que los archivos comprimidos. Cierra pestañas, prueba con pocas fotos y usa un dispositivo con más memoria para lotes grandes. Reducir el ancho de salida ayuda al exportar. Consulta la [guía de HEIC](/heic-to-pdf/).
+
+## ¿Puedo buscar o copiar texto del PDF? {#can-i-search-or-copy-text-in-the-pdf}
+
+El PDF contiene imágenes. Para seleccionar texto, aplica OCR después y comprueba las fórmulas y la letra pequeña.
+
+## ¿Puedo volver a editar tras cerrar la pestaña? {#can-i-resume-after-closing-the-tab}
+
+Al recargar se pierden las fotos y los ajustes de la sesión. Descarga el PDF primero. Exporta las esquinas en JSON y conserva los originales con sus nombres. Importa las fotos antes del JSON. Anota aparte el orden y la proporción.
+
+## ¿Qué tamaños de página puedo usar? {#which-output-ratios-are-available}
+
+En la web puedes conservar la proporción del original, incluso 16:10 o una personalizada, usar las medidas reales de A4, A3 o Carta en ambas orientaciones o indicar píxeles. El relleno automático toma un color de la diapositiva y usa blanco si no lo encuentra. La CLI también acepta proporciones numéricas y A5. Los nombres del papel solo fijan la proporción.
 
 ## ¿En qué orden se indican las esquinas? {#what-is-the-corner-order}
 

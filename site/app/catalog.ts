@@ -21,15 +21,45 @@ export type Page = {
   heading: string;
 };
 
+type GuideRoute = Exclude<keyof typeof en.pages, "guides/" | `docs/${string}`>;
+type ImageSpec = readonly [file: string, width: number, height: number];
+type ExampleSpec = { before: ImageSpec; after: ImageSpec; pdf?: string };
+
+// The guide index starts with the three core slide workflows.
+const examples: Record<GuideRoute, ExampleSpec> = {
+  "slide-photos-to-pdf/": { before: ["class", 960, 971], after: ["pages", 960, 827], pdf: "waves.pdf" },
+  "perspective-correction/": { before: ["corners", 960, 640], after: ["estimate", 960, 540] },
+  "batch-slide-correction/": { before: ["positions", 960, 1952], after: ["batch", 960, 1652] },
+  "heic-to-pdf/": { before: ["heic", 960, 640], after: ["moon", 960, 540], pdf: "moon.pdf" },
+  "whiteboard-to-pdf/": { before: ["board", 960, 640], after: ["ink", 960, 480] },
+  "document-scanner/": { before: ["paper", 680, 961], after: ["scan", 680, 962] },
+};
+export const guideRoutes = Object.keys(examples) as GuideRoute[];
+const sample: ExampleSpec = { before: ["angled", 960, 640], after: ["corrected", 960, 540] };
+
 type ReadingCopy = {
   [K in keyof typeof en]: K extends "pages"
     ? Record<keyof typeof en.pages, readonly [string, string]>
-    : string;
+    : K extends "examples"
+      ? Record<GuideRoute, readonly [beforeAlt: string, afterAlt: string, caption: string]>
+      : string;
 };
 
 export const readingCopy: Record<LocaleValue, ReadingCopy> = {
   en, "zh-CN": zhCN, "zh-TW": zhTW, es, fr, de, ja, ko, "pt-BR": ptBR,
 };
+
+export function guideExample(page: Page) {
+  const labels = readingCopy[page.locale];
+  const route = guideRoutes.find((suffix) => suffix === page.alternates.en);
+  const spec = route ? examples[route] : sample;
+  const [beforeAlt, afterAlt, caption] = route ? labels.examples[route] : [labels.beforeAlt, labels.afterAlt, labels.caption];
+  const picture = ([file, width, height]: ImageSpec, alt: string) => ({ path: "examples/" + file + ".webp", width, height, alt });
+  return {
+    before: picture(spec.before, beforeAlt), after: picture(spec.after, afterAlt), caption,
+    pdf: spec.pdf && "examples/" + spec.pdf,
+  };
+}
 
 function variants(suffix: string) {
   return Object.fromEntries(homeLocales.map((locale) => [locale, homePath(locale) + suffix])) as Page["alternates"];

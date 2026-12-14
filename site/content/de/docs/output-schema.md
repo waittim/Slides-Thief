@@ -4,11 +4,19 @@
 
 ## Daten für die manuelle Prüfung {#manual-review-data}
 
-`manual_review_data.json` liefert die Daten für `manual_review.html`. `origWidth`, `origHeight` und `sourceQuad` beziehen sich auf das Original. `assetWidth`, `assetHeight` und `assetQuad` beziehen sich auf das Vorschau-JPEG. Die Seite bearbeitet `assetQuad` und rechnet beim Export von `manual_quads.json` für `--manual` in Originalkoordinaten zurück.
+`manual_review.html` enthält die Prüfdaten und lädt JPEGs aus dem benachbarten Ordner `manual_review_images/`. `manual_review_data.json` ist eine separate Kopie für Skripte. Änderungen daran wirken sich nicht auf die Seite aus. `origWidth`, `origHeight` und `sourceQuad` beschreiben das Original. `assetWidth`, `assetHeight` und `assetQuad` beziehen sich auf die Vorschau. Verschieben Sie die Punkte und exportieren Sie `manual_quads.json` für `--manual` in Pixelkoordinaten des Originals.
 
 ## Manuelle Eingabe der Eckpunkte {#manual-corner-input}
 
 `--manual` erwartet ein JSON-Objekt mit Dateinamen mit oder ohne Endung als Schlüssel. Jeder Wert enthält vier `[x, y]`-Paare in Pixeln des Originals. Oben links, oben rechts, unten rechts, unten links.
+
+Speichern Sie für ein 1000 × 600 Pixel großes Original `001.jpg` folgendes Beispiel als `manual_quads.json`. Vom Ursprung links oben wächst X nach rechts und Y nach unten. Messen Sie die Ecken Ihrer eigenen Bilder und [starten Sie den zweiten Durchlauf](/docs/examples/#manual-correction-pass) mit dieser Datei.
+
+```json
+{
+  "001.jpg": [[80, 60], [920, 90], [880, 520], [100, 540]]
+}
+```
 
 Browser und CLI prüfen zuerst den vollständigen Namen, dann einen eindeutigen Namen ohne Endung und zuletzt einen eindeutigen JPEG-Namen aus alten HEIC- oder HEIF-Exporten. Geben Sie bei `IMG_001.HEIC` und `IMG_001.jpg` beide Namen vollständig an. `IMG_001` ist mehrdeutig, `IMG_001.jpg` wählt das JPEG. Zwei Schlüssel dürfen sich nicht auf dasselbe Bild beziehen.
 

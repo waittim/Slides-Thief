@@ -1,3 +1,31 @@
+## Instalação {#install}
+
+Instale o Git e o Python 3.9 ou posterior. Escolha o bloco do seu sistema. Se já tiver o repositório, abra o terminal na raiz do projeto e pule as duas primeiras linhas.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+Continue com os [exemplos](/docs/examples/) no mesmo terminal. Se um novo terminal não reconhecer o comando, reative o ambiente ou execute `.venv/bin/slides-thief` ou `.\.venv\Scripts\slides-thief.exe` diretamente.
+
 ## Objetivo {#goal}
 
 Corrigir todas as imagens compatíveis de uma pasta, salvar cada página em JPEG e criar um único PDF. Substitua os caminhos de entrada e saída do exemplo.
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 Use uma pasta de saída nova a cada execução. Confira se há um PDF, pelo menos uma imagem em `corrected_images/` e um arquivo `slide_lens_report.json` válido.
 
+Só são lidos arquivos da pasta de entrada, sem percorrer subpastas. Os nomes seguem a ordem de texto, por isso `1.jpg`, `10.jpg` e `2.jpg` saem nessa sequência. Use `001.jpg`, `002.jpg` e `010.jpg`. Separe os lotes pela proporção do original.
+
 ## Formatos de entrada {#supported-input-formats}
 
 JPEG / JPG, PNG, TIFF e HEIC / HEIF. Os dois últimos exigem o `sips` do macOS. O cache de conversão usa o caminho e o conteúdo do original. Assim, pastas diferentes podem compartilhar o diretório de trabalho. Conversões antigas identificadas apenas pelo nome são ignoradas. O navegador aceita WebP e não aceita TIFF. Veja a [tabela de formatos](/docs/faq/).
@@ -25,7 +55,8 @@ JPEG / JPG, PNG, TIFF e HEIC / HEIF. Os dois últimos exigem o `sips` do macOS. 
 - `corrected_contact_sheet.jpg` — Folha de miniaturas das páginas corrigidas
 - `detection_contact_sheet.jpg` — Visão geral dos cantos detectados
 - `manual_review.html` — Página para arrastar os pontos
-- `manual_review_data.json` — Dados da página de revisão
+- `manual_review_images/` — Prévias em JPEG. Ao mover a página, mantenha esta pasta junto de `manual_review.html`.
+- `manual_review_data.json` — Cópia dos dados de revisão para scripts. Alterá-la não muda a página HTML.
 - `slide_lens_report.json` — [Relatório de detecção](/docs/output-schema/) com pontos e grau de confiança
 
 ## Proporções {#ratios}

@@ -43,10 +43,12 @@ test("mobile guidance opens with the keyboard and leads to localized guides", as
   await expect(page).toHaveURL(/\/zh-cn\/guides\/$/);
   await page.getByRole("link", { name: /HEIC/ }).click();
   await expect(page.locator("h1")).toContainText("iPhone");
+  await expect(page.getByRole("link", { name: "打开示例 PDF" })).toHaveAttribute("href", "/examples/moon.pdf");
   await page.locator(".readingLanguages summary").press("Enter");
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/heic-to-pdf\/$/);
   await expect(page.locator("h1")).toContainText("Convert iPhone");
+  await expect(page.getByRole("link", { name: "Open sample PDF" })).toHaveAttribute("href", "/examples/moon.pdf");
   await page.getByRole("link", { name: "Open editor" }).click();
   await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
 });
@@ -63,6 +65,25 @@ test("prerendered navigation works before editor controls become interactive", a
     await expect(page).toHaveURL(/\/zh-cn\/$/);
     await page.getByRole("link", { name: "使用教程" }).click();
     await expect(page.locator("h1")).toContainText("PDF");
+  } finally {
+    await page.close();
+  }
+});
+
+test("guide comparisons keep their proportions without scripts on narrow screens", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 640 } });
+  try {
+    for (const path of ["/de/batch-slide-correction/", "/ja/document-scanner/", "/zh-cn/slide-photos-to-pdf/"]) {
+      await page.goto(path);
+      const images = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>(".comparison img"), (img) => ({
+        width: img.naturalWidth, height: img.naturalHeight, displayed: img.clientHeight,
+        expected: [Number(img.getAttribute("width")), Number(img.getAttribute("height"))],
+      })));
+      expect(images).toHaveLength(2);
+      for (const image of images) expect([image.width, image.height]).toEqual(image.expected);
+      expect(Math.abs(images[0].displayed - images[1].displayed)).toBeLessThanOrEqual(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
   } finally {
     await page.close();
   }

@@ -1,3 +1,31 @@
+## Installation {#install}
+
+Installez Git et Python 3.9 ou une version ultérieure. Choisissez le bloc correspondant à votre système. Si vous avez déjà le dépôt, ouvrez le terminal à sa racine et sautez les deux premières lignes.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+Poursuivez avec les [exemples](/docs/examples/) dans le même terminal. Si un nouveau terminal ne reconnaît pas la commande, réactivez l’environnement ou exécutez directement `.venv/bin/slides-thief` ou `.\.venv\Scripts\slides-thief.exe`.
+
 ## Objectif {#goal}
 
 Redresser les images compatibles d’un dossier, enregistrer chaque page en JPEG et créer un seul PDF. Remplacez les chemins d’entrée et de sortie de cet exemple.
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 Utilisez un nouveau dossier de sortie à chaque exécution. Vérifiez la présence du PDF, d’au moins une image dans `corrected_images/` et d’un fichier `slide_lens_report.json` valide.
 
+Seuls les fichiers du dossier indiqué sont lus, sans parcourir les sous-dossiers. Le tri alphabétique donne `1.jpg`, `10.jpg`, puis `2.jpg`. Préférez `001.jpg`, `002.jpg` et `010.jpg`. Regroupez les originaux de mêmes proportions.
+
 ## Formats acceptés {#supported-input-formats}
 
 JPEG / JPG, PNG, TIFF et HEIC / HEIF. Ces deux derniers nécessitent `sips` sous macOS. Le cache tient compte du chemin et du contenu des originaux. Plusieurs dossiers peuvent donc partager un répertoire de travail. Les anciennes conversions identifiées par le seul nom sont ignorées. Le navigateur accepte WebP et exclut TIFF. Voir le [tableau des formats](/docs/faq/).
@@ -25,7 +55,8 @@ JPEG / JPG, PNG, TIFF et HEIC / HEIF. Ces deux derniers nécessitent `sips` sous
 - `corrected_contact_sheet.jpg` — Planche des pages corrigées
 - `detection_contact_sheet.jpg` — Planche des coins détectés
 - `manual_review.html` — Page de réglage manuel des points
-- `manual_review_data.json` — Données de cette page
+- `manual_review_images/` — Aperçus JPEG. Gardez ce dossier à côté de `manual_review.html` si vous déplacez la page.
+- `manual_review_data.json` — Copie des données destinée aux scripts. La modifier ne change pas la page HTML.
 - `slide_lens_report.json` — [Rapport de détection](/docs/output-schema/) avec coordonnées et indice de confiance
 
 ## Proportions {#ratios}

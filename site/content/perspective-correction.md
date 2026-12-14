@@ -10,6 +10,6 @@ If both sides of a slide lean in the same direction but remain parallel, the cam
 
 ## What if a corner falls outside the photo?
 
-Place the three visible corners first. Use the corner estimate in the details panel for the fourth, then adjust the two adjoining edges. The editor allows points up to 30% beyond each side. It cannot recover text the camera missed.
+Set the three visible corners first. In the details panel, click ✨ next to the missing corner’s coordinates. Follow both adjoining edges to refine the estimate. Points can extend beyond each side by up to 30% of the image width or height. Text outside the photo cannot be recovered.
 
 If the edges look straight but people or circles look stretched, check the source aspect ratio. The PDF paper size affects margins and cannot fix that distortion. For paper pages, see [document scanning](/document-scanner/).

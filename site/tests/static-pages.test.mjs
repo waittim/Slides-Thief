@@ -97,6 +97,16 @@ test("the sitemap lists readable pages with working links, unique metadata and r
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
     assert.equal(schema.url, url);
     assert.equal(schema.inLanguage, page.locale);
+    if (page.kind === "guide") {
+      const images = [...html.matchAll(/<img src="\/(examples\/[^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/g)];
+      assert.equal(images.length, 2, url);
+      const [, path, width, height, alt] = images[1];
+      assert.equal(schema.image, publicUrl(path), url);
+      for (const [key, value] of [["", schema.image], [":width", width], [":height", height], [":alt", alt]]) {
+        assert.ok(html.includes('property="og:image' + key + '" content="' + value + '"'), url);
+      }
+      assert.ok(html.includes('name="twitter:image:alt" content="' + alt + '"'), url);
+    }
     const langs = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], m[2]]));
     assert.equal(Object.keys(langs).length, homeLocales.length + 1);
     assert.equal(langs[page.locale], url);
@@ -123,7 +133,13 @@ test("the sitemap lists readable pages with working links, unique metadata and r
       for (const [, href] of main.matchAll(/<a href="(\/[^"]*\/)(?:#[^"]+)?"/g)) {
         assert.equal(pages.find((target) => target.path === href.slice(1))?.locale, page.locale, url + " -> " + href);
       }
-      if (page.kind === "guides") assert.equal(main.match(/<li>/g)?.length, 6, url);
+      if (page.kind === "guides") {
+        const guideLinks = [...main.matchAll(/<li><h2><a href="([^"]+)"/g)].map((m) => m[1]);
+        assert.equal(guideLinks.length, 6, url);
+        assert.deepEqual(guideLinks.slice(0, 3), ["slide-photos-to-pdf/", "perspective-correction/", "batch-slide-correction/"]
+          .map((path) => prefix + path), url);
+      }
+      if (page.alternates.en === "docs/faq/") assert.ok(main.match(/<h2 /g).length >= 13, url);
     }
     links.set(url, langs);
   }
@@ -155,15 +171,34 @@ test("the sitemap lists readable pages with working links, unique metadata and r
   assert.equal(reachable.size, urls.length);
 });
 
+test("each guide has a distinct comparison and the sample PDFs open with the advertised page counts", async () => {
+  const { pages, guideExample } = await import("../app/catalog.ts");
+  const root = new URL("../dist-pages/", import.meta.url);
+  const guides = pages.filter((page) => page.kind === "guide" && page.locale === "en");
+  const images = guides.flatMap((page) => [guideExample(page).before.path, guideExample(page).after.path]);
+  assert.equal(new Set(images).size, 12);
+  const { PDFDocument } = await import("pdf-lib");
+  for (const [name, count] of [["waves.pdf", 3], ["moon.pdf", 1]]) {
+    const pdf = await PDFDocument.load(await readFile(new URL("examples/" + name, root)));
+    assert.equal(pdf.getPageCount(), count);
+  }
+});
+
 test("translated references keep CLI examples, options and defaults in sync", async () => {
   const { homeLocales, homePath } = await import("../app/paths.ts");
-  for (const slug of ["cli", "examples"]) {
+  const { parseManualQuadsJson, validateManualQuadForImage } = await import("../app/schemas/validators.ts");
+  for (const slug of ["cli", "examples", "output-schema"]) {
     const source = await readFile(new URL("../../docs/" + slug + ".md", import.meta.url), "utf8");
-    const commands = (text) => text.match(/```bash[\s\S]*?```/g);
+    const commands = (text) => text.match(/```(?:bash|powershell|json)[\s\S]*?```/g);
+    if (slug === "output-schema") {
+      const example = parseManualQuadsJson(source.match(/```json\n([\s\S]*?)```/)[1]);
+      validateManualQuadForImage(example["001.jpg"], "001.jpg", 1000, 600);
+    }
     const options = (text) => text.match(/^\| `[^|]+\| [^|]+\|/gm);
     for (const locale of homeLocales.filter((value) => value !== "en")) {
       const path = "../content/" + homePath(locale) + "docs/" + slug + ".md";
       const translation = await readFile(new URL(path, import.meta.url), "utf8");
+      assert.ok(translation.includes("manual_review_images/"), path);
       assert.deepEqual(commands(translation), commands(source), path);
       if (slug === "cli") assert.deepEqual(options(translation), options(source), path);
     }

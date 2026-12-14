@@ -1,3 +1,31 @@
+## Instalación {#install}
+
+Instala Git y Python 3.9 o posterior. Elige el bloque de tu sistema. Si ya tienes el repositorio, abre la terminal en la raíz del proyecto y omite las dos primeras líneas.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+slides-thief --help
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/waittim/Slides-Thief.git
+cd Slides-Thief
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+slides-thief --help
+```
+
+Sigue con los [ejemplos](/docs/examples/) en la misma terminal. Si otra terminal no reconoce el comando, vuelve a activar el entorno o ejecuta directamente `.venv/bin/slides-thief` o `.\.venv\Scripts\slides-thief.exe`.
+
 ## Objetivo {#goal}
 
 Corrige las fotos compatibles de una carpeta, guarda cada una como JPEG y crea un PDF. Sustituye las rutas de entrada y salida del ejemplo.
@@ -13,6 +41,8 @@ slides-thief INPUT_DIRECTORY \
 
 Usa una carpeta de salida nueva en cada ejecución. Comprueba que haya un PDF, al menos una foto en `corrected_images/` y un `slide_lens_report.json` válido.
 
+Solo se leen los archivos de la carpeta indicada, sin entrar en subcarpetas. Los nombres se ordenan como texto, de modo que `1.jpg`, `10.jpg` y `2.jpg` salen en ese orden. Usa `001.jpg`, `002.jpg` y `010.jpg`. Separa los lotes por proporción del original.
+
 ## Formatos de entrada {#supported-input-formats}
 
 JPEG / JPG, PNG, TIFF y HEIC / HEIF. Estos últimos requieren `sips` de macOS. La caché de conversiones usa la ruta y el contenido del original, así que puedes compartir el directorio de trabajo entre carpetas. Se ignoran las conversiones antiguas identificadas solo por el nombre. La web admite WebP y excluye TIFF. Consulta la [tabla de formatos](/docs/faq/).
@@ -25,7 +55,8 @@ JPEG / JPG, PNG, TIFF y HEIC / HEIF. Estos últimos requieren `sips` de macOS. L
 - `corrected_contact_sheet.jpg` — Hoja de contacto de las páginas corregidas
 - `detection_contact_sheet.jpg` — Vista de las esquinas detectadas
 - `manual_review.html` — Página para arrastrar las esquinas
-- `manual_review_data.json` — Datos de la página de revisión
+- `manual_review_images/` — Vistas previas JPEG. Si mueves la página de revisión, conserva esta carpeta junto a `manual_review.html`.
+- `manual_review_data.json` — Copia de los datos para scripts. Los cambios no afectan al HTML.
 - `slide_lens_report.json` — [Informe de detección](/docs/output-schema/) con puntos y confianza
 
 ## Proporciones {#ratios}

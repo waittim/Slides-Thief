@@ -142,12 +142,13 @@
 
 .comparison {
   display: grid;
-  grid-template-columns: 27fr 32fr;
   gap: 8px 16px;
   margin: 28px 0 32px;
 }
 
-.comparison div { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.comparison.portrait { max-width: 520px; margin-inline: auto; }
+.comparison div { display: grid; min-width: 0; gap: 6px; font-size: 14px; font-weight: 600; }
+.comparison div a { min-width: 0; cursor: zoom-in; }
 .comparison img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .comparison figcaption { grid-column: 1/-1; font-size: 14px; color: var(--muted); }
 .guideIndex { padding: 0; list-style: none; }
@@ -248,6 +249,10 @@
 }
 .readingAnalytics button:hover { background: var(--bg); }
 .readingAnalytics :is(summary, button):focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+@media (max-width: 360px) {
+  .readingAnalytics button { padding-inline: 8px; }
+}
 
 @media (max-height: 400px) {
   .readingAnalytics {

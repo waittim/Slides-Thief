@@ -9,6 +9,39 @@ export default {
   afterAlt: "La misma diapositiva en formato 16:9 con el texto y los gráficos alineados",
   caption: "Resultado de ajustar las cuatro esquinas. Para practicar, abre la imagen de ejemplo en el editor.",
   notice: "Al aceptar, permites las cookies de Google Analytics. Se activan por defecto en EE. UU., Australia y Nueva Zelanda. En otros lugares o si se desconoce tu ubicación, Google solo recibe señales de visita sin cookies hasta que elijas. Al rechazar, se detiene la medición.",
+  samplePdf: "Abrir PDF de ejemplo",
+  examples: {
+    "slide-photos-to-pdf/": [
+      "Tres diapositivas en perspectiva con ondas verde, azul y roja",
+      "Tres diapositivas corregidas en orden del 01 al 03",
+      "Las diapositivas simuladas forman un PDF de tres páginas. Comprueba que la 01 va primero y que la curva roja de la 03 está completa.",
+    ],
+    "perspective-correction/": [
+      "Tres esquinas visibles y un cuarto punto marcado debajo de la foto",
+      "Gráfica nivelada con un triángulo blanco abajo a la izquierda",
+      "En el esquema, la franja oscura queda fuera de la foto. Las líneas discontinuas se cruzan en el punto 4. La zona blanca indica lo que no captó la cámara.",
+    ],
+    "batch-slide-correction/": [
+      "Tres contornos numerados con un cambio de ángulo en la última foto",
+      "Tres gráficas con los ejes horizontales tras la corrección",
+      "En el ejemplo, las diapositivas 01 y 02 comparten esquinas. En la 03 el borde superior se inclina al otro lado y hay que ajustar el contorno.",
+    ],
+    "heic-to-pdf/": [
+      "Foto HEIC oblicua de una diapositiva sobre las fases lunares",
+      "Siete lunas alineadas en una diapositiva corregida a 16:9",
+      "Observa la luna llena en el PDF. Si parece ovalada, comprueba la proporción de origen antes de mover las esquinas. La foto se generó con IA y Slides Thief la procesó en el navegador.",
+    ],
+    "whiteboard-to-pdf/": [
+      "Pizarra con rayos de colores y un reflejo arriba a la derecha",
+      "Diagrama corregido a 2:1 con las flechas de colores y el reflejo visible",
+      "La bandeja quedó fuera del recorte. El reflejo sigue sobre las flechas. Si tapa el texto, vuelve a hacer la foto. La foto se generó con IA y Slides Thief la procesó en el navegador.",
+    ],
+    "document-scanner/": [
+      "Hoja de geometría con una sombra en el ejercicio inferior",
+      "Escaneo A4 en blanco y negro con el triángulo y los números visibles",
+      "Compara los números 12 y 13 en la sombra. Si se pierden líneas finas, conserva la versión en color. La foto se generó con IA y Slides Thief la procesó en el navegador.",
+    ],
+  },
   pages: {
     "guides/": [
       "Guías para corregir fotos y crear PDF",
@@ -23,8 +56,8 @@ export default {
       "Ajusta una foto trapezoidal, estima la posición de una esquina fuera del encuadre y evita que las letras se estiren.",
     ],
     "heic-to-pdf/": [
-      "Convertir fotos HEIC del iPhone a PDF en el dispositivo",
-      "Combina archivos HEIC, HEIF y JPG en el navegador. Aprende a manejar lotes grandes y a mantener las proporciones de las páginas verticales.",
+      "De fotos HEIC de diapositivas del iPhone a PDF",
+      "Importa fotos HEIC de clase en tu dispositivo, endereza la proyección y comprueba si el PDF tiene bordes cortados o figuras deformadas.",
     ],
     "document-scanner/": [
       "Escanear un documento en el navegador",
@@ -51,8 +84,8 @@ export default {
       "Procesa una carpeta de fotos desde la terminal. Consulta los archivos de entrada y salida, las proporciones y todas las opciones del comando.",
     ],
     "docs/examples/": [
-      "Ejemplos de procesamiento por lotes",
-      "Procesa diapositivas en formato 16:9 y repite el proceso tras ajustar a mano las esquinas de las fotos.",
+      "Ejemplos de la CLI de Python para diapositivas y apuntes",
+      "Procesa tres fotos, revisa las esquinas, compara dos versiones del PDF y escanea una hoja A4 vertical.",
     ],
     "docs/output-schema/": [
       "Entradas y salidas JSON",

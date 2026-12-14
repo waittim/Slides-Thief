@@ -8,8 +8,8 @@ Pour une surface de 180 cm sur 90, le rapport est de 2:1. Indiquez 2 comme rappo
 
 1. Cliquez sur **Redresser**. Si le contour inclut le porte-feutres, remontez les deux points du bas au bord de la surface d’écriture.
 2. Gardez **Original** pour un schéma en couleur. Essayez **Netteté** sur les traits gris et vérifiez les flèches fines autant que les titres.
-3. Classez les images dans l’ordre de la discussion. Si le tableau est trop large, ajoutez une vue rapprochée de chaque moitié.
+3. Exportez la vue de 180 × 90 cm au format 2:1. Si chaque gros plan couvre 90 × 90 cm, exportez-les ensemble au format 1:1 dans un autre lot. En cas de chevauchement, utilisez les dimensions réelles de chaque zone.
 
 ## Les gros plans forment-ils un panorama ?
 
-Chaque image occupe une page distincte. Placez la vue générale en premier et prévoyez un léger chevauchement entre les gros plans pour suivre les liens. Au besoin, [ajustez les coins à la main](/perspective-correction/).
+Il n’y a pas d’assemblage panoramique. Chaque photo occupe une page et tout le lot partage les mêmes proportions. Pour mettre la vue générale en tête, réunissez les PDF sur votre appareil. Si des traits sont coupés, [ajustez les coins](/perspective-correction/).

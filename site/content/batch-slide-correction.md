@@ -6,7 +6,7 @@ Compare the screen corners in the first, middle and last photo. Reuse corners on
 
 1. Run **Auto straighten**. Choose a frame with a bright slide and four clearly visible corners. Adjust it with the magnifier.
 2. Select the matching photos. Use **Apply corners** for the selection. Use the option for all following pages only if the camera stayed still for the rest of the session.
-3. Check the first and last frame of each group and any flagged pages. Re-detect individual exceptions or drag their handles into place. Re-generate the PDF after edits.
+3. Inspect every copied outline, especially the last one. Applying corners marks the page as manually adjusted and clears its review flag. A missing warning does not confirm alignment. Re-detect or move the corners on exceptions, then generate the PDF again.
 
 ## Repeat a job from the command line
 

@@ -1,6 +1,6 @@
 ## Partez du format de la diapositive
 
-Même si vous avez tenu le téléphone à la verticale, choisissez les proportions de la projection. Commencez par **16:9** pour un écran large. Si un diagramme circulaire paraît ovale, essayez **4:3** puis **16:10** avant de déplacer de nouveau les coins.
+Même si vous avez tenu le téléphone à la verticale, choisissez les proportions de la projection. Commencez par **16:9** pour un écran large. Si un diagramme circulaire paraît ovale, essayez **4:3** puis **16:10** avant de déplacer de nouveau les coins. Les proportions de la source sont communes à tout le lot. Exportez séparément les diapositives 4:3 et 16:9. Au besoin, réunissez les PDF avec un outil local.
 
 1. Sélectionnez les photos du cours ensemble. En cas d’animation, ne gardez que les étapes utiles à la compréhension.
 2. Cliquez sur **Redresser**. Le contour doit suivre la diapositive sans englober le cadre du moniteur ou les bords vides de l’écran.

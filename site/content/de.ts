@@ -9,6 +9,39 @@ export default {
   afterAlt: "Dieselbe Folie im Format 16:9 mit waagerechtem Text und ausgerichteten Diagrammen",
   caption: "Ergebnis der Korrektur über vier Eckpunkte. Zum Üben öffnen Sie das Beispielbild im Editor.",
   notice: "Mit Ihrer Zustimmung darf Google Analytics Cookies nutzen. In den USA, Australien und Neuseeland sind sie standardmäßig aktiv. In anderen Regionen und bei unbekanntem Standort erhält Google bis zu Ihrer Wahl nur Besuchssignale ohne Cookies. Ablehnen beendet die Messung.",
+  samplePdf: "Beispiel-PDF öffnen",
+  examples: {
+    "slide-photos-to-pdf/": [
+      "Drei schräg fotografierte Folien mit grüner, blauer und roter Kurve",
+      "Drei entzerrte Folien in der Reihenfolge 01 bis 03",
+      "Die simulierten Folien ergeben ein dreiseitiges PDF. Prüfen Sie, ob 01 zuerst kommt und die rote Kurve auf 03 vollständig ist.",
+    ],
+    "perspective-correction/": [
+      "Drei sichtbare Ecken und ein vierter Punkt unter dem Foto",
+      "Waagerechtes Diagramm mit weißem Dreieck links unten",
+      "Der dunkle Streifen liegt außerhalb des Fotos. Die gestrichelten Kanten treffen sich in Punkt 4. Die weiße Fläche zeigt, was auf der Aufnahme fehlt.",
+    ],
+    "batch-slide-correction/": [
+      "Drei nummerierte Umrisse mit verändertem Aufnahmewinkel beim letzten Bild",
+      "Drei entzerrte Diagramme mit waagerechten Achsen",
+      "Im Beispiel haben 01 und 02 dieselben Eckpunkte. Auf 03 fällt die Oberkante in die andere Richtung. Passen Sie den Umriss dort separat an.",
+    ],
+    "heic-to-pdf/": [
+      "Schräges HEIC-Foto einer Folie über Mondphasen",
+      "Sieben Monde in einer Reihe auf der entzerrten 16:9-Folie",
+      "Betrachten Sie den Vollmond im PDF. Wirkt er oval, prüfen Sie das Seitenverhältnis der Vorlage, bevor Sie die Eckpunkte verschieben. Das Ausgangsfoto wurde mit KI erzeugt und von Slides Thief im Browser verarbeitet.",
+    ],
+    "whiteboard-to-pdf/": [
+      "Whiteboard mit farbigen Lichtstrahlen und Reflexion rechts oben",
+      "Entzerrtes 2:1-Diagramm mit farbigen Pfeilen und sichtbarer Reflexion",
+      "Die Stiftablage ist abgeschnitten. Die Spiegelung über den Pfeilen bleibt. Verdeckt sie Text, machen Sie ein neues Foto. Das Ausgangsfoto wurde mit KI erzeugt und von Slides Thief im Browser verarbeitet.",
+    ],
+    "document-scanner/": [
+      "Geometrieblatt mit Schatten auf der unteren Aufgabe",
+      "A4-Scan in Schwarz-Weiß mit erkennbarem Dreieck und lesbaren Zahlen",
+      "Vergleichen Sie die kleinen Zahlen 12 und 13 im Schatten. Verschwinden feine Linien, behalten Sie die Farbversion. Das Ausgangsfoto wurde mit KI erzeugt und von Slides Thief im Browser verarbeitet.",
+    ],
+  },
   pages: {
     "guides/": [
       "Anleitungen für die Fotokorrektur und den PDF-Export",
@@ -23,8 +56,8 @@ export default {
       "Begradigen Sie eine trapezförmige Aufnahme, schätzen Sie eine fehlende Ecke und vermeiden Sie verzerrte Schrift.",
     ],
     "heic-to-pdf/": [
-      "HEIC-Fotos vom iPhone lokal in PDF umwandeln",
-      "Kombinieren Sie HEIC, HEIF und JPG im Browser. Verarbeiten Sie große Bildserien und erhalten Sie die Proportionen von Hochformatseiten.",
+      "HEIC-Fotos von Vortragsfolien auf dem iPhone als PDF",
+      "Importieren Sie HEIC-Aufnahmen lokal, entzerren Sie die Folien und prüfen Sie das PDF auf abgeschnittene Ränder und verzerrte Diagramme.",
     ],
     "document-scanner/": [
       "Papierdokumente im Browser scannen",
@@ -51,8 +84,8 @@ export default {
       "Verarbeiten Sie einen Fotoordner mit Slides Thief. Hier finden Sie Eingabeformate, Ausgabedateien, Seitenverhältnisse und alle Optionen.",
     ],
     "docs/examples/": [
-      "Beispiele für die Stapelverarbeitung",
-      "Verarbeiten Sie Folien im Format 16:9 und wiederholen Sie den Lauf mit den von Hand geprüften Eckpunkten.",
+      "Python-Beispiele für Folien und Handzettel",
+      "Verarbeiten Sie drei Fotos, prüfen Sie die Ecken, vergleichen Sie zwei PDF-Ausgaben und scannen Sie ein A4-Blatt im Hochformat.",
     ],
     "docs/output-schema/": [
       "JSON-Eingaben und Ausgaben",

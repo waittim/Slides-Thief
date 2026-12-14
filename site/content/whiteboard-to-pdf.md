@@ -8,8 +8,8 @@ Measure or estimate the writing surface. If the board is 180 cm wide and 90 cm h
 
 1. Run **Auto straighten**. A tray along the bottom can fool the detector. Put the lower handles just above it at the edge of the writing surface.
 2. Keep **Original** for multicolored diagrams. Compare **Clean** on faint gray writing. Check light arrows as well as dark headings.
-3. Reorder the photos to show how the discussion evolved. For a board too wide to read in one frame, use separate left and right detail photos on consecutive pages.
+3. Export the 180 × 90 cm overview at 2:1. If each detail covers 90 × 90 cm, export those together at 1:1. If the views overlap, use the actual width and height of each area.
 
 ## Can I combine several close-ups into a panorama?
 
-Each photo becomes a separate PDF page. Put a full-board view first and leave a little overlap in the close-ups so readers can follow connections. See [how to adjust individual corners](/perspective-correction/).
+There is no panorama stitching. Each photo becomes one page, and each batch uses one source ratio. To put the overview before the details, merge the separate PDFs locally. Check any cut lines by [adjusting the corners](/perspective-correction/).

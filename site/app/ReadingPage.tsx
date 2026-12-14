@@ -1,5 +1,5 @@
 import { Marked, Renderer, type Tokens } from "marked";
-import { pageByPath, pages, readingCopy, type Page } from "./catalog";
+import { guideExample, guideRoutes, pageByPath, pages, readingCopy, type Page } from "./catalog";
 import { homePath, localeOptions, localUrl, publicUrl } from "./paths";
 import { analyticsConsentCopy, copy } from "./i18n";
 
@@ -47,24 +47,26 @@ function bodyHtml(page: Page) {
   return markdown.parse(body, { async: false });
 }
 
-function Example({ locale }: { locale: Page["locale"] }) {
-  const labels = readingCopy[locale];
+function Example({ page }: { page: Page }) {
+  const labels = readingCopy[page.locale];
+  const { before, after, caption, pdf } = guideExample(page);
+  const columns = [before, after].map(({ width, height }) => width / height + "fr").join(" ");
   return (
-    <figure className="comparison">
-      <div>
-        {/* Static examples are exported by the same browser pipeline as the editor. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={localUrl("examples/angled.webp")} width="960" height="640"
-          alt={labels.beforeAlt} />
-        <span>{labels.before}</span>
-      </div>
-      <div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={localUrl("examples/corrected.webp")} width="960" height="540"
-          alt={labels.afterAlt} />
-        <span>{labels.after}</span>
-      </div>
-      <figcaption>{labels.caption}</figcaption>
+    <figure className={before.height > before.width * 1.3 ? "comparison portrait" : "comparison"}
+      style={{ gridTemplateColumns: columns }}>
+      {[before, after].map(({ path, width, height, alt }, i) => (
+        <div key={path}>
+          <a href={localUrl(path)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={localUrl(path)} width={width} height={height} alt={alt} />
+          </a>
+          <span>{i === 0 ? labels.before : labels.after}</span>
+        </div>
+      ))}
+      <figcaption>
+        {caption}
+        {pdf && <> <a href={localUrl(pdf)} type="application/pdf">{labels.samplePdf}</a></>}
+      </figcaption>
     </figure>
   );
 }
@@ -104,10 +106,10 @@ function ReadingContent({ page }: { page: Page }) {
         <article>
           <h1>{heading}</h1>
           {kind !== "doc" && <p className="readingLead">{page.description}</p>}
-          {kind !== "doc" && <Example locale={locale} />}
+          {kind !== "doc" && <Example page={page} />}
           {kind === "guides" ? (
             <ul className="guideIndex">
-              {pages.filter((entry) => entry.kind === "guide" && entry.locale === locale).map((entry) => (
+              {guideRoutes.map((route) => pageByPath.get(homePath(locale) + route)!).map((entry) => (
                 <li key={entry.path}>
                   <h2><a href={localUrl(entry.path)}>{entry.heading}</a></h2>
                   <p>{entry.description}</p>
@@ -140,7 +142,7 @@ export function ReadingPage({ page }: { page: Page }) {
         <summary>{analytics.title} · <span /></summary>
         <p>{readingCopy[page.locale].notice}</p>
         <div>
-          <a href={localUrl("privacy.html")} hrefLang="en">{analytics.privacyNotice}</a>
+          <a href={localUrl("privacy.html")} hrefLang="en" title={analytics.privacyNotice}>{readingCopy[page.locale].privacy}</a>
           <button type="button" data-reject="">{analytics.reject}</button>
           <button type="button" data-accept="">{analytics.accept}</button>
         </div>

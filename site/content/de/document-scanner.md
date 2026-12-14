@@ -4,7 +4,7 @@ Legen Sie das Papier auf einen kontrastreichen Untergrund. Lassen Sie ringsum Pl
 
 ## Vorlage und Druckformat getrennt einstellen
 
-1. Wählen Sie je nach Vorlage A4 oder Letter und die passende Ausrichtung. Davon hängt die Breite der korrigierten Schrift ab.
+1. Wählen Sie je nach Vorlage A4 oder Letter und die passende Ausrichtung. Davon hängt die Breite der korrigierten Schrift ab. Für den ganzen Stapel gilt dasselbe Seitenverhältnis. Trennen Sie A4 von Letter und Hochformat von Querformat.
 2. Klicken Sie auf **Begradigen** und richten Sie die Eckpunkte an den Papierkanten aus. Tabellenlinien helfen bei der Kontrolle.
 3. Stellen Sie für das PDF das Papierformat des Druckers ein. Wählen Sie weiße Ränder und drucken Sie zuerst ein Probeblatt.
 

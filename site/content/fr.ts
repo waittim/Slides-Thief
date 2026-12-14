@@ -9,6 +9,39 @@ export default {
   afterAlt: "La même diapositive au format 16:9 avec le texte et les graphiques à l’horizontale",
   caption: "Résultat du réglage des quatre coins. Pour vous exercer, ouvrez l’image d’exemple dans l’éditeur.",
   notice: "Accepter autorise les cookies de Google Analytics. Ils sont activés par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs ou si votre position est inconnue, Google ne reçoit que des signaux de visite sans cookies avant votre choix. Refuser arrête la mesure.",
+  samplePdf: "Ouvrir le PDF d’exemple",
+  examples: {
+    "slide-photos-to-pdf/": [
+      "Trois diapositives de biais avec des courbes verte, bleue et rouge",
+      "Trois diapositives redressées dans l’ordre de 01 à 03",
+      "Ces diapositives simulées donnent un PDF de trois pages. Vérifiez que la 01 est en tête et que la courbe rouge de la 03 est entière.",
+    ],
+    "perspective-correction/": [
+      "Trois coins visibles et un quatrième point sous la photo",
+      "Graphique redressé avec un triangle blanc en bas à gauche",
+      "Sur ce schéma, la bande sombre est hors cadre. Les pointillés se rejoignent au point 4. Le blanc correspond à la partie manquante de la photo.",
+    ],
+    "batch-slide-correction/": [
+      "Trois contours numérotés avec un changement d’angle sur la dernière vue",
+      "Trois graphiques redressés avec des axes horizontaux",
+      "Dans cet exemple, les diapositives 01 et 02 partagent les mêmes coins. Sur la 03, le bord supérieur penche de l’autre côté. Ajustez son contour séparément.",
+    ],
+    "heic-to-pdf/": [
+      "Photo HEIC prise de biais montrant les phases de la Lune",
+      "Sept lunes alignées après correction au format 16:9",
+      "Observez la pleine lune dans le PDF. Si elle paraît ovale, vérifiez les proportions de la source avant de déplacer les coins. La photo a été générée par IA puis traitée par Slides Thief dans le navigateur.",
+    ],
+    "whiteboard-to-pdf/": [
+      "Tableau avec des rayons colorés et un reflet en haut à droite",
+      "Schéma redressé au format 2:1 avec des flèches colorées et le reflet visible",
+      "Le porte-feutres est hors du cadre corrigé. Le reflet reste au-dessus des flèches. S’il masque le texte, reprenez la photo. La photo a été générée par IA puis traitée par Slides Thief dans le navigateur.",
+    ],
+    "document-scanner/": [
+      "Feuille de géométrie avec une ombre sur le dernier exercice",
+      "Page A4 en noir et blanc où le triangle et les chiffres restent lisibles",
+      "Comparez les petits nombres 12 et 13 dans la zone d’ombre. Si des traits fins disparaissent, gardez la version couleur. La photo a été générée par IA puis traitée par Slides Thief dans le navigateur.",
+    ],
+  },
   pages: {
     "guides/": [
       "Guides de correction des photos et de création de PDF",
@@ -23,8 +56,8 @@ export default {
       "Rectifiez une image en trapèze, situez un coin hors cadre et vérifiez les proportions pour éviter de déformer le texte.",
     ],
     "heic-to-pdf/": [
-      "Convertir les photos HEIC de l’iPhone en PDF en local",
-      "Assemblez des fichiers HEIC, HEIF et JPG dans le navigateur. Gérez les grands lots et respectez les proportions des pages en portrait.",
+      "Photos HEIC de cours sur iPhone en PDF",
+      "Importez les photos HEIC sur votre appareil, redressez les diapositives et repérez les bords coupés ou les schémas déformés dans le PDF.",
     ],
     "document-scanner/": [
       "Numériser un document papier dans le navigateur",
@@ -51,8 +84,8 @@ export default {
       "Traitez un dossier de photos avec Slides Thief. Consultez les fichiers produits, les rapports d’aspect et la liste des options.",
     ],
     "docs/examples/": [
-      "Exemples de traitement par lot",
-      "Traitez des diapositives au format 16:9 puis relancez la commande avec les coordonnées des coins vérifiées à la main.",
+      "Exemples en ligne de commande pour diapositives et feuilles A4",
+      "Traitez trois photos avec Python, vérifiez les coins, comparez deux exports et numérisez une feuille A4 en portrait.",
     ],
     "docs/output-schema/": [
       "Fichiers JSON en entrée et en sortie",

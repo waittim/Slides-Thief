@@ -4,7 +4,7 @@ Lay the sheet on a contrasting surface, leave a small border around all four sid
 
 ## Set the original and output paper sizes separately
 
-1. For an A4 handout, choose A4 as the source and select portrait or landscape. For US Letter, use Letter. This controls the width of the corrected text.
+1. For an A4 handout, choose A4 as the source and select portrait or landscape. For US Letter, use Letter. This controls the width of the corrected text. The whole batch uses one source ratio. Separate A4 from Letter and portrait originals from landscape ones.
 2. Run **Auto straighten**. Match each handle to the edge of the paper. On a page with a table, use the horizontal rules to check alignment.
 3. Set the PDF paper size for the intended printer. Choose a white fill for clean margins. Export a single test sheet before processing a stack.
 

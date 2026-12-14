@@ -9,6 +9,39 @@ export default {
   afterAlt: "The same slide straightened to 16:9 with level text and charts",
   caption: "The built-in sample after four-corner correction. Choose Try Sample Image in the editor to practice.",
   notice: "Accept to allow Google Analytics cookies. They are on by default in the US, Australia and New Zealand. Elsewhere, including unknown locations, Google receives only cookieless visit signals until you choose. Reject to stop analytics.",
+  samplePdf: "Open sample PDF",
+  examples: {
+    "slide-photos-to-pdf/": [
+      "Three angled lecture slides with green, blue and red waves",
+      "Three corrected slides numbered 01 to 03 in reading order",
+      "These simulated slides form a three-page PDF. Check that 01 comes first and the red curve on 03 is complete.",
+    ],
+    "perspective-correction/": [
+      "Three visible slide corners and a fourth point marked below the photo",
+      "Level graph with a white wedge at the lower left",
+      "In this diagram the dark strip is outside the photo. The dashed edges meet at point 4. The white wedge shows what the camera missed.",
+    ],
+    "batch-slide-correction/": [
+      "Three numbered outlines with a change in camera angle on the last slide",
+      "Three aligned graphs with level axes after correction",
+      "In this example, slides 01 and 02 share the same corners. The top edge slopes the other way on 03, which needs its own outline.",
+    ],
+    "heic-to-pdf/": [
+      "An angled HEIC photo of a lunar phases slide",
+      "Seven moons in a horizontal row on a corrected 16:9 slide",
+      "Compare the moon shapes in the exported PDF. If they look oval, check the source ratio before moving the corners. The source photo is AI-generated. Slides Thief processed it in the browser.",
+    ],
+    "whiteboard-to-pdf/": [
+      "A board with colored light rays and a reflection near the top right",
+      "Straightened 2:1 diagram with colored arrows and the reflection still visible",
+      "The tray is outside the crop. The reflection remains above the arrows. If it covered the writing, retake the photo. The source photo is AI-generated. Slides Thief processed it in the browser.",
+    ],
+    "document-scanner/": [
+      "A geometry worksheet with a shadow across the lower exercise",
+      "Black-and-white A4 scan with the triangle and numbers visible",
+      "Compare the small 12 and 13 under the shadow. Keep the color version if thin lines disappear. The source photo is AI-generated. Slides Thief processed it in the browser.",
+    ],
+  },
   pages: {
     "guides/": [
       "Photo correction and PDF guides",
@@ -23,8 +56,8 @@ export default {
       "Fix a trapezoid-shaped photo using four handles. Check the aspect ratio, estimate a missing corner and avoid stretching the text.",
     ],
     "heic-to-pdf/": [
-      "Convert iPhone HEIC photos to PDF locally",
-      "Combine HEIC, HEIF and JPG photos in your browser. Learn how to handle large batches and keep portrait pages in proportion.",
+      "Convert iPhone HEIC slide photos to PDF",
+      "Import HEIC lecture photos locally, straighten the projected slides and check the PDF for cropped edges and stretched diagrams.",
     ],
     "document-scanner/": [
       "Scan a paper document in your browser",
@@ -51,8 +84,8 @@ export default {
       "Process a folder of slide photos with the Slides Thief command line. See supported inputs, output files, page ratios and all options.",
     ],
     "docs/examples/": [
-      "Batch processing examples",
-      "Run a 16:9 slide batch and repeat it with manually reviewed corner coordinates using the Slides Thief Python CLI.",
+      "Python CLI examples for slides and handouts",
+      "Run a small batch, review corners, compare two exports and scan a portrait A4 handout with the Python CLI.",
     ],
     "docs/output-schema/": [
       "JSON inputs and outputs",
