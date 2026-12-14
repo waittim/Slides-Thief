@@ -7,8 +7,8 @@ export default {
   after: "After",
   beforeAlt: "An angled projection with a dark border around the slide",
   afterAlt: "The same slide straightened to 16:9 with level text and charts",
-  caption: "The built-in sample after four-corner correction. Choose Try Sample Image in the editor to practice.",
-  notice: "Accept to allow Google Analytics cookies. They are on by default in the US, Australia and New Zealand. Elsewhere, including unknown locations, Google receives only cookieless visit signals until you choose. Reject to stop analytics.",
+  caption: "The sample shows how adjusting the four corners straightens a slide. Select “Try a sample photo” in the editor to practice.",
+  notice: "Google Analytics uses cookies by default in the US, Australia and New Zealand. Elsewhere, or if your location is unknown, Google receives limited visit data without cookies until you choose. Accept to allow analytics cookies. Reject to stop analytics.",
   samplePdf: "Open sample PDF",
   examples: {
     "slide-photos-to-pdf/": [
@@ -34,7 +34,7 @@ export default {
     "whiteboard-to-pdf/": [
       "A board with colored light rays and a reflection near the top right",
       "Straightened 2:1 diagram with colored arrows and the reflection still visible",
-      "The tray is outside the crop. The reflection remains above the arrows. If it covered the writing, retake the photo. The source photo is AI-generated. Slides Thief processed it in the browser.",
+      "The tray is outside the crop. The reflection remains above the arrows. If glare obscures the writing in your photo, take another shot. The source photo is AI-generated. Slides Thief processed it in the browser.",
     ],
     "document-scanner/": [
       "A geometry worksheet with a shadow across the lower exercise",
@@ -45,11 +45,11 @@ export default {
   pages: {
     "guides/": [
       "Photo correction and PDF guides",
-      "Choose a workflow for your photos, from a single paper page to an entire lecture or a series of whiteboard notes.",
+      "Choose a workflow for your photos, from a single sheet of paper to an entire lecture or a series of whiteboard notes.",
     ],
     "slide-photos-to-pdf/": [
       "Turn lecture slide photos into one PDF",
-      "Straighten a whole lecture, keep slides in order and choose the right page size for a screen or printed handout.",
+      "Straighten all the slides from a lecture, keep slides in order and choose the right page size for a screen or printed handout.",
     ],
     "perspective-correction/": [
       "Correct perspective with four corners",
@@ -68,7 +68,7 @@ export default {
       "Capture a board without glare, keep colored markers legible and set a custom width-to-height ratio for wide boards.",
     ],
     "batch-slide-correction/": [
-      "Batch straighten slides from a fixed seat",
+      "Straighten multiple slides taken from the same seat",
       "Reuse corners safely for a series of slides. Learn when to split a batch and how to review changed camera angles with the app or Python CLI.",
     ],
     "docs/": [

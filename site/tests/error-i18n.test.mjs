@@ -24,6 +24,7 @@ const ALL_LOCALES = localeOptions.map((opt) => opt.value);
 
 test("all 9 locales provide complete analytics consent copy", () => {
   for (const locale of ALL_LOCALES) {
+    assert.equal(analyticsConsentCopy[locale].title, copy[locale].telemetryTitle, locale);
     for (const key of ["title", "description", "accept", "reject", "details", "checking", "limited", "googlePolicy"]) {
       assert.ok(analyticsConsentCopy[locale][key]?.trim(), `${locale}.${key}`);
     }
@@ -139,7 +140,7 @@ test("formatAppError formats parameterized errors correctly", () => {
   };
   assert.equal(
     formatAppError(errNoMatch, "zh-CN"),
-    '已加载的图像中没有匹配 "slide-01.png" 的角点数据。',
+    '找不到与“slide-01.png”的角点数据匹配的图片。',
   );
   assert.equal(
     formatAppError(errNoMatch, "en"),
@@ -152,7 +153,7 @@ test("formatAppError formats parameterized errors correctly", () => {
   };
   assert.equal(
     formatAppError(errDuplicate, "zh-CN"),
-    '角点文件中包含重复的 "slide-02.png" 条目。',
+    '角点文件中有多条“slide-02.png”的记录。',
   );
 
   const errNotFound = {
@@ -190,7 +191,7 @@ test("formatAppError maps legacy English strings for backward compatibility", ()
   );
   assert.equal(
     formatAppError('No loaded image matches manual corners for "slide-1.jpg".', "zh-CN"),
-    '已加载的图像中没有匹配 "slide-1.jpg" 的角点数据。',
+    '找不到与“slide-1.jpg”的角点数据匹配的图片。',
   );
 });
 

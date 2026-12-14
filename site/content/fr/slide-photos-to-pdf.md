@@ -5,7 +5,7 @@ Même si vous avez tenu le téléphone à la verticale, choisissez les proportio
 1. Sélectionnez les photos du cours ensemble. En cas d’animation, ne gardez que les étapes utiles à la compréhension.
 2. Cliquez sur **Redresser**. Le contour doit suivre la diapositive sans englober le cadre du moniteur ou les bords vides de l’écran.
 3. Ajustez les coins mal placés et remettez les vignettes dans l’ordre. Vérifiez les photos dont le chargement a échoué.
-4. Choisissez **Créer PDF** et contrôlez le nombre de pages avant de télécharger le fichier.
+4. Choisissez **Créer le PDF** et contrôlez le nombre de pages avant de télécharger le fichier.
 
 ## Lecture sur tablette ou impression ?
 

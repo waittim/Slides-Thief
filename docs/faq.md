@@ -22,7 +22,7 @@ which events are collected and how to turn analytics off.
 | HEIC / HEIF | Yes | Yes |
 <!-- END GENERATED: formats-en -->
 
-HEIC/HEIF conversion uses the browser on the web and macOS `sips` in the CLI.
+The web app converts HEIC and HEIF files in your browser. The CLI uses `sips` on macOS.
 
 ## Why does the text look stretched?
 
@@ -36,11 +36,11 @@ Camera orientation can vary if the originals have the same shape. One source rat
 
 Yes. Drag the four handles in the web app. For the CLI, use the generated `manual_review.html`, export the JSON, and pass it to a second run with `--manual`.
 
-For a missing corner, align the other three and use the sparkle button beside its coordinates. Check the result against the adjoining edges. [See the four-corner example](https://slidesthief.com/perspective-correction/).
+In the web editor, if one corner is missing, align the other three and select ✨ beside the missing corner’s coordinates. Check the result against the adjoining edges. [See the four-corner example](https://slidesthief.com/perspective-correction/).
 
 ## Why does my phone slow down?
 
-Decoded photos use more memory than the compressed files. Start with a few, close unused tabs and try a larger device for a long deck. A smaller output width helps during export. See [HEIC import](https://slidesthief.com/heic-to-pdf/).
+Decoded photos use more memory than the compressed files. Start with a few, close unused tabs and try a device with more memory for a long presentation. A smaller output width helps during export. See [HEIC import](https://slidesthief.com/heic-to-pdf/).
 
 ## Can I search or copy text in the PDF?
 

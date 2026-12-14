@@ -28,7 +28,7 @@ slides-thief --help
 
 ## 處理目標 {#goal}
 
-將資料夾中支援的照片校正為 JPEG 並合併成一份 PDF。請將以下輸入與輸出路徑換成實際資料夾。
+將資料夾中支援的相片校正為 JPEG 並合併成一份 PDF。請將以下輸入與輸出路徑換成實際資料夾。
 
 ```bash
 slides-thief INPUT_DIRECTORY \
@@ -54,7 +54,7 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。HEIC 與 HEIF 需透過 macOS 的 `sip
 - `detection_overlays/` — 在原圖標出偵測到的四邊形
 - `corrected_contact_sheet.jpg` — 校正後的縮圖總覽
 - `detection_contact_sheet.jpg` — 偵測角點的縮圖總覽
-- `manual_review.html` — 可拖曳角點的複查頁面
+- `manual_review.html` — 可拖曳角點的檢查頁面
 - `manual_review_images/` — 供檢查的 JPEG 預覽圖。移動檢查頁時，請將此資料夾與 `manual_review.html` 放在同一層。
 - `manual_review_data.json` — 供指令碼讀取的檢查資料副本。修改此檔不會更新 HTML 頁面。
 - `slide_lens_report.json` — 含角點與可信度的[偵測報告](/docs/output-schema/)
@@ -94,7 +94,7 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。HEIC 與 HEIF 需透過 macOS 的 `sip
 
 ## 手動校正後重新執行 {#manual-correction-pass}
 
-開啟 `manual_review.html` 調整四角，匯出 `manual_quads.json` 後用 `--manual` 載入。檔名重複時請保留副檔名。座標須為有限數值並構成凸四邊形，範圍請見[角點檔案格式](/docs/output-schema/#manual-corner-input)。 從左上角開始，依序為左上、右上、右下、左下。
+開啟 `manual_review.html` 調整四角，匯出 `manual_quads.json` 後用 `--manual` 載入。檔名重複時請保留副檔名。座標須為有限數值並構成凸四邊形，範圍請見[角點檔案格式](/docs/output-schema/#manual-corner-input)。角點順序為左上、右上、右下、左下。
 
 ```bash
 slides-thief INPUT_DIRECTORY \

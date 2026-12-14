@@ -1,5 +1,5 @@
 export default {
-  open: "Abrir editor",
+  open: "Abrir el editor",
   start: "Enderezar fotos",
   navigation: "Navegación del sitio",
   privacy: "Privacidad",
@@ -7,14 +7,14 @@ export default {
   after: "Después",
   beforeAlt: "Diapositiva fotografiada en ángulo con un borde oscuro alrededor",
   afterAlt: "La misma diapositiva en formato 16:9 con el texto y los gráficos alineados",
-  caption: "Resultado de ajustar las cuatro esquinas. Para practicar, abre la imagen de ejemplo en el editor.",
-  notice: "Al aceptar, permites las cookies de Google Analytics. Se activan por defecto en EE. UU., Australia y Nueva Zelanda. En otros lugares o si se desconoce tu ubicación, Google solo recibe señales de visita sin cookies hasta que elijas. Al rechazar, se detiene la medición.",
+  caption: "Resultado de ajustar las cuatro esquinas. Para practicar, pulsa «Probar con un ejemplo» en el editor.",
+  notice: "Al aceptar, permites las cookies de Google Analytics. Se activan por defecto en EE. UU., Australia y Nueva Zelanda. En otros lugares o si se desconoce tu ubicación, Google solo recibe datos de la visita sin cookies hasta que elijas. Al rechazar, se detiene la medición.",
   samplePdf: "Abrir PDF de ejemplo",
   examples: {
     "slide-photos-to-pdf/": [
       "Tres diapositivas en perspectiva con ondas verde, azul y roja",
       "Tres diapositivas corregidas en orden del 01 al 03",
-      "Las diapositivas simuladas forman un PDF de tres páginas. Comprueba que la 01 va primero y que la curva roja de la 03 está completa.",
+      "Las diapositivas simuladas forman un PDF de tres páginas. Comprueba que la diapositiva 01 aparece primero y que la curva roja de la diapositiva 03 está completa.",
     ],
     "perspective-correction/": [
       "Tres esquinas visibles y un cuarto punto marcado debajo de la foto",
@@ -56,7 +56,7 @@ export default {
       "Ajusta una foto trapezoidal, estima la posición de una esquina fuera del encuadre y evita que las letras se estiren.",
     ],
     "heic-to-pdf/": [
-      "De fotos HEIC de diapositivas del iPhone a PDF",
+      "Convertir en PDF las fotos HEIC de diapositivas tomadas con el iPhone",
       "Importa fotos HEIC de clase en tu dispositivo, endereza la proyección y comprueba si el PDF tiene bordes cortados o figuras deformadas.",
     ],
     "document-scanner/": [
@@ -68,8 +68,8 @@ export default {
       "Evita reflejos, conserva los trazos de color y define la relación de aspecto de una pizarra panorámica.",
     ],
     "batch-slide-correction/": [
-      "Corregir en lote diapositivas tomadas desde el mismo asiento",
-      "Reutiliza las esquinas cuando el encuadre se mantiene y revisa las fotos que se desviaron con el editor o la CLI de Python.",
+      "Corregir en lote las fotos de diapositivas tomadas desde el mismo asiento",
+      "Reutiliza la posición de las esquinas si el encuadre no cambia. Revisa las fotos tomadas desde otro ángulo en el editor o con la CLI de Python.",
     ],
     "docs/": [
       "Documentación",

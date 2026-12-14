@@ -126,7 +126,7 @@ test("imports, auto-detects, edits, undoes/redoes, and exports a PDF", async ({ 
 
   await expect(downloadLink).toBeVisible();
   await expect(downloadLink).toHaveClass(/sidebarLink--stale/);
-  await expect(page.getByText("Settings changed; re-generate to update")).toBeVisible();
+  await expect(page.getByText("Export again to include your changes")).toBeVisible();
   await expect(downloadLink).toHaveAttribute("download", "flattened_slides.pdf");
   await expect(downloadLink).toHaveAttribute("href", /^blob:/);
 });
@@ -432,7 +432,7 @@ test("clearing all slides opens styled ConfirmModal, cancel keeps slides, and co
   const modal = page.locator(".confirmModalCard");
   await expect(modal).toBeVisible();
   await expect(modal.locator("#confirm-dialog-title")).toHaveText("Clear all images");
-  await expect(modal.locator("#confirm-dialog-desc")).toHaveText("Are you sure you want to clear all 2 images?");
+  await expect(modal.locator("#confirm-dialog-desc")).toHaveText("Remove 2 images from the list?");
 
   const cancelBtn = modal.locator(".confirmModalCancelBtn");
   const confirmBtn = modal.locator(".confirmModalConfirmBtn");
@@ -854,8 +854,8 @@ test("mobile keeps import controls available and moves the canvas first after co
   await openApp(page);
 
   await expect(page.locator(".shell > :first-child")).toHaveClass(/sidebar/);
-  await expect(page.locator(".canvasEmptyState").getByRole("button", { name: "Click to upload photos" })).toBeVisible();
-  await expect(page.locator(".sidebar").getByRole("button", { name: "Click to upload photos" })).toHaveCount(0);
+  await expect(page.locator(".canvasEmptyState").getByRole("button", { name: "Choose photos" })).toBeVisible();
+  await expect(page.locator(".sidebar").getByRole("button", { name: "Choose photos" })).toHaveCount(0);
 
   await page.locator('input[type="file"][accept*="image"]').setInputFiles(fixture);
   await page.getByRole("button", { name: "Auto straighten" }).click();
@@ -936,7 +936,7 @@ test("displays guided empty state on initial load and loads sample slide on clic
   await expect(emptyState.locator(".emptyTipsCard")).toBeVisible();
 
   // Try sample image button in canvas empty state
-  const sampleBtn = emptyState.getByRole("button", { name: "Try Sample Image" });
+  const sampleBtn = emptyState.getByRole("button", { name: "Try a sample photo" });
   await expect(sampleBtn).toBeVisible();
   await sampleBtn.click();
 

@@ -10,7 +10,7 @@ export const localeOptions: { value: LocaleValue; label: string }[] = [
   { value: "de", label: "Deutsch" },
   { value: "ja", label: "日本語" },
   { value: "ko", label: "한국어" },
-  { value: "pt-BR", label: "Português" },
+  { value: "pt-BR", label: "Português (Brasil)" },
 ];
 
 // Paths are relative to the deployment root. Metadata always uses the public domain.

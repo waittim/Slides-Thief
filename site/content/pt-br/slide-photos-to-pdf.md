@@ -9,7 +9,7 @@ Mesmo com o celular na vertical, use as proporções da projeção. Para uma tel
 
 ## Vai ler no tablet ou imprimir?
 
-No tablet, use páginas com a proporção dos slides. Para imprimir, experimente A4 ou Carta na horizontal. As margens preservam a largura das letras quando a folha é mais estreita.
+No tablet, use páginas com a proporção dos slides. Para imprimir, experimente A4 ou Carta na horizontal. As margens preservam as proporções das letras quando a folha é mais estreita.
 
 ## Dá para selecionar o texto?
 

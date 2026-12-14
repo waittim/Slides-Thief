@@ -24,7 +24,7 @@ python -m pip install .
 slides-thief --help
 ```
 
-같은 터미널에서 [일괄 처리 예제](/docs/examples/)를 실행하세요. 새 터미널에서 명령을 찾지 못하면 가상 환경을 다시 활성화하거나 `.venv/bin/slides-thief` 또는 `.\.venv\Scripts\slides-thief.exe` 를 직접 실행하세요.
+같은 터미널에서 [일괄 처리 예제](/docs/examples/)를 실행하세요. 새 터미널에서 명령을 찾지 못하면 가상 환경을 다시 활성화하거나 `.venv/bin/slides-thief` 또는 `.\.venv\Scripts\slides-thief.exe`를 직접 실행하세요.
 
 ## 처리 목적 {#goal}
 
@@ -41,11 +41,11 @@ slides-thief INPUT_DIRECTORY \
 
 실행할 때마다 새 출력 폴더를 사용하세요. 완료되면 PDF와 `corrected_images/` 안에 한 장 이상의 사진, 올바른 `slide_lens_report.json`이 있는지 확인하세요.
 
-입력 폴더 바로 아래에 있는 파일만 읽습니다. 이름을 문자 순서로 정렬하므로 `1.jpg`, `10.jpg`, `2.jpg` 순으로 나옵니다. `001.jpg`, `002.jpg`, `010.jpg` 처럼 자릿수를 맞추세요. 원본 비율이 다르면 나누어 처리하세요.
+입력 폴더 바로 아래에 있는 파일만 읽습니다. 이름을 문자 순서로 정렬하므로 `1.jpg`, `10.jpg`, `2.jpg` 순으로 나옵니다. `001.jpg`, `002.jpg`, `010.jpg`처럼 자릿수를 맞추세요. 원본 비율이 다르면 나누어 처리하세요.
 
 ## 입력 형식 {#supported-input-formats}
 
-JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 `sips`로 변환합니다. 원본의 경로와 내용을 기준으로 변환 캐시를 구분하므로 여러 폴더가 작업 디렉터리를 공유할 수 있습니다. 이름만으로 저장한 이전 캐시는 무시합니다. 웹은 WebP를 지원하고 TIFF는 지원하지 않습니다. [형식 비교표](/docs/faq/)를 확인하세요.
+JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 `sips`로 변환합니다. 원본의 경로와 내용을 기준으로 변환 캐시를 구분하므로 여러 폴더가 작업 디렉터리를 공유할 수 있습니다. 이름만으로 저장한 이전 캐시는 무시합니다. 웹 편집기에서는 WebP를 지원하지만 TIFF는 지원하지 않습니다. [형식 비교표](/docs/faq/)를 확인하세요.
 
 ## 출력 파일 {#outputs}
 
@@ -55,7 +55,7 @@ JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 
 - `corrected_contact_sheet.jpg` — 보정한 페이지 모음
 - `detection_contact_sheet.jpg` — 감지한 모서리 모음
 - `manual_review.html` — 모서리를 드래그해 조정하는 검토 페이지
-- `manual_review_images/` — 검토용 JPEG 미리보기입니다. 페이지를 옮길 때 이 폴더와 `manual_review.html` 을 같은 위치에 두세요.
+- `manual_review_images/` — 검토용 JPEG 미리보기입니다. 페이지를 옮길 때 이 폴더와 `manual_review.html`을 같은 위치에 두세요.
 - `manual_review_data.json` — 스크립트용 검토 데이터 사본입니다. 수정해도 HTML은 바뀌지 않습니다.
 - `slide_lens_report.json` — 좌표와 신뢰도가 담긴 [감지 보고서](/docs/output-schema/)
 
@@ -70,7 +70,7 @@ JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 
 
 슬라이드는 원본 비율을 유지하며 용지 프리셋에는 흰색 여백이 생깁니다. PDF 너비는 `--width`의 숫자를 포인트 단위로 사용합니다. 높이는 비율로 계산하거나 `--height`로 지정합니다. 예를 들어 `--output-ratio A4-landscape --width 2200`은 가로 A4 비율에 너비 2200포인트인 페이지를 만듭니다.
 
-웹 원본은 16:9, 4:3, 16:10, A4, Letter, 사용자 지정 비율을 지원합니다. 출력은 원본과 같은 비율, 픽셀 크기, 가로 또는 세로 A4, A3, Letter의 실제 크기 중 고릅니다. A5 비율은 CLI에서만 제공됩니다.
+웹 편집기에서는 원본 비율로 16:9, 4:3, 16:10, A4, Letter 또는 사용자 지정 비율을 선택할 수 있습니다. 출력 페이지는 원본 비율에 맞추거나 픽셀 단위로 지정할 수 있습니다. A4, A3, Letter 용지의 실제 크기에 맞춰 가로 또는 세로 방향으로 출력할 수도 있습니다. A5 비율은 CLI에서만 제공됩니다.
 
 ## 전체 옵션 {#options}
 
@@ -83,7 +83,7 @@ JPEG / JPG, PNG, TIFF, HEIC / HEIF를 지원합니다. HEIC와 HEIF는 macOS의 
 | `--output-ratio` | `match-slide` | PDF 페이지 비율 |
 | `--ratio` | — | 두 비율을 한 번에 설정하는 이전 옵션으로 사용 비권장 |
 | `--width` | `2200` | 출력 너비(픽셀) |
-| `--height` | — | 선택 사항인 출력 높이(픽셀) |
+| `--height` | — | 출력 높이(픽셀, 선택 사항) |
 | `--pdf-name` | `flattened_slides.pdf` | PDF 파일 이름 |
 | `--manual` | — | 파일 이름과 원본의 네 점을 연결한 JSON |
 | `--image-cache-pixels` | `32000000` | 처리 단계 사이에 보관하는 디코딩된 RGB 픽셀 수의 상한. `0`이면 전체 이미지 캐시를 끔 |

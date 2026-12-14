@@ -8,11 +8,11 @@
 slides-thief photos --output-dir outputs/event-deck --source-ratio 16:9 --output-ratio match-slide --width 2400 --pdf-name event-deck.pdf
 ```
 
-Abra `outputs/event-deck/event-deck.pdf`. Confira se há três páginas em ordem de nome e três JPEGs de 2400 × 1350 em `corrected_images/`. Compare `corrected_contact_sheet.jpg` e `detection_contact_sheet.jpg` para encontrar títulos cortados ou bordas desalinhadas.
+Abra `outputs/event-deck/event-deck.pdf`. Confira se há três páginas em ordem de nome de arquivo e três imagens JPEG de 2400 × 1350 pixels em `corrected_images/`. Compare `corrected_contact_sheet.jpg` e `detection_contact_sheet.jpg` para encontrar títulos cortados ou bordas desalinhadas.
 
 ## Repetir com os cantos revisados {#manual-correction-pass}
 
-Abra `outputs/event-deck/manual_review.html` com `manual_review_images/` ao lado. Ajuste os cantos, exporte o JSON e mova o arquivo baixado `manual_quads.json` para `outputs/event-deck/`. Mantenha os nomes originais. Após o comando, compare as duas versões de `event-deck.pdf` e confira se `method` é `manual` nas páginas corrigidas em `slide_lens_report.json`. Veja o [formato dos cantos](/docs/output-schema/#manual-corner-input).
+Abra `outputs/event-deck/manual_review.html` e verifique se a pasta `manual_review_images/` está no mesmo diretório do arquivo HTML. Ajuste os cantos, exporte o JSON e mova o arquivo baixado `manual_quads.json` para `outputs/event-deck/`. Mantenha os nomes originais. Após o comando, compare as duas versões de `event-deck.pdf` e confira se `method` é `manual` nas páginas corrigidas em `slide_lens_report.json`. Veja o [formato dos cantos](/docs/output-schema/#manual-corner-input).
 
 ```bash
 slides-thief photos --output-dir outputs/event-deck-refined --manual outputs/event-deck/manual_quads.json --source-ratio 16:9 --output-ratio match-slide --width 2400 --pdf-name event-deck.pdf

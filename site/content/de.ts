@@ -7,8 +7,8 @@ export default {
   after: "Nachher",
   beforeAlt: "Schräg fotografierte Projektionsfläche mit dunklem Rand",
   afterAlt: "Dieselbe Folie im Format 16:9 mit waagerechtem Text und ausgerichteten Diagrammen",
-  caption: "Ergebnis der Korrektur über vier Eckpunkte. Zum Üben öffnen Sie das Beispielbild im Editor.",
-  notice: "Mit Ihrer Zustimmung darf Google Analytics Cookies nutzen. In den USA, Australien und Neuseeland sind sie standardmäßig aktiv. In anderen Regionen und bei unbekanntem Standort erhält Google bis zu Ihrer Wahl nur Besuchssignale ohne Cookies. Ablehnen beendet die Messung.",
+  caption: "So sieht die Folie nach der Korrektur der vier Eckpunkte aus. Wählen Sie im Editor „Beispielbild ausprobieren“, um selbst zu üben.",
+  notice: "In den USA, in Australien und in Neuseeland verwendet Google Analytics standardmäßig Cookies. In anderen Regionen oder bei unbekanntem Standort erhält Google bis zu Ihrer Entscheidung nur Besuchsdaten ohne Cookies. Mit Ihrer Zustimmung erlauben Sie Analyse-Cookies. Wenn Sie ablehnen, endet die Messung.",
   samplePdf: "Beispiel-PDF öffnen",
   examples: {
     "slide-photos-to-pdf/": [
@@ -56,7 +56,7 @@ export default {
       "Begradigen Sie eine trapezförmige Aufnahme, schätzen Sie eine fehlende Ecke und vermeiden Sie verzerrte Schrift.",
     ],
     "heic-to-pdf/": [
-      "HEIC-Fotos von Vortragsfolien auf dem iPhone als PDF",
+      "HEIC-Fotos vom iPhone in ein PDF umwandeln",
       "Importieren Sie HEIC-Aufnahmen lokal, entzerren Sie die Folien und prüfen Sie das PDF auf abgeschnittene Ränder und verzerrte Diagramme.",
     ],
     "document-scanner/": [
@@ -68,7 +68,7 @@ export default {
       "Vermeiden Sie Spiegelungen, erhalten Sie farbige Linien und stellen Sie das Seitenverhältnis besonders breiter Tafeln ein.",
     ],
     "batch-slide-correction/": [
-      "Folien vom selben Sitzplatz im Stapel entzerren",
+      "Folienfotos vom selben Sitzplatz gemeinsam entzerren",
       "Übernehmen Sie Eckpunkte bei gleichem Bildausschnitt und prüfen Sie Aufnahmen mit verändertem Blickwinkel im Editor oder mit der Python-CLI.",
     ],
     "docs/": [

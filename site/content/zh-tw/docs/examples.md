@@ -10,7 +10,7 @@ slides-thief photos --output-dir outputs/event-deck --source-ratio 16:9 --output
 
 開啟 `outputs/event-deck/event-deck.pdf`，應有三頁，順序與檔名一致。`corrected_images/` 中應有三張 2400 × 1350 的 JPEG。比對 `corrected_contact_sheet.jpg` 與 `detection_contact_sheet.jpg`，確認標題是否被裁掉、外框是否對齊。
 
-## 使用手動複查的角點重新處理 {#manual-correction-pass}
+## 使用手動檢查的角點重新處理 {#manual-correction-pass}
 
 開啟 `outputs/event-deck/manual_review.html`，確認旁邊有 `manual_review_images/`。調整角點並匯出 JSON，將下載的 `manual_quads.json` 移到 `outputs/event-deck/`。保留原始檔名。執行下方指令後，比較兩份 `event-deck.pdf`，檢查新 `slide_lens_report.json` 中對應頁面的 `method` 是否為 `manual`。詳見[角點格式](/docs/output-schema/#manual-corner-input)。
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { LocaleCopy, LocaleValue } from "../i18n";
+import { formatSlideError, type LocaleCopy, type LocaleValue } from "../i18n";
 import { canRestoreAutoDetection } from "../lib/slide-transitions";
 import { displayFileName } from "../lib/slide-utils";
 import type { HandlePosition, SlideItem } from "../lib/types";
@@ -617,7 +617,9 @@ export function CanvasQuadEditor({
                   ? text.previewError
                   : selectedSlide?.status === "converting"
                   ? text.converting
-                  : selectedSlide?.error?.message ?? text.empty}
+                  : selectedSlide?.error
+                  ? formatSlideError(selectedSlide.error, text.locale, text)
+                  : text.empty}
               </div>
             )}
           </div>

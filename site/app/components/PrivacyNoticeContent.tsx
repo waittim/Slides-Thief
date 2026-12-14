@@ -1,6 +1,10 @@
 import React from "react";
+import { analyticsConsentCopy, type LocaleValue } from "../i18n";
 
 export interface PrivacyNoticeContentProps {
+  locale?: LocaleValue;
+  openExternalLabel?: string;
+  privacyNoticeUpdatedLabel?: string;
   standaloneUrl?: string;
   supportEmail?: string;
   googlePolicyUrl?: string;
@@ -12,6 +16,9 @@ interface PrivacySection {
 }
 
 export function PrivacyNoticeContent({
+  locale = "en",
+  openExternalLabel = analyticsConsentCopy[locale].openExternal,
+  privacyNoticeUpdatedLabel = analyticsConsentCopy[locale].privacyNoticeUpdated,
   standaloneUrl = "./privacy.html",
   supportEmail = "support@slidesthief.com",
   googlePolicyUrl = "https://policies.google.com/privacy",
@@ -78,15 +85,15 @@ export function PrivacyNoticeContent({
 
   return (
     <article className="modalPrivacyArticle" lang="en">
-      <header className="modalPrivacyArticleHeader">
-        <p className="modalPrivacyUpdated">Last updated on December 13, 2026.</p>
+      <header className="modalPrivacyArticleHeader" lang={locale}>
+        <p className="modalPrivacyUpdated">{privacyNoticeUpdatedLabel}</p>
         <a
           href={standaloneUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="modalPrivacyOpenExternal"
         >
-          <span>Open in new window</span>
+          <span>{openExternalLabel}</span>
           <span aria-hidden="true"> ↗</span>
         </a>
       </header>

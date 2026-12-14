@@ -136,7 +136,7 @@ test("slideBadgeTitle formats single reason, multiple reasons, fallback, manual,
   };
   assert.equal(
     slideBadgeTitle(fallbackSlide, textEn, reviewEn),
-    "No slide boundary detected; fallback frame used. Please adjust corners manually.",
+    "No slide edges were detected. Drag the corners of the default frame into place.",
   );
   assert.equal(
     slideBadgeTitle(fallbackSlide, textZh, reviewZh),
@@ -152,7 +152,7 @@ test("slideBadgeTitle formats single reason, multiple reasons, fallback, manual,
   };
   assert.equal(
     slideBadgeTitle(lowConfidenceSlide, textEn, reviewEn),
-    "Low detection confidence; please verify corner positions.",
+    "The detected corners may be off. Check their positions.",
   );
 
   // 5. Multiple reasons review
@@ -164,7 +164,7 @@ test("slideBadgeTitle formats single reason, multiple reasons, fallback, manual,
   };
   assert.equal(
     slideBadgeTitle(multiReasonSlide, textEn, reviewEn),
-    "Review suggested:\n• Low detection confidence; please verify corner positions.\n• Weak edge contrast or continuity; please verify slide boundaries.",
+    "Review suggested:\n• The detected corners may be off. Check their positions.\n• The edges are faint or broken. Check that the frame follows the slide.",
   );
 
   // 6. Error slide

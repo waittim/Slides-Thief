@@ -8,7 +8,7 @@
 
 ## Entrada manual de esquinas {#manual-corner-input}
 
-`--manual` acepta un objeto JSON cuyas claves son nombres de archivo con o sin extensión. Cada valor contiene cuatro pares `[x, y]` en píxeles de la foto original. Superior izquierda, superior derecha, inferior derecha e inferior izquierda.
+`--manual` acepta un objeto JSON cuyas claves son nombres de archivo con o sin extensión. Cada valor contiene cuatro pares `[x, y]` en píxeles de la foto original. Indica primero la esquina superior izquierda y sigue en sentido horario por la superior derecha, la inferior derecha y la inferior izquierda.
 
 Para una foto `001.jpg` de 1000 × 600, guarda estos datos en `manual_quads.json`. Desde la esquina superior izquierda, X aumenta hacia la derecha e Y hacia abajo. Mide las esquinas de tus propias fotos y [repite el proceso](/docs/examples/#manual-correction-pass) con ese archivo.
 
@@ -20,7 +20,7 @@ Para una foto `001.jpg` de 1000 × 600, guarda estos datos en `manual_quads.json
 
 La web y la CLI buscan primero el nombre completo, luego un nombre único sin extensión y por último un nombre JPEG único de antiguas exportaciones HEIC o HEIF. Si coexisten `IMG_001.HEIC` e `IMG_001.jpg`, usa ambos nombres completos. `IMG_001` es ambiguo y `IMG_001.jpg` elige el JPEG. Dos claves no pueden señalar a la misma foto.
 
-Los valores deben ser finitos y formar un cuadrilátero convexo. Cada borde permite un margen exterior del 30 % del ancho o alto correspondiente, redondeado al píxel más cercano con las mitades hacia arriba. Para 1000 × 600, X va de −300 a 1300 e Y de −180 a 780, incluidos los extremos.
+Los valores deben ser finitos y formar un cuadrilátero convexo. Cada borde permite un margen exterior del 30 % del ancho o alto correspondiente, redondeado al píxel más cercano y hacia arriba si el resultado termina en medio píxel. Para 1000 × 600, X va de −300 a 1300 e Y de −180 a 780, incluidos los extremos.
 
 - [`slide-lens-report.schema.json`](/schemas/slide-lens-report.schema.json)
 - [`manual-quads.schema.json`](/schemas/manual-quads.schema.json)

@@ -4,9 +4,9 @@ Pon la hoja sobre un fondo de otro color, deja espacio alrededor y mueve la luz 
 
 ## Configura el original y la impresión
 
-1. Elige A4 o Carta según el original y marca la orientación. Esta proporción determina la anchura del texto corregido. El lote comparte una proporción. Separa A4 de Carta y las hojas verticales de las horizontales.
+1. Elige A4 o Carta según el original y marca la orientación. Esta proporción determina la anchura del texto corregido. Se aplica la misma proporción a todo el lote. Separa A4 de Carta y las hojas verticales de las horizontales.
 2. Pulsa **Enderezar** y lleva los puntos al borde del papel. Usa las líneas de una tabla para comprobar la alineación.
-3. Selecciona el papel de la impresora para el PDF y rellena los márgenes de blanco. Prueba una hoja antes de procesar la pila.
+3. Selecciona el papel de la impresora para el PDF y rellena los márgenes de blanco. Haz una prueba de impresión antes de procesar el resto de las hojas.
 
 ## Conserva los detalles importantes
 

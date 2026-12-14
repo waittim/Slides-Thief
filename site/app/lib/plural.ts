@@ -41,7 +41,9 @@ export function selectPluralCategory(
 
 /**
  * Creates a plural-aware message formatter backed by Intl.PluralRules.
- * When called with a number, selects the matching category and executes its handler.
+ * An explicit zero message takes precedence for a count of 0, even in locales
+ * such as French where Intl groups 0 and 1 together. category() still reports
+ * the underlying Intl category.
  * Provides backward compatibility by exposing .toString() so template literals or
  * legacy property reads return the fallback string smoothly.
  */
@@ -52,7 +54,7 @@ export function createPluralMessage<TArgs extends unknown[] = []>(
 ): PluralFormatter<TArgs> {
   const formatter = ((count: number = 1, ...args: TArgs): string => {
     const category = selectPluralCategory(locale, count);
-    const handler = forms[category] ?? forms.other;
+    const handler = count === 0 && forms.zero ? forms.zero : forms[category] ?? forms.other;
     return handler(count, ...args);
   }) as PluralFormatter<TArgs>;
 

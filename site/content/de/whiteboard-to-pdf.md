@@ -4,7 +4,7 @@
 
 ## Eine breite Tafel einpassen
 
-Eine Schreibfläche von 180 mal 90 cm hat ein Seitenverhältnis von 2:1. Tragen Sie als eigenen Quellwert 2 ein und übernehmen Sie das Quellformat für die Ausgabe.
+Eine Schreibfläche von 180 mal 90 cm hat ein Seitenverhältnis von 2:1. Wählen Sie unter **Vorlagenformat** die Option **Eigenes Seitenverhältnis** und geben Sie 2 ein. Wählen Sie für die PDF-Seite **Wie Vorlage (empfohlen)**.
 
 1. Klicken Sie auf **Begradigen**. Erfasst der Rahmen auch die Stiftablage, ziehen Sie die unteren Punkte an den Rand der Schreibfläche darüber.
 2. Behalten Sie für farbige Skizzen **Original** bei. Testen Sie **Klar** für graue Schrift und achten Sie besonders auf dünne Pfeile.

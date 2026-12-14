@@ -1,6 +1,6 @@
 ## Installation {#install}
 
-Installieren Sie Git und Python ab Version 3.9. Wählen Sie den Block für Ihr System. Wenn Sie das Repository bereits haben, öffnen Sie das Terminal im Projektverzeichnis und überspringen Sie die ersten beiden Zeilen.
+Installieren Sie Git und mindestens Python 3.9. Wählen Sie den Block für Ihr System. Wenn Sie das Repository bereits haben, öffnen Sie das Terminal im Projektverzeichnis und überspringen Sie die ersten beiden Zeilen.
 
 **macOS / Linux**
 
@@ -41,11 +41,11 @@ slides-thief INPUT_DIRECTORY \
 
 Verwenden Sie für jeden Lauf einen neuen Ausgabeordner. Prüfen Sie anschließend das PDF, mindestens ein Bild in `corrected_images/` und eine gültige Datei `slide_lens_report.json`.
 
-Es werden nur Dateien direkt im Eingabeordner gelesen. Die Sortierung nach Text ergibt `1.jpg`, `10.jpg`, `2.jpg`. Verwenden Sie `001.jpg`, `002.jpg`, `010.jpg`. Verarbeiten Sie jedes Seitenverhältnis der Vorlagen getrennt.
+Es werden nur Dateien direkt im Eingabeordner gelesen. Die Sortierung nach Text ergibt `1.jpg`, `10.jpg`, `2.jpg`. Verwenden Sie `001.jpg`, `002.jpg`, `010.jpg`. Verarbeiten Sie Vorlagen mit unterschiedlichen Seitenverhältnissen getrennt.
 
 ## Eingabeformate {#supported-input-formats}
 
-JPEG / JPG, PNG, TIFF sowie HEIC / HEIF. Die letzten beiden Formate benötigen `sips` unter macOS. Der Konvertierungscache berücksichtigt Pfad und Inhalt des Originals. Mehrere Ordner können sich ein Arbeitsverzeichnis teilen. Alte Einträge, die nur auf dem Dateinamen beruhen, werden ignoriert. Der Browser unterstützt WebP und kein TIFF. Siehe [Formatübersicht](/docs/faq/).
+JPEG / JPG, PNG, TIFF sowie HEIC / HEIF. Die letzten beiden Formate benötigen `sips` unter macOS. Der Konvertierungscache berücksichtigt Pfad und Inhalt des Originals. Mehrere Ordner können sich ein Arbeitsverzeichnis teilen. Alte Einträge, die nur auf dem Dateinamen beruhen, werden ignoriert. Die Webanwendung unterstützt WebP. TIFF-Dateien lassen sich nur mit der CLI verarbeiten. Siehe [Formatübersicht](/docs/faq/).
 
 ## Ausgabedateien {#outputs}
 
@@ -70,7 +70,7 @@ JPEG / JPG, PNG, TIFF sowie HEIC / HEIF. Die letzten beiden Formate benötigen `
 
 Die Folie behält ihre Proportionen. Papiervorlagen verwenden weiße Ränder. Die PDF-Breite in Punkten entspricht dem Wert von `--width`. Die Höhe ergibt sich aus dem Verhältnis oder aus `--height`. So erzeugt `--output-ratio A4-landscape --width 2200` eine 2200 Punkte breite Seite mit den Proportionen von A4 im Querformat.
 
-Der Browser akzeptiert 16:9, 4:3, 16:10, A4, Letter und eigene Quellformate. Er übernimmt das Originalformat, nutzt Pixelmaße oder die echten Maße von A4, A3 und Letter in beiden Ausrichtungen. Die A5-Vorlage gibt es nur in der CLI.
+Im Webeditor stehen als Vorlagenformat 16:9, 4:3, 16:10, A4, US Letter und eigene Seitenverhältnisse zur Wahl. Für die PDF-Seite können Sie das Vorlagenformat übernehmen, Pixelmaße angeben oder A4, A3 und US Letter in Originalgröße im Hoch- oder Querformat wählen. Die A5-Vorlage gibt es nur in der CLI.
 
 ## Optionen {#options}
 
@@ -79,8 +79,8 @@ Der Browser akzeptiert 16:9, 4:3, 16:10, A4, Letter und eigene Quellformate. Er 
 | `input` | — | Ordner mit Originalfotos |
 | `--output-dir` | `outputs/slide_lens_example` | Ausgabeordner |
 | `--work-dir` | `work/slide_lens_runtime` | Arbeitsordner für Zwischendateien |
-| `--source-ratio` | `16:9` | Quellformat für Erkennung und Entzerrung |
-| `--output-ratio` | `match-slide` | Seitenverhältnis des PDF |
+| `--source-ratio` | `16:9` | Seitenverhältnis der Vorlage für Erkennung und Entzerrung |
+| `--output-ratio` | `match-slide` | Seitenverhältnis der PDF-Seite |
 | `--ratio` | — | Veraltete Option für beide Verhältnisse |
 | `--width` | `2200` | Ausgabebreite in Pixeln |
 | `--height` | — | Optionale Höhe in Pixeln |
@@ -94,7 +94,7 @@ Der Browser akzeptiert 16:9, 4:3, 16:10, A4, Letter und eigene Quellformate. Er 
 
 ## Zweiter Lauf mit manuellen Korrekturen {#manual-correction-pass}
 
-Ändern Sie die Punkte in `manual_review.html`, exportieren Sie `manual_quads.json` und übergeben Sie die Datei mit `--manual`. Behalten Sie bei gleichen Namen die Endungen bei. Die Punkte müssen endlich sein und innerhalb der [zulässigen Grenzen](/docs/output-schema/#manual-corner-input) ein konvexes Viereck bilden. Oben links, oben rechts, unten rechts, unten links.
+Ändern Sie die Punkte in `manual_review.html`, exportieren Sie `manual_quads.json` und übergeben Sie die Datei mit `--manual`. Behalten Sie bei gleichen Namen die Endungen bei. Die Koordinaten müssen endliche Zahlen sein. Die vier Punkte müssen innerhalb der [zulässigen Grenzen](/docs/output-schema/#manual-corner-input) ein konvexes Viereck bilden. Geben Sie die Punkte in dieser Reihenfolge an. Beginnen Sie oben links und fahren Sie im Uhrzeigersinn fort, also oben rechts, unten rechts und unten links.
 
 ```bash
 slides-thief INPUT_DIRECTORY \

@@ -26,7 +26,7 @@ test("the consent bar keeps both choices visible and leaves the editor usable wi
   await toggle.press("Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(accept).toBeHidden();
-  await expect(toggle).toContainText("无 Cookie");
+  await expect(toggle).toContainText("不使用 Cookie");
   await toggle.press("Enter");
   await expect(reject).toBeVisible();
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
@@ -112,7 +112,7 @@ test("static articles and editor share the choice without leaking URLs or overri
   });
   await page.goto("/zh-cn/guides/?name=private.jpg#personal");
   const panel = page.locator(".readingAnalytics");
-  await expect(panel.locator("summary")).toContainText("无 Cookie");
+  await expect(panel.locator("summary")).toContainText("不使用 Cookie");
   await expect(panel.getByRole("button", { name: "接受" })).toBeVisible();
   await expect.poll(() => scripts).toBe(1);
   const before = await readCalls(page);

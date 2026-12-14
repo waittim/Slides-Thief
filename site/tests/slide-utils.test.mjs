@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const { isIOSUserAgent, triggerDownload, confidenceSummary } = await import(
+const { isIOSUserAgent, triggerDownload, confidenceSummary, formatBytes, formatDecimal } = await import(
   new URL("../app/lib/slide-utils.ts", import.meta.url).href
 );
 
@@ -109,6 +109,23 @@ test("triggerDownload handles iOS and non-iOS branches", () => {
     globalThis.window = originalWindow;
     globalThis.document = originalDocument;
   }
+});
+
+test("sizes, ratios and confidence scores follow the selected language", () => {
+  for (const locale of ["fr", "es", "de", "pt-BR"]) {
+    assert.equal(formatDecimal(16 / 9, 3, locale), "1,778");
+    assert.equal(formatBytes(1536, locale), locale === "fr" ? "1,5 ko" : "1,5 KB");
+  }
+  for (const locale of ["en", "ja", "ko", "zh-CN", "zh-TW"]) {
+    assert.equal(formatDecimal(16 / 9, 3, locale), "1.778");
+    assert.equal(formatBytes(1536, locale), "1.5 KB");
+  }
+  assert.equal(formatBytes(1048576, "fr"), "1,0 Mo");
+  assert.equal(confidenceSummary(
+    { status: "ready", confidence: 0.9 },
+    { locale: "de", confidence: "Zuverlässigkeit" },
+    { confidenceGood: "Gut" },
+  ).label, "0,90 (Gut)");
 });
 
 test("confidenceSummary formats score and status label correctly", () => {

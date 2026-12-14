@@ -7,14 +7,14 @@ export default {
   after: "Après",
   beforeAlt: "Diapositive photographiée de biais, entourée d’une bordure sombre",
   afterAlt: "La même diapositive au format 16:9 avec le texte et les graphiques à l’horizontale",
-  caption: "Résultat du réglage des quatre coins. Pour vous exercer, ouvrez l’image d’exemple dans l’éditeur.",
-  notice: "Accepter autorise les cookies de Google Analytics. Ils sont activés par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs ou si votre position est inconnue, Google ne reçoit que des signaux de visite sans cookies avant votre choix. Refuser arrête la mesure.",
+  caption: "Voici la diapositive après le réglage des quatre coins. Pour vous exercer, choisissez « Essayer avec un exemple » dans l’éditeur.",
+  notice: "Les cookies de Google Analytics sont activés par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs ou si votre position est inconnue, Google reçoit uniquement des données de visite sans cookies en attendant votre choix. Acceptez pour autoriser ces cookies ou refusez pour arrêter la mesure.",
   samplePdf: "Ouvrir le PDF d’exemple",
   examples: {
     "slide-photos-to-pdf/": [
       "Trois diapositives de biais avec des courbes verte, bleue et rouge",
       "Trois diapositives redressées dans l’ordre de 01 à 03",
-      "Ces diapositives simulées donnent un PDF de trois pages. Vérifiez que la 01 est en tête et que la courbe rouge de la 03 est entière.",
+      "Ces diapositives simulées donnent un PDF de trois pages. Vérifiez que la première diapositive porte le numéro 01 et que la courbe rouge de la diapositive 03 est entière.",
     ],
     "perspective-correction/": [
       "Trois coins visibles et un quatrième point sous la photo",
@@ -24,7 +24,7 @@ export default {
     "batch-slide-correction/": [
       "Trois contours numérotés avec un changement d’angle sur la dernière vue",
       "Trois graphiques redressés avec des axes horizontaux",
-      "Dans cet exemple, les diapositives 01 et 02 partagent les mêmes coins. Sur la 03, le bord supérieur penche de l’autre côté. Ajustez son contour séparément.",
+      "Dans cet exemple, les coins des diapositives 01 et 02 sont au même endroit. Sur la diapositive 03, le bord supérieur penche de l’autre côté. Ajustez son contour séparément.",
     ],
     "heic-to-pdf/": [
       "Photo HEIC prise de biais montrant les phases de la Lune",
@@ -56,7 +56,7 @@ export default {
       "Rectifiez une image en trapèze, situez un coin hors cadre et vérifiez les proportions pour éviter de déformer le texte.",
     ],
     "heic-to-pdf/": [
-      "Photos HEIC de cours sur iPhone en PDF",
+      "Convertir en PDF les photos HEIC prises avec un iPhone",
       "Importez les photos HEIC sur votre appareil, redressez les diapositives et repérez les bords coupés ou les schémas déformés dans le PDF.",
     ],
     "document-scanner/": [
@@ -68,7 +68,7 @@ export default {
       "Évitez les reflets, préservez les traits de couleur et réglez les proportions d’un tableau très large.",
     ],
     "batch-slide-correction/": [
-      "Redresser par lot des diapositives prises depuis la même place",
+      "Redresser un lot de photos de diapositives prises du même endroit",
       "Réutilisez les coins quand le cadrage reste stable et vérifiez les prises de vue décalées dans l’éditeur ou en ligne de commande.",
     ],
     "docs/": [

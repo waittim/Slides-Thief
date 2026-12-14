@@ -10,7 +10,7 @@ slides-thief photos --output-dir outputs/event-deck --source-ratio 16:9 --output
 
 `outputs/event-deck/event-deck.pdf` を開き、ファイル名順で 3 ページあることを確認します。`corrected_images/` には 2400 × 1350 の JPEG が 3 枚入ります。`corrected_contact_sheet.jpg` と `detection_contact_sheet.jpg` を見比べ、タイトルの欠けや輪郭のずれを探します。
 
-## 確認した座標でやり直す {#manual-correction-pass}
+## 調整した座標で再処理する {#manual-correction-pass}
 
 `manual_review_images/` と同じ階層にある `outputs/event-deck/manual_review.html` を開きます。角を調整して JSON を書き出し、ダウンロードした `manual_quads.json` を `outputs/event-deck/` に移します。元のファイル名は変えません。次のコマンドの実行後、2 つの `event-deck.pdf` を比較し、`slide_lens_report.json` で修正したページの `method` が `manual` になっているか確認します。[座標の形式](/docs/output-schema/#manual-corner-input)も参照してください。
 

@@ -19,7 +19,7 @@ test("renders fallback urgency review card with human-readable reason in details
   await expect(reviewCard.locator(".reviewCardIcon")).toHaveText("⚠");
   await expect(reviewCard.locator(".reviewCardTitle")).toHaveText("Manual corner adjustment required");
   await expect(reviewCard.locator(".reviewCardItem")).toHaveText(
-    "No slide boundary detected; fallback frame used. Please adjust corners manually.",
+    "No slide edges were detected. Drag the corners of the default frame into place.",
   );
 });
 
@@ -42,8 +42,8 @@ test("renders warning urgency review card with multiple human-readable reasons",
 
   const items = reviewCard.locator(".reviewCardItem");
   await expect(items).toHaveCount(2);
-  await expect(items.nth(0)).toHaveText("Low detection confidence; please verify corner positions.");
-  await expect(items.nth(1)).toHaveText("Weak edge contrast or continuity; please verify slide boundaries.");
+  await expect(items.nth(0)).toHaveText("The detected corners may be off. Check their positions.");
+  await expect(items.nth(1)).toHaveText("The edges are faint or broken. Check that the frame follows the slide.");
 });
 
 test("does not render review card when slide does not need review", async ({ mount }) => {

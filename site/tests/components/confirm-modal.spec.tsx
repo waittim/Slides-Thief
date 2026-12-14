@@ -9,7 +9,7 @@ test("renders destructive Clear All modal with danger button and descriptive lab
   await modal.waitFor();
 
   await expect(modal.locator("#confirm-dialog-title")).toHaveText("清空全部图片");
-  await expect(modal.locator("#confirm-dialog-desc")).toHaveText("确定要清空全部 5 张图片吗？");
+  await expect(modal.locator("#confirm-dialog-desc")).toHaveText("确定要移除这 5 张图片吗？");
 
   const confirmBtn = component.locator(".confirmModalConfirmBtn");
   const cancelBtn = component.locator(".confirmModalCancelBtn");
@@ -41,7 +41,7 @@ test("renders review confirmation modal with primary button and informative verb
 
   await expect(confirmBtn).toHaveText("仍然生成");
   await expect(confirmBtn).toHaveClass(/uiButton--primary/);
-  await expect(cancelBtn).toHaveText("先去复查");
+  await expect(cancelBtn).toHaveText("先复查");
   await expect(cancelBtn).toHaveClass(/uiButton--secondary/);
 });
 

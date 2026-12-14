@@ -14,6 +14,7 @@ import {
 } from "./i18n";
 import {
   confidenceSummary,
+  formatDecimal,
   buildAdjustedThumbnail,
   exportManualQuads as buildManualQuads,
   isIOSUserAgent,
@@ -1173,7 +1174,7 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
         [text.file, selectedSlide.name, selectedSlide.name],
         [text.status, slideStatusText(selectedSlide)],
         [text.dimensions, selectedSlide.width ? `${selectedSlide.width} × ${selectedSlide.height}` : "-"],
-        [text.ratio, `${resolvedSlideRatio(selectedSlide, settings).toFixed(3)} : 1`],
+        [text.ratio, `${formatDecimal(resolvedSlideRatio(selectedSlide, settings), 3, locale)} : 1`],
         [text.method, detectionMethodText(selectedSlide.method, locale)],
         [text.confidence, confidenceData.label, confidenceData.tooltip],
       ]

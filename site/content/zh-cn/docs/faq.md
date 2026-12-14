@@ -4,7 +4,7 @@
 
 ## 照片会上传吗？ {#are-photos-uploaded}
 
-不会。网页版在浏览器内处理原图。网站使用统计取决于地区和你的选择。[隐私说明（英文）](/privacy.html)列出了统计事件和关闭方法。
+不会。网页版在浏览器内处理原图。网站如何统计使用情况取决于您所在的地区和您的选择。[隐私说明（英文）](/privacy.html)列出了统计事件和关闭方法。
 
 ## 支持哪些图片格式？ {#which-formats-are-supported}
 
@@ -28,9 +28,9 @@
 
 ## 自动检测不准怎么办？ {#can-i-fix-an-incorrect-detection}
 
-拖动网页版的四个角点。使用 CLI 时，打开生成的 `manual_review.html`，导出 JSON 后通过 `--manual` [再次运行](/docs/examples/)。
+拖动网页版的四个角点。使用 CLI 时，打开生成的 `manual_review.html` 调整角点，导出 JSON 后通过 `--manual` [再次运行](/docs/examples/)。
 
-若有一角没拍到，先对齐其余三角，再点击缺失角坐标旁的星光按钮，沿相邻两边检查估算结果。可参考[四角校正示例](/perspective-correction/)。
+在网页版中，如果有一个角没拍到，先对齐另外三个角，再点击缺失角点坐标旁的 ✨ 按钮，沿相邻两边检查估算结果。可参考[四角校正示例](/perspective-correction/)。
 
 ## 手机处理时很慢怎么办？ {#why-does-my-phone-slow-down}
 

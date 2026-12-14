@@ -1,12 +1,12 @@
 ## Decide which photos share a camera position
 
-Compare the screen corners in the first, middle and last photo. Reuse corners only for frames where the screen is in the same position relative to the photo edges. Split the group whenever the presenter changes screens or you move, zoom or rotate the phone.
+Compare the screen corners in the first, middle and last photo. Reuse corner positions only if the screen lines up with the same points in each photo. Split the group whenever the presenter changes screens or you move, zoom or rotate the phone.
 
 ## Copy one good outline
 
 1. Run **Auto straighten**. Choose a frame with a bright slide and four clearly visible corners. Adjust it with the magnifier.
-2. Select the matching photos. Use **Apply corners** for the selection. Use the option for all following pages only if the camera stayed still for the rest of the session.
-3. Inspect every copied outline, especially the last one. Applying corners marks the page as manually adjusted and clears its review flag. A missing warning does not confirm alignment. Re-detect or move the corners on exceptions, then generate the PDF again.
+2. Select the matching photos. Open **Apply corners** and choose **Apply to selected slides**. Use the option for all following pages only if the camera stayed still for the rest of the session.
+3. Inspect every copied outline, especially the last one. Applying corners marks the page as manually adjusted and clears its review flag. A missing warning does not confirm alignment. If an outline is off, choose **Re-detect** or drag the corners into place. Then generate the PDF again.
 
 ## Repeat a job from the command line
 

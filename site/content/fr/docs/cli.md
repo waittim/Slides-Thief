@@ -70,7 +70,7 @@ JPEG / JPG, PNG, TIFF et HEIC / HEIF. Ces deux derniers nécessitent `sips` sous
 
 L’image conserve ses proportions. Les formats de papier prédéfinis ajoutent des marges blanches. La largeur du PDF en points reprend la valeur de `--width`. La hauteur est calculée selon le rapport ou fixée par `--height`. Ainsi, `--output-ratio A4-landscape --width 2200` produit une page de 2200 points de large aux proportions d’une feuille A4 en paysage.
 
-Le navigateur accepte les originaux 16:9, 4:3, 16:10, A4, Lettre ou personnalisés. La page peut suivre l’original, utiliser des dimensions en pixels ou les mesures réelles A4, A3 et Lettre dans les deux orientations. Le rapport A5 est réservé à la CLI.
+L’éditeur web accepte les formats 16:9, 4:3, 16:10, A4 et Lettre, ainsi que des proportions personnalisées. Pour le PDF, vous pouvez conserver les proportions de l’original, préciser les dimensions en pixels ou choisir le format réel A4, A3 ou Lettre en portrait ou en paysage. Le rapport A5 est réservé à la CLI.
 
 ## Options {#options}
 
@@ -81,7 +81,7 @@ Le navigateur accepte les originaux 16:9, 4:3, 16:10, A4, Lettre ou personnalis�
 | `--work-dir` | `work/slide_lens_runtime` | Répertoire de travail intermédiaire |
 | `--source-ratio` | `16:9` | Proportions de l’original pour la détection et la correction |
 | `--output-ratio` | `match-slide` | Proportions de la page PDF |
-| `--ratio` | — | Ancienne option obsolète qui fixe les deux rapports |
+| `--ratio` | — | Option obsolète qui fixe les deux rapports |
 | `--width` | `2200` | Largeur de sortie en pixels |
 | `--height` | — | Hauteur facultative en pixels |
 | `--pdf-name` | `flattened_slides.pdf` | Nom du PDF |
@@ -94,7 +94,7 @@ Le navigateur accepte les originaux 16:9, 4:3, 16:10, A4, Lettre ou personnalis�
 
 ## Deuxième passage après correction manuelle {#manual-correction-pass}
 
-Ajustez les points dans `manual_review.html`, exportez `manual_quads.json` et fournissez-le avec `--manual`. Gardez les extensions en cas d’homonymie. Les points doivent être finis et former un quadrilatère convexe dans les [limites admises](/docs/output-schema/#manual-corner-input). En haut à gauche, en haut à droite, en bas à droite puis en bas à gauche.
+Ajustez les points dans `manual_review.html`, exportez `manual_quads.json` et fournissez-le avec `--manual`. Si plusieurs fichiers ont le même nom, précisez leur extension. Les coordonnées doivent être des nombres finis. Les quatre points doivent former un quadrilatère convexe dans les [limites admises](/docs/output-schema/#manual-corner-input). Indiquez les coins dans cet ordre : en haut à gauche, en haut à droite, en bas à droite, puis en bas à gauche.
 
 ```bash
 slides-thief INPUT_DIRECTORY \

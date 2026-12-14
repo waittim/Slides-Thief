@@ -61,26 +61,26 @@ test("createPluralMessage generates natural pluralized sentences with backward c
 
 test("text.waiting produces grammatically correct singular and plural across all 9 languages", () => {
   const expectedSingular = {
-    "zh-CN": "1 张照片，等待校正",
-    "zh-TW": "1 張相片，等待校正",
-    en: "1 image, waiting to straighten",
+    "zh-CN": "1 张照片待校正",
+    "zh-TW": "1 張相片待校正",
+    en: "1 image to straighten",
     es: "1 imagen por enderezar",
     fr: "1 image à redresser",
     de: "1 Bild wartet",
-    ja: "1枚の写真、補正待ち",
-    ko: "1장의 사진, 보정 대기",
+    ja: "補正待ちの写真 1 枚",
+    ko: "사진 1장 보정 대기 중",
     "pt-BR": "1 imagem para corrigir",
   };
 
   const expectedPlural = {
-    "zh-CN": "2 张照片，等待校正",
-    "zh-TW": "2 張相片，等待校正",
-    en: "2 images, waiting to straighten",
+    "zh-CN": "2 张照片待校正",
+    "zh-TW": "2 張相片待校正",
+    en: "2 images to straighten",
     es: "2 imágenes por enderezar",
     fr: "2 images à redresser",
     de: "2 Bilder warten",
-    ja: "2枚の写真、補正待ち",
-    ko: "2장의 사진, 보정 대기",
+    ja: "補正待ちの写真 2 枚",
+    ko: "사진 2장 보정 대기 중",
     "pt-BR": "2 imagens para corrigir",
   };
 
@@ -134,42 +134,58 @@ test("text.waiting produces grammatically correct singular and plural across all
 test("text.waiting English singular avoids '1 images' bug", () => {
   const textEn = copy.en;
   const single = textEn.waiting(1);
-  assert.equal(single, "1 image, waiting to straighten");
+  assert.equal(single, "1 image to straighten");
   assert.ok(!single.includes("1 images"), "Must not output '1 images'");
 
   const plural = textEn.waiting(3);
-  assert.equal(plural, "3 images, waiting to straighten");
+  assert.equal(plural, "3 images to straighten");
 });
 
 test("clearAllConfirm distinguishes singular and plural properly", () => {
   // English
-  assert.equal(copy.en.clearAllConfirm(1), "Are you sure you want to clear 1 image?");
-  assert.equal(copy.en.clearAllConfirm(2), "Are you sure you want to clear all 2 images?");
+  assert.equal(copy.en.clearAllConfirm(1), "Remove 1 image from the list?");
+  assert.equal(copy.en.clearAllConfirm(2), "Remove 2 images from the list?");
 
   // Spanish
   assert.equal(copy.es.clearAllConfirm(1), "¿Seguro que quieres borrar 1 imagen?");
   assert.equal(copy.es.clearAllConfirm(2), "¿Seguro que quieres borrar las 2 imágenes?");
 
   // French
-  assert.equal(copy.fr.clearAllConfirm(1), "Voulez-vous vraiment effacer 1 image ?");
-  assert.equal(copy.fr.clearAllConfirm(2), "Voulez-vous vraiment effacer les 2 images ?");
+  assert.equal(copy.fr.clearAllConfirm(1), "Voulez-vous retirer 1 image de la liste ?");
+  assert.equal(copy.fr.clearAllConfirm(2), "Voulez-vous retirer les 2 images de la liste ?");
 
   // German
-  assert.equal(copy.de.clearAllConfirm(1), "Möchten Sie wirklich 1 Bild löschen?");
-  assert.equal(copy.de.clearAllConfirm(2), "Möchten Sie wirklich alle 2 Bilder löschen?");
+  assert.equal(copy.de.clearAllConfirm(1), "Möchten Sie 1 Bild aus der Liste entfernen?");
+  assert.equal(copy.de.clearAllConfirm(2), "Möchten Sie 2 Bilder aus der Liste entfernen?");
 
   // Portuguese
-  assert.equal(copy["pt-BR"].clearAllConfirm(1), "Tem certeza de que deseja limpar 1 imagem?");
-  assert.equal(copy["pt-BR"].clearAllConfirm(2), "Tem certeza de que deseja limpar todas as 2 imagens?");
+  assert.equal(copy["pt-BR"].clearAllConfirm(1), "Tem certeza de que deseja remover 1 imagem?");
+  assert.equal(copy["pt-BR"].clearAllConfirm(2), "Tem certeza de que deseja remover as 2 imagens?");
 
   // East Asian locales
-  assert.equal(copy["zh-CN"].clearAllConfirm(1), "确定要清空全部 1 张图片吗？");
-  assert.equal(copy["zh-TW"].clearAllConfirm(1), "確定要清空全部 1 張圖片嗎？");
-  assert.equal(copy.ja.clearAllConfirm(1), "全 1 枚の画像を消去してもよろしいですか？");
-  assert.equal(copy.ko.clearAllConfirm(1), "전체 1개의 이미지를 지우시겠습니까?");
+  assert.equal(copy["zh-CN"].clearAllConfirm(1), "确定要移除这 1 张图片吗？");
+  assert.equal(copy["zh-TW"].clearAllConfirm(1), "確定要移除這 1 張圖片嗎？");
+  assert.equal(copy.ja.clearAllConfirm(1), "画像 1 枚を一覧から削除しますか？");
+  assert.equal(copy.ko.clearAllConfirm(1), "목록에서 이미지 1장을 삭제하시겠습니까?");
 });
 
-test("Portuguese manualImportSuccess fixes plural typo 'imagemns' -> 'imagens'", () => {
+test("the last slide never offers to apply corners to a nonexistent next slide", () => {
+  for (const [locale, text] of Object.entries(copy)) {
+    const describe = text.applyToFollowingDesc;
+    assert.ok(describe(0).trim(), locale);
+    assert.notEqual(describe(0), describe(1), locale);
+    assert.ok(describe(2).includes("2"), locale);
+  }
+  // Both languages put zero and one in the same Intl category.
+  assert.equal(copy.fr.applyToFollowingDesc(0), "C’est la dernière diapositive");
+  assert.equal(copy["pt-BR"].applyToFollowingDesc(0), "Este é o último slide");
+  assert.equal(copy.fr.applyToSelectedDesc(1), "Copier les coins sur la diapositive sélectionnée");
+  assert.equal(copy.en.applyToAllDesc(1), "Apply corners to the other slide");
+});
+
+test("corner imports use the correct Spanish and Brazilian Portuguese plurals", () => {
+  assert.equal(copy.es.manualImportSuccess(1), "Coordenadas importadas para 1 imagen");
+  assert.equal(copy.es.manualImportSuccess(2), "Coordenadas importadas para 2 imágenes");
   const ptText = copy["pt-BR"];
   assert.equal(ptText.manualImportSuccess(1), "Cantos importados para 1 imagem");
   assert.equal(ptText.manualImportSuccess(2), "Cantos importados para 2 imagens");
@@ -210,10 +226,10 @@ test("reviewUiCopy.reviewSummary and reviewConfirmation work across all locales"
   // Check specific singular and format forms
   assert.equal(reviewUiCopy["zh-CN"].reviewConfirmation(1, "jpg"), "有 1 张照片建议复查。仍要生成 JPG 吗？");
   assert.equal(reviewUiCopy["zh-CN"].reviewConfirmation(1, "pdf"), "有 1 张照片建议复查。仍要生成 PDF 吗？");
-  assert.equal(reviewUiCopy.en.reviewConfirmation(1, "jpg"), "1 photo may need review. Generate the JPG anyway?");
-  assert.equal(reviewUiCopy.en.reviewConfirmation(2, "jpg"), "2 photos may need review. Generate the JPG anyway?");
-  assert.equal(reviewUiCopy.en.reviewConfirmation(1, "pdf"), "1 photo may need review. Generate the PDF anyway?");
-  assert.equal(reviewUiCopy.en.reviewConfirmation(2, "pdf"), "2 photos may need review. Generate the PDF anyway?");
+  assert.equal(reviewUiCopy.en.reviewConfirmation(1, "jpg"), "1 photo may need review. Export as JPG anyway?");
+  assert.equal(reviewUiCopy.en.reviewConfirmation(2, "jpg"), "2 photos may need review. Export as JPG anyway?");
+  assert.equal(reviewUiCopy.en.reviewConfirmation(1, "pdf"), "1 photo may need review. Export as PDF anyway?");
+  assert.equal(reviewUiCopy.en.reviewConfirmation(2, "pdf"), "2 photos may need review. Export as PDF anyway?");
   assert.equal(reviewUiCopy.en.reviewSummary(1), "1 photo may need review");
   assert.equal(reviewUiCopy.en.reviewSummary(2), "2 photos may need review");
   assert.equal(reviewUiCopy.es.reviewSummary(1), "1 foto puede necesitar revisión");

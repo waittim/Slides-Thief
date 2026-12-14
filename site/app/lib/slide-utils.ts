@@ -1,5 +1,5 @@
 import type { Quad } from "../detection/types.ts";
-import type { LocaleCopy, ReviewUiCopy } from "../i18n.ts";
+import type { LocaleCopy, LocaleValue, ReviewUiCopy } from "../i18n.ts";
 import { outputPageRatioValue, sourceFormatRatioValue } from "../ratio.ts";
 import {
   loadImage,
@@ -115,14 +115,22 @@ export async function normalizeImageFile(file: File) {
   });
 }
 
-export function formatBytes(size: number) {
-  if (size < 1024) return `${size} B`;
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / 1024 / 1024).toFixed(1)} MB`;
+export function formatDecimal(value: number, digits: number, locale: LocaleValue = "en") {
+  return value.toLocaleString(locale, {
+    useGrouping: false,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
-export function confidenceText(value: number) {
-  return value ? value.toFixed(2) : "-";
+export function formatBytes(size: number, locale: LocaleValue = "en") {
+  const units = locale === "fr" ? ["o", "ko", "Mo"] : ["B", "KB", "MB"];
+  const index = size < 1024 ? 0 : size < 1024 * 1024 ? 1 : 2;
+  return `${formatDecimal(size / 1024 ** index, index === 0 ? 0 : 1, locale)} ${units[index]}`;
+}
+
+export function confidenceText(value: number, locale: LocaleValue = "en") {
+  return value ? formatDecimal(value, 2, locale) : "-";
 }
 
 export function confidenceSummary(
@@ -133,7 +141,7 @@ export function confidenceSummary(
   if (slide.status !== "ready" && !slide.confidence) {
     return { label: "-", tooltip: undefined };
   }
-  const score = slide.confidence ? slide.confidence.toFixed(2) : "0.00";
+  const score = formatDecimal(slide.confidence ?? 0, 2, text.locale);
   const tooltip = `${text.confidence}: ${score}`;
   const status = slide.needsReview ? reviewText.reviewSuggested : reviewText.confidenceGood;
   return {

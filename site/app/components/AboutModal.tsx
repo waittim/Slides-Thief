@@ -143,6 +143,8 @@ export function AboutModal({
   privacyNoticeLabel,
   privacyContactLabel,
   backToAboutLabel,
+  openExternalLabel,
+  privacyNoticeUpdatedLabel,
   setTelemetryEnabled,
   expandTelemetryOnOpen = false,
   telemetryDisclosureButtonRef,
@@ -168,17 +170,20 @@ export function AboutModal({
     <ModalShell
       isOpen={isInfoOpen}
       onClose={handleClose}
-      title={isPrivacyView ? "Privacy notice" : text.infoTitle}
+      title={isPrivacyView ? (privacyNoticeLabel ?? analyticsConsentCopy[text.locale].privacyNotice) : text.infoTitle}
       appVersion={isPrivacyView ? undefined : appVersion}
       modalRef={infoModalRef}
       closeButtonRef={closeInfoButtonRef}
       closeLabel={text.close}
       className={isPrivacyView ? "modalCard--privacy" : undefined}
       onBack={isPrivacyView ? () => setActiveView("about") : undefined}
-      backLabel={backToAboutLabel ?? "Back to About"}
+      backLabel={backToAboutLabel ?? analyticsConsentCopy[text.locale].backToAbout}
     >
       {isPrivacyView ? (
         <PrivacyNoticeContent
+          locale={text.locale}
+          openExternalLabel={openExternalLabel}
+          privacyNoticeUpdatedLabel={privacyNoticeUpdatedLabel}
           standaloneUrl={localUrl("privacy.html")}
           googlePolicyUrl="https://policies.google.com/privacy"
           supportEmail="support@slidesthief.com"
@@ -190,11 +195,11 @@ export function AboutModal({
             <h4>{text.shortcutsTitle}</h4>
             <div className="shortcutGrid">
               <div className="shortcutItem">
-                <ShortcutChord keys={["J"]} />
+                <ShortcutChord keys={["K"]} />
                 <span className="shortcutSep" aria-hidden="true">
                   /
                 </span>
-                <ShortcutChord keys={["K"]} />
+                <ShortcutChord keys={["J"]} />
                 <span>{text.shortcutNav}</span>
               </div>
               <div className="shortcutItem">

@@ -1,4 +1,4 @@
-## Keep pale strokes out of the glare
+## Keep glare away from faint writing
 
 Stand where the reflection of the ceiling lights falls on an empty part of the board. A small change in camera position can preserve more marker detail than a contrast filter. Take a new photo after each important change, especially before anyone erases a section.
 

@@ -10,36 +10,36 @@ test("renders the 3-step workflow diagram, action buttons, and photography tips"
 
   // 3-Step workflow
   const workflow = component.locator(".emptyWorkflow");
-  await expect(workflow.getByText("1. Angled Photo")).toBeVisible();
-  await expect(workflow.getByText("Snap slides or whiteboards from any seat in lectures or meetings")).toBeVisible();
+  await expect(workflow.getByText("1. Take a photo")).toBeVisible();
+  await expect(workflow.getByText("Photograph slides or whiteboards from your seat. Try to include all four corners.")).toBeVisible();
 
-  await expect(workflow.getByText("2. Detect Corners")).toBeVisible();
-  await expect(workflow.getByText("Auto-detects slide boundary with precision loupe handles")).toBeVisible();
+  await expect(workflow.getByText("2. Check the corners")).toBeVisible();
+  await expect(workflow.getByText("Select Auto straighten to detect the edges, then use the magnifier to fine-tune each corner.")).toBeVisible();
 
-  await expect(workflow.getByText("3. Clean PDF")).toBeVisible();
-  await expect(workflow.getByText("Corrects perspective, optimizes contrast, and exports sharp PDFs")).toBeVisible();
+  await expect(workflow.getByText("3. Create a PDF")).toBeVisible();
+  await expect(workflow.getByText("Check the page order, adjust the contrast if needed, and combine your photos into one PDF.")).toBeVisible();
 
   // Action buttons
-  const uploadBtn = component.getByRole("button", { name: /Click or drop images/i });
-  const sampleBtn = component.getByRole("button", { name: "Try Sample Image" });
+  const uploadBtn = component.getByRole("button", { name: /Choose or drop photos/i });
+  const sampleBtn = component.getByRole("button", { name: "Try a sample photo" });
   await expect(uploadBtn).toBeVisible();
   await expect(sampleBtn).toBeVisible();
 
   // Photography tips
-  const tips = component.getByText("Photography Tips for Best Results");
+  const tips = component.getByText("Tips for taking clear photos");
   await expect(tips).toBeVisible();
   await expect(component.getByText("Keep all 4 corners visible")).toBeHidden();
   await tips.click();
   await expect(component.getByText("Keep all 4 corners visible")).toBeVisible();
-  await expect(component.getByText("Avoid glare and occlusions")).toBeVisible();
-  await expect(component.getByText("Ensure clear edge contrast")).toBeVisible();
+  await expect(component.getByText("Avoid glare and obstructions")).toBeVisible();
+  await expect(component.getByText("Make the edges stand out")).toBeVisible();
 });
 
 test("clicking upload and try sample image buttons dispatches actions", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="en" />);
 
-  const uploadBtn = component.getByRole("button", { name: /Click or drop images/i });
-  const sampleBtn = component.getByRole("button", { name: "Try Sample Image" });
+  const uploadBtn = component.getByRole("button", { name: /Choose or drop photos/i });
+  const sampleBtn = component.getByRole("button", { name: "Try a sample photo" });
 
   await expect(component.getByTestId("upload-status")).toHaveText("not-uploaded");
   await uploadBtn.click();
@@ -53,8 +53,8 @@ test("clicking upload and try sample image buttons dispatches actions", async ({
 test("disables action buttons when busy is true", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="en" initialBusy={true} />);
 
-  const uploadBtn = component.getByRole("button", { name: /Click or drop images/i });
-  const sampleBtn = component.getByRole("button", { name: "Try Sample Image" });
+  const uploadBtn = component.getByRole("button", { name: /Choose or drop photos/i });
+  const sampleBtn = component.getByRole("button", { name: "Try a sample photo" });
 
   await expect(uploadBtn).toBeDisabled();
   await expect(sampleBtn).toBeDisabled();
@@ -65,21 +65,21 @@ test("renders localized copy correctly in Simplified Chinese", async ({ mount })
 
   await expect(component.getByText("把拍歪的 PPT 照片拉正，合并成 PDF")).toBeVisible();
   await expect(component.getByText(/100% 本地处理/i)).toBeVisible();
-  await expect(component.getByText("1. 偏角抓拍")).toBeVisible();
-  await expect(component.getByText("2. 智能贴边")).toBeVisible();
-  await expect(component.getByText("3. 展平生成")).toBeVisible();
+  await expect(component.getByText("1. 拍摄照片")).toBeVisible();
+  await expect(component.getByText("2. 校正四角")).toBeVisible();
+  await expect(component.getByText("3. 生成 PDF")).toBeVisible();
   await expect(component.getByRole("button", { name: "尝试示例图片" })).toBeVisible();
-  await expect(component.getByText("拍摄小贴士 · 获得最佳校正效果")).toBeVisible();
+  await expect(component.getByText("怎样拍更容易校正")).toBeVisible();
 });
 
 test("renders localized copy correctly in Japanese", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="ja" />);
 
   await expect(component.getByText("斜めに撮ったスライドを補正して PDF にまとめる")).toBeVisible();
-  await expect(component.getByText(/100% ローカル処理/i)).toBeVisible();
-  await expect(component.getByText("1. どこからでも撮影")).toBeVisible();
-  await expect(component.getByText("2. スマート境界検出")).toBeVisible();
-  await expect(component.getByText("3. まっすぐPDF化")).toBeVisible();
+  await expect(component.getByText("ブラウザー内で処理 · 写真の送信なし", { exact: true })).toBeVisible();
+  await expect(component.getByText("1. 写真を撮る")).toBeVisible();
+  await expect(component.getByText("2. 四隅を合わせる")).toBeVisible();
+  await expect(component.getByText("3. PDF にまとめる")).toBeVisible();
   await expect(component.getByRole("button", { name: "サンプル画像を試す" })).toBeVisible();
   await expect(component.getByText("きれいに補正するための撮影のコツ")).toBeVisible();
 });
@@ -88,9 +88,9 @@ test("hides 3-step workflow on mobile to save screen space", async ({ mount, pag
   await page.setViewportSize({ width: 390, height: 844 });
   const component = await mount(<CanvasEmptyStateHarness initialLocale="zh-CN" isMobile={true} />);
 
-  await expect(component.getByText("1. 偏角抓拍")).toBeHidden();
-  await expect(component.getByText("2. 智能贴边")).toBeHidden();
-  await expect(component.getByText("3. 展平生成")).toBeHidden();
+  await expect(component.getByText("1. 拍摄照片")).toBeHidden();
+  await expect(component.getByText("2. 校正四角")).toBeHidden();
+  await expect(component.getByText("3. 生成 PDF")).toBeHidden();
   await expect(component.locator(".emptyWorkflow")).toBeHidden();
 });
 

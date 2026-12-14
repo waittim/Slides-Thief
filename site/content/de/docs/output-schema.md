@@ -8,7 +8,7 @@
 
 ## Manuelle Eingabe der Eckpunkte {#manual-corner-input}
 
-`--manual` erwartet ein JSON-Objekt mit Dateinamen mit oder ohne Endung als Schlüssel. Jeder Wert enthält vier `[x, y]`-Paare in Pixeln des Originals. Oben links, oben rechts, unten rechts, unten links.
+`--manual` erwartet ein JSON-Objekt mit Dateinamen mit oder ohne Endung als Schlüssel. Jeder Wert enthält vier `[x, y]`-Paare in Pixeln des Originals. Geben Sie die Punkte in dieser Reihenfolge an. Beginnen Sie oben links und fahren Sie im Uhrzeigersinn fort, also oben rechts, unten rechts und unten links.
 
 Speichern Sie für ein 1000 × 600 Pixel großes Original `001.jpg` folgendes Beispiel als `manual_quads.json`. Vom Ursprung links oben wächst X nach rechts und Y nach unten. Messen Sie die Ecken Ihrer eigenen Bilder und [starten Sie den zweiten Durchlauf](/docs/examples/#manual-correction-pass) mit dieser Datei.
 
@@ -20,7 +20,7 @@ Speichern Sie für ein 1000 × 600 Pixel großes Original `001.jpg` folgendes Be
 
 Browser und CLI prüfen zuerst den vollständigen Namen, dann einen eindeutigen Namen ohne Endung und zuletzt einen eindeutigen JPEG-Namen aus alten HEIC- oder HEIF-Exporten. Geben Sie bei `IMG_001.HEIC` und `IMG_001.jpg` beide Namen vollständig an. `IMG_001` ist mehrdeutig, `IMG_001.jpg` wählt das JPEG. Zwei Schlüssel dürfen sich nicht auf dasselbe Bild beziehen.
 
-Die Koordinaten müssen endlich sein und ein konvexes Viereck bilden. Der erlaubte Überstand beträgt je Seite 30 % der entsprechenden Breite oder Höhe, auf ganze Pixel gerundet, bei halben Pixeln aufwärts. Bei 1000 × 600 reicht X von −300 bis 1300 und Y von −180 bis 780 einschließlich der Grenzwerte.
+Verwenden Sie endliche Koordinaten. Die vier Punkte müssen ein konvexes Viereck bilden. Der erlaubte Überstand beträgt je Seite 30 % der entsprechenden Breite oder Höhe, auf ganze Pixel gerundet, bei halben Pixeln aufwärts. Bei 1000 × 600 reicht X von −300 bis 1300 und Y von −180 bis 780 einschließlich der Grenzwerte.
 
 - [`slide-lens-report.schema.json`](/schemas/slide-lens-report.schema.json)
 - [`manual-quads.schema.json`](/schemas/manual-quads.schema.json)

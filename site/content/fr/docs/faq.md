@@ -20,17 +20,17 @@ Le navigateur convertit les photos HEIC et HEIF localement. La [ligne de command
 
 ## Pourquoi le texte paraît-il étiré ? {#why-does-the-text-look-stretched}
 
-Si un cercle devient ovale, vérifiez les proportions de la diapositive projetée. Essayez 16:9, 4:3 ou 16:10 sans déplacer les coins. Le papier du PDF ne modifie que la mise en page.
+Si un cercle devient ovale, vérifiez les proportions de la diapositive projetée. Essayez 16:9, 4:3 ou 16:10 sans déplacer les coins. Le format de papier du PDF ne change que la mise en page.
 
 ## Peut-on mélanger photos en portrait et en paysage ? {#can-i-mix-portrait-and-landscape-photos}
 
-L’orientation du téléphone peut varier si les originaux ont les mêmes proportions. Le rapport source vaut pour tout le lot. Exportez séparément les diapositives larges et les feuilles verticales. Au besoin, réunissez les PDF avec un outil local.
+L’orientation du téléphone peut varier si les originaux ont les mêmes proportions. Les mêmes proportions s’appliquent à tout le lot. Exportez séparément les diapositives larges et les feuilles verticales. Au besoin, réunissez les PDF avec un outil local.
 
 ## Comment rectifier une mauvaise détection ? {#can-i-fix-an-incorrect-detection}
 
-Déplacez les quatre points dans le navigateur. Avec la CLI, ouvrez `manual_review.html`, exportez le JSON et [relancez la commande](/docs/examples/) avec `--manual`.
+Déplacez les quatre points dans le navigateur. Avec la CLI, ouvrez `manual_review.html`, ajustez les coins, exportez le fichier JSON et [relancez la commande](/docs/examples/) avec `--manual`.
 
-S’il manque un coin, placez les trois autres et cliquez sur les étincelles à côté des coordonnées du coin manquant. Vérifiez les deux bords adjacents dans [l’exemple à quatre coins](/perspective-correction/).
+Dans l’éditeur web, si un coin manque, placez les trois autres et cliquez sur le bouton ✨ à côté des coordonnées du coin manquant. Vérifiez les deux bords adjacents dans [l’exemple à quatre coins](/perspective-correction/).
 
 ## Pourquoi mon téléphone ralentit-il ? {#why-does-my-phone-slow-down}
 
@@ -42,11 +42,11 @@ Le PDF contient des images. Pour sélectionner du texte, lancez une reconnaissan
 
 ## Puis-je reprendre après avoir fermé l’onglet ? {#can-i-resume-after-closing-the-tab}
 
-Le rechargement ne restaure ni les photos ni les retouches. Téléchargez d’abord le PDF. Exportez les coins en JSON, conservez les originaux et leurs noms, puis importez les photos avant le JSON à la reprise. Notez à part l’ordre et les proportions.
+Le rechargement ne restaure ni les photos ni les retouches. Téléchargez d’abord le PDF. Exportez les coordonnées des coins au format JSON, conservez les originaux et leurs noms, puis importez les photos avant le JSON à la reprise. Notez à part l’ordre et les proportions.
 
 ## Quels formats de page puis-je choisir ? {#which-output-ratios-are-available}
 
-Dans le navigateur, conservez les proportions de l’original, y compris 16:10 et les valeurs personnalisées, choisissez les dimensions réelles A4, A3 ou Lettre dans les deux orientations ou indiquez des pixels. Le remplissage automatique reprend une couleur de la diapositive ou utilise le blanc à défaut. La CLI accepte aussi A5 et les valeurs numériques. Les noms de papier y fixent uniquement les proportions.
+Dans le navigateur, conservez les proportions de l’original, y compris 16:10 et les valeurs personnalisées, choisissez les dimensions réelles A4, A3 ou Lettre dans les deux orientations ou précisez les dimensions en pixels. Le remplissage automatique reprend une couleur de la diapositive ou utilise le blanc à défaut. La CLI accepte aussi le format A5 et les valeurs numériques. Les formats de papier y définissent uniquement les proportions.
 
 ## Dans quel ordre indiquer les coins ? {#what-is-the-corner-order}
 
@@ -61,4 +61,4 @@ Chinois simplifié et traditionnel, anglais, espagnol, français, allemand, japo
 - `original` — Conserve l’image redressée sans traitement supplémentaire
 - `clean` — Améliore légèrement la netteté et le contraste
 - `high-contrast` — Renforce le contraste des photos peu éclairées
-- `bw` — Crée une copie en noir et blanc. Équilibre la luminosité locale et atténue les ombres en préservant les traits foncés. L’alias `--grayscale` est obsolète. Les quatre modes sont aussi proposés dans les réglages du navigateur.
+- `bw` — Crée une copie en noir et blanc. Équilibre la luminosité locale et atténue les ombres en préservant les traits foncés. L’alias `--grayscale` est obsolète. Les quatre modes sont aussi proposés dans les réglages de l’éditeur web.

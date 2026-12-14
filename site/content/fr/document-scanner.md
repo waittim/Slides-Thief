@@ -4,7 +4,7 @@ Posez la feuille sur un fond contrasté, laissez une marge tout autour et dépla
 
 ## Réglez le papier et le PDF séparément
 
-1. Choisissez A4 ou Lettre selon la feuille, en portrait ou en paysage. Ces proportions déterminent la largeur du texte redressé. Tout le lot partage les mêmes proportions. Séparez A4 et Letter, puis les originaux en portrait et en paysage.
+1. Choisissez A4 ou Lettre selon la feuille, en portrait ou en paysage. Ces proportions déterminent la largeur du texte redressé. Tout le lot partage les mêmes proportions. Traitez séparément les feuilles A4 et les feuilles au format Lettre. Faites de même pour les pages en portrait et en paysage.
 2. Cliquez sur **Redresser** et ajustez les points au bord du papier. Vérifiez l’alignement sur les lignes d’un tableau.
 3. Choisissez le papier de l’imprimante pour le PDF et des marges blanches. Faites un essai sur une feuille avant de traiter toute la pile.
 

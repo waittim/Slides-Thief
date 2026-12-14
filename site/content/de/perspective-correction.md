@@ -12,4 +12,4 @@ Neigen sich beide Seiten in dieselbe Richtung und bleiben parallel, hilft oft ei
 
 Setzen Sie die drei sichtbaren Ecken. Klicken Sie im Detailbereich auf ✨ neben den Koordinaten der fehlenden Ecke. Verlängern Sie die beiden angrenzenden Kanten gedanklich, um die Position zu prüfen. Pro Seite sind bis zu 30 % der Bildbreite oder -höhe zusätzlich zulässig. Fehlender Text lässt sich nicht wiederherstellen.
 
-Sind die Ränder gerade, aber Kreise oval, prüfen Sie das Quellformat. Das PDF-Format verändert die Ränder. Siehe auch [Papierdokumente scannen](/document-scanner/).
+Sind die Ränder gerade, aber Kreise oval, prüfen Sie das Seitenverhältnis der Vorlage. Das PDF-Format verändert die Ränder. Siehe auch [Papierdokumente scannen](/document-scanner/).

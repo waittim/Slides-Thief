@@ -10,6 +10,6 @@ Si ambos lados se inclinan en la misma dirección y siguen paralelos, prueba a g
 
 ## Si falta una esquina
 
-Coloca las tres esquinas visibles. Pulsa ✨ junto a las coordenadas de la que falta en el panel de detalles. Prolonga los dos bordes contiguos para afinar la posición. Puedes salir hasta un 30 % del ancho o del alto por cada lado. El texto fuera de la foto no se puede recuperar.
+Coloca las tres esquinas visibles. Pulsa ✨ junto a las coordenadas de la que falta en el panel de detalles. Prolonga los dos bordes contiguos para afinar la posición. Los puntos pueden sobresalir hasta un 30 % del ancho de la foto a cada lado y un 30 % de la altura por arriba y por abajo. El texto fuera de la foto no se puede recuperar.
 
 Si los círculos siguen ovalados, revisa la proporción del original. El tamaño del PDF solo cambia la distribución y los márgenes. Consulta también [cómo escanear documentos](/document-scanner/).

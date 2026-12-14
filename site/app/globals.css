@@ -764,6 +764,7 @@ a:hover {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
+  width: max-content;
   min-width: 250px;
   display: grid;
   gap: var(--space-3);
@@ -806,6 +807,10 @@ a:hover {
   gap: var(--space-3);
   height: auto;
   font-size: var(--font-size-md);
+}
+
+.morePanel label:has(> select) {
+  grid-template-columns: var(--settings-label-width) max-content;
 }
 
 .morePanel select,
@@ -2215,6 +2220,15 @@ button.clearAction:disabled {
 }
 
 @media (min-width: 1041px) and (max-width: 1500px) {
+  .topbar {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .settingsMenuBody > .ratioSetting select,
+  .settingsMenuBody > .enhancementSetting select {
+    field-sizing: content;
+  }
+
   .reviewBar {
     flex-wrap: wrap;
   }
@@ -3049,6 +3063,7 @@ canvas {
 
   .workspace {
     flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
     min-height: var(--component-inspector-width);
     height: auto;
     width: 100%;
@@ -3287,6 +3302,24 @@ canvas {
     min-width: 0;
   }
 
+  .settingsMenuLanguage select {
+    max-width: 100%;
+  }
+
+  .settingsMenuBody label > span {
+    white-space: normal;
+  }
+
+  .moreSettings {
+    min-width: 0;
+  }
+
+  /* Give translated page formats the full row at the mobile control font size. */
+  .morePanel label:has(> select) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
   .moreSettings > summary {
     display: none;
   }
@@ -3367,11 +3400,12 @@ canvas {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     overflow: hidden;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .reviewBar .reviewPageIndicator {
     flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .reviewBar .reviewFileName {

@@ -27,7 +27,7 @@ test("persists explicit user locale choice across reload without being overwritt
   // Explicitly select Simplified Chinese
   await langSelect.selectOption("zh-CN");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.getByRole("button", { name: "点击或拖拽上传", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "点击选择或拖入照片", exact: true })).toBeVisible();
 
   // Reload page
   await page.reload();
@@ -35,7 +35,7 @@ test("persists explicit user locale choice across reload without being overwritt
   // Language should remain zh-CN after reload
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page.locator("label.languageSetting select:visible").first()).toHaveValue("zh-CN");
-  await expect(page.getByRole("button", { name: "点击或拖拽上传", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "点击选择或拖入照片", exact: true })).toBeVisible();
 });
 
 test("persists export settings, enhancement mode, and target filename across reload", async ({ page }) => {
@@ -149,7 +149,7 @@ test("cookieless visitors can review the policy, reject analytics and re-enable 
   await page.reload();
   await expect(banner).toBeVisible();
   await expect.poll(() => tagRequests).toBe(2);
-  await expect(banner.getByText(/cookieless|无 Cookie/i)).toBeVisible();
+  await expect(banner.getByText(/without cookies|不含 Cookie/i)).toBeVisible();
   await banner.getByRole("button", { name: /View details|查看详情/i }).click();
   await expect(page.getByRole("button", { name: /Usage analytics|使用统计/i })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("link", { name: /Google Privacy Policy|Google 隐私政策/i })).toBeVisible();

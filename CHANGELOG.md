@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-15
+
 ### Added
 
 - Six guides now show their own before-and-after examples, including downloadable slide and HEIC sample PDFs. The FAQ, CLI setup, worked examples and JSON reference cover common mistakes in all nine languages.
@@ -22,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The editor and guides use the same button names in all nine languages. The editor shows the correct previous and next slide shortcuts, formats decimals for the selected language and explains when there are no following slides.
+- Long translated labels fit the mobile toolbar and settings menu. The language selector identifies Brazilian Portuguese, and paper sizes use local names.
 - The guides explain how to group originals by aspect ratio and check copied corners. The CLI docs identify the preview folder needed by the manual review page.
 - On guides and documentation, enabled and disabled analytics settings are accessible from the article footer without a persistent status bar.
 - The analytics prompt has its own space below the editor and articles. You can collapse it without choosing, reach all editing controls and read the notice with consistent line spacing.
@@ -324,7 +328,8 @@ Initial public line of Slides Thief (CLI + browser-local web app). Remained at
 - Local usage shifted toward the CLI for advanced batch work; browser app became the primary interactive surface.
 - Project packaging moved to `pyproject.toml` / `src` layout.
 
-[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.1.4...HEAD
+[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/waittim/Slides-Thief/compare/v3.1.4...v3.2.0
 [3.1.4]: https://github.com/waittim/Slides-Thief/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/waittim/Slides-Thief/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/waittim/Slides-Thief/compare/v3.1.1...v3.1.2

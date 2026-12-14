@@ -1,4 +1,4 @@
-O Slides Thief corrige a perspectiva das fotos de slides e junta as imagens em um PDF. No navegador, você ajusta os cantos sem enviar as fotos. Use a CLI do Python para processar pastas inteiras e repetir os mesmos ajustes.
+O Slides Thief corrige a perspectiva das fotos de slides e junta as imagens em um PDF. No navegador, você ajusta os cantos sem enviar as fotos. Use a CLI em Python para processar pastas inteiras e repetir os mesmos ajustes.
 
 ## Editar fotos no navegador {#edit-photos-in-the-browser}
 

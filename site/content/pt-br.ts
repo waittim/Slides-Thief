@@ -1,5 +1,5 @@
 export default {
-  open: "Abrir editor",
+  open: "Abrir o editor",
   start: "Corrigir fotos",
   navigation: "Navegação do site",
   privacy: "Privacidade",
@@ -7,8 +7,8 @@ export default {
   after: "Depois",
   beforeAlt: "Slide fotografado de lado, com uma borda escura ao redor",
   afterAlt: "O mesmo slide em 16:9 com texto e gráficos alinhados",
-  caption: "Resultado do ajuste dos quatro cantos. Abra a imagem de exemplo no editor para praticar.",
-  notice: "Ao aceitar, você permite que o Google Analytics use cookies. Eles ficam ativos por padrão nos EUA, na Austrália e na Nova Zelândia. Nos demais locais ou se a região for desconhecida, o Google recebe apenas sinais de visita sem cookies até sua escolha. A recusa interrompe a medição.",
+  caption: "Resultado do ajuste dos quatro cantos. Para praticar, clique em “Testar com um exemplo” no editor.",
+  notice: "Ao aceitar, você permite que o Google Analytics use cookies. Eles ficam ativos por padrão nos EUA, na Austrália e na Nova Zelândia. Nos demais locais ou se a região for desconhecida, o Google recebe apenas dados de visita sem cookies até sua escolha. A recusa interrompe a medição.",
   samplePdf: "Abrir PDF de exemplo",
   examples: {
     "slide-photos-to-pdf/": [
@@ -24,7 +24,7 @@ export default {
     "batch-slide-correction/": [
       "Três contornos numerados com mudança de ângulo na última foto",
       "Três gráficos com eixos horizontais após a correção",
-      "No exemplo, 01 e 02 têm os mesmos cantos. No 03 a borda superior se inclina para o outro lado. Ajuste o contorno separadamente.",
+      "No exemplo, os cantos dos slides 01 e 02 ficam na mesma posição. No slide 03, a borda superior se inclina para o outro lado. Ajuste o contorno separadamente.",
     ],
     "heic-to-pdf/": [
       "Foto HEIC inclinada de um slide sobre as fases da Lua",
@@ -56,7 +56,7 @@ export default {
       "Ajuste uma foto em forma de trapézio, estime a posição de um canto fora da foto e evite distorções no texto.",
     ],
     "heic-to-pdf/": [
-      "Converter fotos HEIC de slides do iPhone em PDF",
+      "Converter em PDF fotos HEIC de slides tiradas com o iPhone",
       "Importe fotos HEIC de aulas no próprio aparelho, corrija a projeção e confira se o PDF tem bordas cortadas ou figuras distorcidas.",
     ],
     "document-scanner/": [
@@ -69,7 +69,7 @@ export default {
     ],
     "batch-slide-correction/": [
       "Corrigir em lote slides fotografados do mesmo lugar",
-      "Reutilize os cantos quando o enquadramento for o mesmo e confira as mudanças de ângulo no editor ou pela CLI do Python.",
+      "Reaproveite a posição dos cantos quando o enquadramento for o mesmo e confira as mudanças de ângulo no editor ou pela CLI do Python.",
     ],
     "docs/": [
       "Documentação",

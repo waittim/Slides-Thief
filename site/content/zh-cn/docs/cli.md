@@ -28,7 +28,7 @@ slides-thief --help
 
 ## 处理目标 {#goal}
 
-将一个文件夹中所有支持的照片校正为 JPEG，并生成一份 PDF。请把示例中的输入和输出目录换成实际路径。
+校正文件夹中所有受支持的照片，另存为 JPEG，并生成一份 PDF。请把示例中的输入和输出目录换成实际路径。
 
 ```bash
 slides-thief INPUT_DIRECTORY \
@@ -41,11 +41,11 @@ slides-thief INPUT_DIRECTORY \
 
 每次运行使用新目录。成功后应能找到 PDF、`corrected_images/` 下至少一张图片和有效的 `slide_lens_report.json`。
 
-工具只读取输入目录下的文件，不进入子目录。文件名按文本排序，所以 `1.jpg`、`10.jpg`、`2.jpg` 会依次出现。建议补零，改为 `001.jpg`、`002.jpg`、`010.jpg`。原稿比例不同的照片分批处理。
+工具只读取输入目录中的文件，不进入子目录。文件名按文本排序，所以 `1.jpg`、`10.jpg`、`2.jpg` 会依次出现。建议补零，改为 `001.jpg`、`002.jpg`、`010.jpg`。原稿比例不同的照片分批处理。
 
 ## 支持的输入格式 {#supported-input-formats}
 
-JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。后两种苹果格式需要 macOS 的 `sips` 转换。转换缓存按源路径和文件内容区分，允许不同目录共用工作区。旧版仅按文件名缓存的结果会被忽略。网页版另支持 WebP，不支持 TIFF。见[格式对照表](/docs/faq/)。
+JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。其中 HEIC 和 HEIF 需要用 macOS 的 `sips` 转换。转换缓存按源路径和文件内容区分，允许不同目录共用工作区。旧版仅按文件名缓存的结果会被忽略。网页版另支持 WebP，不支持 TIFF。见[格式对照表](/docs/faq/)。
 
 ## 输出文件 {#outputs}
 
@@ -54,9 +54,9 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。后两种苹果格式需要 macOS 的 
 - `detection_overlays/` — 标有检测四边形的原图
 - `corrected_contact_sheet.jpg` — 校正结果缩略图总览
 - `detection_contact_sheet.jpg` — 角点检测缩略图总览
-- `manual_review.html` — 拖动角点的本地复核页
-- `manual_review_images/` — 复核用的 JPEG 预览图。移动复核页时，请将此文件夹和 `manual_review.html` 放在同一目录下。
-- `manual_review_data.json` — 供脚本读取的复核数据副本。改动它不会更新 HTML 页面。
+- `manual_review.html` — 拖动角点的本地复查页
+- `manual_review_images/` — 复查用的 JPEG 预览图。移动复查页时，请将此文件夹和 `manual_review.html` 放在同一目录下。
+- `manual_review_data.json` — 供脚本读取的复查数据副本。改动它不会更新 HTML 页面。
 - `slide_lens_report.json` — 包含角点和置信度的[检测报告](/docs/output-schema/)
 
 ## 原稿与页面比例 {#ratios}
@@ -94,7 +94,7 @@ JPEG / JPG、PNG、TIFF 和 HEIC / HEIF。后两种苹果格式需要 macOS 的 
 
 ## 手动校正后再次运行 {#manual-correction-pass}
 
-打开 `manual_review.html` 调整四角，导出 `manual_quads.json` 并通过 `--manual` 传入。同名文件需保留扩展名。四个点必须是有限坐标并构成凸四边形，越界限制见[角点文件格式](/docs/output-schema/#manual-corner-input)。 从左上角开始，依次为左上、右上、右下、左下。
+打开 `manual_review.html` 调整四角，导出 `manual_quads.json` 并通过 `--manual` 传入。同名文件需保留扩展名。四个点必须是有限坐标并构成凸四边形，越界限制见[角点文件格式](/docs/output-schema/#manual-corner-input)。角点顺序为左上、右上、右下、左下。
 
 ```bash
 slides-thief INPUT_DIRECTORY \

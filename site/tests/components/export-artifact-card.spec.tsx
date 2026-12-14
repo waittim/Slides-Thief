@@ -63,7 +63,7 @@ test("iOS single JPG card renders Open JPG title and share hint in zh-CN", async
   const link = component.getByRole("link", { name: /打开 JPG/i });
   await expect(link).toBeVisible();
   await expect(link).not.toHaveAttribute("download");
-  await expect(component.getByText("在打开的页面点击分享 → 存储到文件")).toBeVisible();
+  await expect(component.getByText("在新标签页中，轻点“分享”→“存储到‘文件’”")).toBeVisible();
 });
 
 test("iOS multi-slide JPG card renders Download JPGs without inline tab share hint", async ({ mount }) => {
@@ -103,5 +103,5 @@ test("stale artifact card renders stale badge and stale hint", async ({ mount })
 
   await expect(component.getByText("Outdated")).toBeVisible();
   await expect(component.locator(".artifactCard--stale")).toBeVisible();
-  await expect(component.locator("a")).toHaveAttribute("title", "Settings changed; re-generate to update");
+  await expect(component.locator("a")).toHaveAttribute("title", "Export again to include your changes");
 });

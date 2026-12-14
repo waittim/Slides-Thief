@@ -253,7 +253,7 @@ test("dropzone shows Add more photos and appends subsequent file uploads", async
   const component = await mount(<SidebarHarness />);
   const fileInput = component.locator('input[type="file"][accept*="image"]');
 
-  await expect(component.getByText("Click or drop images")).toBeVisible();
+  await expect(component.getByText("Choose or drop photos")).toBeVisible();
 
   await fileInput.setInputFiles({
     name: "first.png",
@@ -275,9 +275,9 @@ test("dropzone shows Add more photos and appends subsequent file uploads", async
   await expect(component.locator(".uiCountBadge")).toHaveText("2");
 });
 
-test("does not show Try Sample Image in sidebar when empty", async ({ mount }) => {
+test("does not show Try a sample photo in sidebar when empty", async ({ mount }) => {
   const component = await mount(<SidebarHarness />);
-  await expect(component.getByRole("button", { name: "Try Sample Image" })).toHaveCount(0);
+  await expect(component.getByRole("button", { name: "Try a sample photo" })).toHaveCount(0);
 });
 
 test("marks export artifact as stale with visual indicator and notice instead of removing download link", async ({ mount }) => {
@@ -296,11 +296,11 @@ test("marks export artifact as stale with visual indicator and notice instead of
   const downloadLink = component.getByRole("link", { name: "Download PDF" });
   await expect(downloadLink).toBeVisible();
   await expect(downloadLink).not.toHaveClass(/sidebarLink--stale/);
-  await expect(component.getByRole("button", { name: "Re-generate PDF" })).toBeVisible();
+  await expect(component.getByRole("button", { name: "Regenerate PDF" })).toBeVisible();
   await expect(component.getByText("deck.pdf")).toBeVisible();
   await expect(component.getByText("1.0 KB")).toBeVisible();
   await expect(component.getByText("Outdated")).toHaveCount(0);
-  await expect(component.getByText("Settings changed; re-generate to update")).toHaveCount(0);
+  await expect(component.getByText("Export again to include your changes")).toHaveCount(0);
 
   // Trigger stale state (e.g. user adjusted settings or corners)
   await component.getByTestId("mark-stale").click();
@@ -311,14 +311,14 @@ test("marks export artifact as stale with visual indicator and notice instead of
   await expect(downloadLink).toHaveAttribute("download", "deck.pdf");
   await expect(downloadLink).toHaveAttribute("href", "blob:http://localhost/test-pdf");
   await expect(component.getByText("Outdated")).toBeVisible();
-  await expect(component.getByText("Settings changed; re-generate to update")).toBeVisible();
+  await expect(component.getByText("Export again to include your changes")).toBeVisible();
 
   // Re-generating clears stale state
-  await component.getByRole("button", { name: "Re-generate PDF" }).click();
+  await component.getByRole("button", { name: "Regenerate PDF" }).click();
   await expect(downloadLink).toBeVisible();
   await expect(downloadLink).not.toHaveClass(/sidebarLink--stale/);
   await expect(component.getByText("Outdated")).toHaveCount(0);
-  await expect(component.getByText("Settings changed; re-generate to update")).toHaveCount(0);
+  await expect(component.getByText("Export again to include your changes")).toHaveCount(0);
 });
 
 test("slide delete button is disabled while busy and enabled otherwise", async ({ mount }) => {
@@ -360,7 +360,7 @@ test("renders fallback badge with distinct urgency level, label, and tooltip", a
   await expect(badge).toHaveText("! Fallback frame");
   await expect(badge).toHaveAttribute(
     "title",
-    "No slide boundary detected; fallback frame used. Please adjust corners manually.",
+    "No slide edges were detected. Drag the corners of the default frame into place.",
   );
 });
 
@@ -383,7 +383,7 @@ test("renders low-confidence badge with review suggested label and explanatory t
   await expect(badge).toHaveText("! Review suggested");
   await expect(badge).toHaveAttribute(
     "title",
-    "Low detection confidence; please verify corner positions.",
+    "The detected corners may be off. Check their positions.",
   );
 });
 
@@ -405,7 +405,7 @@ test("renders multi-reason review badge with multi-line tooltip", async ({ mount
   await expect(badge).toHaveText("! Review suggested");
   await expect(badge).toHaveAttribute(
     "title",
-    "Review suggested:\n• Low detection confidence; please verify corner positions.\n• Weak edge contrast or continuity; please verify slide boundaries.",
+    "Review suggested:\n• The detected corners may be off. Check their positions.\n• The edges are faint or broken. Check that the frame follows the slide.",
   );
 });
 
@@ -468,8 +468,8 @@ test("thumbnail list distinguishes completed, processing, and queued states", as
 
   // Queued slide (waiting in queue)
   await expect(badges.nth(2)).toHaveClass(/badge queued/);
-  await expect(badges.nth(2)).toHaveText("Waiting for auto straighten");
-  await expect(badges.nth(2)).toHaveAttribute("title", "Waiting for auto straighten");
+  await expect(badges.nth(2)).toHaveText("Waiting for correction");
+  await expect(badges.nth(2)).toHaveAttribute("title", "Waiting for correction");
 });
 
 test("slide move up and move down buttons reorder slides and update page indexes", async ({ mount }) => {
@@ -518,7 +518,7 @@ test("slide move up and move down buttons reorder slides and update page indexes
 
   // Reordering marks export stale
   await expect(downloadLink).toHaveClass(/sidebarLink--stale/);
-  await expect(component.locator("text=Settings changed; re-generate to update")).toBeVisible();
+  await expect(component.locator("text=Export again to include your changes")).toBeVisible();
 
   // While busy, move buttons are disabled
   await component.getByTestId("toggle-busy").click();

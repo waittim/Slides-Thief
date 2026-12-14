@@ -20,17 +20,17 @@ El navegador convierte HEIC y HEIF localmente. La [CLI](/docs/cli/) utiliza `sip
 
 ## ¿Por qué se ve alargado el texto? {#why-does-the-text-look-stretched}
 
-Si un círculo parece un óvalo, revisa la proporción de la diapositiva proyectada. Prueba 16:9, 4:3 o 16:10 sin mover las esquinas. El papel del PDF solo afecta a la distribución.
+Si un círculo parece un óvalo, revisa la proporción de la diapositiva proyectada. Prueba 16:9, 4:3 o 16:10 sin mover las esquinas. El tamaño de papel del PDF solo afecta a la distribución de la página.
 
 ## ¿Puedo mezclar fotos horizontales y verticales? {#can-i-mix-portrait-and-landscape-photos}
 
-La orientación de la cámara puede variar si los originales tienen la misma proporción. El lote comparte una sola proporción de origen. Exporta las diapositivas panorámicas y las hojas verticales por separado. Puedes unir los PDF con una herramienta local.
+La orientación de la cámara puede variar si los originales tienen la misma proporción. Se aplica la misma proporción a todo el lote. Exporta las diapositivas panorámicas y las hojas verticales por separado. Puedes unir los PDF con una herramienta local.
 
 ## ¿Cómo corrijo una detección errónea? {#can-i-fix-an-incorrect-detection}
 
-Arrastra los cuatro puntos en el navegador. Con la CLI, abre `manual_review.html`, exporta el JSON y [repite el proceso](/docs/examples/) con `--manual`.
+Arrastra los cuatro puntos en el navegador. Con la CLI, abre `manual_review.html`, ajusta las esquinas, exporta el JSON y [repite el proceso](/docs/examples/) con `--manual`.
 
-Si falta una esquina, coloca las otras tres y pulsa el icono de destellos junto a sus coordenadas. Comprueba los dos bordes contiguos en el [ejemplo de cuatro esquinas](/perspective-correction/).
+En el editor web, si falta una esquina, coloca las otras tres y pulsa ✨ junto a las coordenadas de la esquina que falta. Comprueba los dos bordes contiguos en el [ejemplo de cuatro esquinas](/perspective-correction/).
 
 ## ¿Por qué va lento el móvil? {#why-does-my-phone-slow-down}
 
@@ -42,11 +42,11 @@ El PDF contiene imágenes. Para seleccionar texto, aplica OCR después y comprue
 
 ## ¿Puedo volver a editar tras cerrar la pestaña? {#can-i-resume-after-closing-the-tab}
 
-Al recargar se pierden las fotos y los ajustes de la sesión. Descarga el PDF primero. Exporta las esquinas en JSON y conserva los originales con sus nombres. Importa las fotos antes del JSON. Anota aparte el orden y la proporción.
+Al recargar se pierden las fotos y los ajustes de la sesión. Descarga el PDF primero. Exporta las coordenadas de las esquinas en formato JSON y conserva los originales con sus nombres. Importa las fotos antes del JSON. Anota aparte el orden y la proporción.
 
 ## ¿Qué tamaños de página puedo usar? {#which-output-ratios-are-available}
 
-En la web puedes conservar la proporción del original, incluso 16:10 o una personalizada, usar las medidas reales de A4, A3 o Carta en ambas orientaciones o indicar píxeles. El relleno automático toma un color de la diapositiva y usa blanco si no lo encuentra. La CLI también acepta proporciones numéricas y A5. Los nombres del papel solo fijan la proporción.
+En la web puedes conservar la proporción del original, incluso 16:10 o una personalizada, usar las medidas reales de A4, A3 o Carta en ambas orientaciones o indicar las dimensiones en píxeles. El relleno automático toma un color de la diapositiva y usa blanco si no lo encuentra. La CLI también acepta proporciones numéricas y A5. En la CLI, el formato de papel solo determina la proporción.
 
 ## ¿En qué orden se indican las esquinas? {#what-is-the-corner-order}
 

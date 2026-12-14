@@ -1,6 +1,6 @@
 {
   "name": "Slides Thief",
-  "version": "3.1.4",
+  "version": "3.2.0",
   "title": "Slide Photos to PDF – Free Perspective Correction | Slides Thief",
   "description": "Straighten angled photos of slides and documents, adjust the four corners and combine them into a PDF. Works in your browser with JPG, PNG, WebP and HEIC. No uploads.",
   "alternate_names": [
@@ -154,7 +154,7 @@
       { "id": "4:3", "kind": "presentation", "default_orientation": "landscape", "label_key": "ratio4x3" },
       { "id": "16:10", "kind": "presentation", "default_orientation": "landscape", "label": "16:10" },
       { "id": "A4", "kind": "document", "default_orientation": "portrait", "label": "A4" },
-      { "id": "letter", "kind": "document", "default_orientation": "portrait", "label": "Letter" },
+      { "id": "letter", "kind": "document", "default_orientation": "portrait", "label": "Letter", "label_key": "ratioLetter" },
       { "id": "custom", "kind": "custom", "default_orientation": "landscape", "label_key": "custom" }
     ],
     "web_source_formats": [

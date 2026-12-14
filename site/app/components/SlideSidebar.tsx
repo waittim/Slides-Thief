@@ -685,7 +685,7 @@ export function SlideSidebar({
                         ? text.converting
                         : slide.status === "error"
                           ? text.failed
-                          : formatBytes(slide.file.size)}
+                          : formatBytes(slide.file.size, text.locale)}
                     </span>
                   )}
                 </Button>

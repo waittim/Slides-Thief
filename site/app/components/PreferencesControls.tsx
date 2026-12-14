@@ -55,7 +55,7 @@ export function PreferencesControls({
         <span>{text.language}</span>
         <Select disabled={disabled} value={locale} onChange={(event) => setLocale(event.target.value as LocaleValue)}>
           {localeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option key={option.value} value={option.value} lang={option.value}>
               {option.label}
             </option>
           ))}

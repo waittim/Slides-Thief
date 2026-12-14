@@ -8,11 +8,11 @@
 slides-thief photos --output-dir outputs/event-deck --source-ratio 16:9 --output-ratio match-slide --width 2400 --pdf-name event-deck.pdf
 ```
 
-Ouvrez `outputs/event-deck/event-deck.pdf`. Vous devez obtenir trois pages dans l’ordre des noms et trois JPEG de 2400 × 1350 dans `corrected_images/`. Comparez `corrected_contact_sheet.jpg` à `detection_contact_sheet.jpg` pour repérer les titres coupés ou les bords décalés.
+Ouvrez `outputs/event-deck/event-deck.pdf`. Vous devez obtenir trois pages dans l’ordre des noms de fichiers et trois JPEG de 2400 × 1350 pixels dans `corrected_images/`. Comparez `corrected_contact_sheet.jpg` à `detection_contact_sheet.jpg` pour repérer les titres coupés ou les bords décalés.
 
-## Relance avec les coins vérifiés {#manual-correction-pass}
+## Relancer le traitement après vérification des coins {#manual-correction-pass}
 
-Ouvrez `outputs/event-deck/manual_review.html` en gardant `manual_review_images/` à côté. Ajustez les coins, exportez le JSON et déplacez le fichier téléchargé `manual_quads.json` dans `outputs/event-deck/`. Conservez les noms d’origine. Après la commande, comparez les deux versions de `event-deck.pdf` et vérifiez que `method` vaut `manual` pour les pages corrigées dans `slide_lens_report.json`. Voir le [format des coordonnées](/docs/output-schema/#manual-corner-input).
+Ouvrez `outputs/event-deck/manual_review.html` en laissant le dossier `manual_review_images/` dans le même répertoire que le fichier HTML. Ajustez les coins, exportez le JSON et déplacez le fichier téléchargé `manual_quads.json` dans `outputs/event-deck/`. Conservez les noms d’origine. Après la commande, comparez les deux versions de `event-deck.pdf` et vérifiez que `method` vaut `manual` pour les pages corrigées dans `slide_lens_report.json`. Voir le [format des coordonnées](/docs/output-schema/#manual-corner-input).
 
 ```bash
 slides-thief photos --output-dir outputs/event-deck-refined --manual outputs/event-deck/manual_quads.json --source-ratio 16:9 --output-ratio match-slide --width 2400 --pdf-name event-deck.pdf

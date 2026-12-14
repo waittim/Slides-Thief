@@ -1,8 +1,8 @@
-## Elige la forma de la diapositiva
+## Elige la proporción de la diapositiva
 
-Aunque hayas sujetado el móvil en vertical, usa las proporciones de la proyección. Empieza por **16:9** si la pantalla es panorámica. Si un gráfico circular sale ovalado, prueba **4:3** y **16:10** antes de volver a mover las esquinas. El lote comparte una sola proporción de origen. Exporta las diapositivas 4:3 y 16:9 por separado. Si necesitas un solo archivo, une los PDF con una herramienta local.
+Aunque hayas sujetado el móvil en vertical, usa las proporciones de la proyección. Empieza por **16:9** si la pantalla es panorámica. Si un gráfico circular sale ovalado, prueba **4:3** y **16:10** antes de volver a mover las esquinas. Se aplica la misma proporción a todo el lote. Exporta las diapositivas 4:3 y 16:9 por separado. Si necesitas un solo archivo, une los PDF con una herramienta local.
 
-1. Selecciona juntas las fotos de la clase. Si captaste varias fases de una animación, conserva las que necesitas para entenderla.
+1. Selecciona todas las fotos de la clase a la vez. Si captaste varias fases de una animación, conserva las que necesitas para entenderla.
 2. Pulsa **Enderezar**. Comprueba que el contorno siga la diapositiva, sin incluir el marco del monitor ni la superficie vacía de la pantalla.
 3. Ajusta las esquinas y ordena las miniaturas. Resuelve los errores de carga antes de exportar.
 4. Pulsa **Generar PDF** y comprueba el número de páginas antes de descargarlo.

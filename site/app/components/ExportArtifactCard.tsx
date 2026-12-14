@@ -95,7 +95,7 @@ export function ExportArtifactCard({
             {filename}
           </span>
           {byteLength ? (
-            <span className="artifactCardSize">{formatBytes(byteLength)}</span>
+            <span className="artifactCardSize">{formatBytes(byteLength, text.locale)}</span>
           ) : null}
         </div>
         {showIosHelp ? (

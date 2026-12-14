@@ -2,7 +2,7 @@
 
 Sélectionnez les fichiers HEIC et HEIF avec les JPG et PNG. Le navigateur convertit les HEIC en JPEG sur votre appareil, sans envoyer ni modifier les originaux.
 
-1. Attendez les vignettes. Si le navigateur ne lit pas directement le format, il charge un module de conversion locale à la première utilisation.
+1. Attendez que les vignettes s’affichent. Si le navigateur ne lit pas directement le format, il charge un module de conversion locale à la première utilisation.
 2. Choisissez les proportions du document. Une diapositive large garde son format paysage même si la prise de vue est verticale. Les proportions de la source sont communes à tout le lot. Exportez séparément les feuilles en portrait et les diapositives larges.
 3. Cliquez sur **Redresser** et vérifiez les quatre bords, surtout sur les diapositives sombres. Pour retrouver à peu près le cadrage, utilisez les proportions de la photo et placez les points à ses coins. La correction rogne légèrement les bords et la conversion JPEG entraîne une perte de qualité. Gardez le fichier HEIC.
 4. Ordonnez les pages, créez le PDF et ouvrez-le avant de fermer l’onglet pour repérer les oublis.

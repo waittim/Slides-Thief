@@ -41,7 +41,7 @@ slides-thief INPUT_DIRECTORY \
 
 Use uma pasta de saída nova a cada execução. Confira se há um PDF, pelo menos uma imagem em `corrected_images/` e um arquivo `slide_lens_report.json` válido.
 
-Só são lidos arquivos da pasta de entrada, sem percorrer subpastas. Os nomes seguem a ordem de texto, por isso `1.jpg`, `10.jpg` e `2.jpg` saem nessa sequência. Use `001.jpg`, `002.jpg` e `010.jpg`. Separe os lotes pela proporção do original.
+Só são lidos arquivos da pasta de entrada, sem percorrer subpastas. Os nomes são ordenados como texto. Por isso, `1.jpg`, `10.jpg` e `2.jpg` saem nessa sequência. Use `001.jpg`, `002.jpg` e `010.jpg`. Separe os lotes pela proporção do original.
 
 ## Formatos de entrada {#supported-input-formats}
 
@@ -70,7 +70,7 @@ JPEG / JPG, PNG, TIFF e HEIC / HEIF. Os dois últimos exigem o `sips` do macOS. 
 
 O slide conserva as proporções e os formatos de papel usam margens brancas. A largura do PDF em pontos usa o valor de `--width`. A altura é calculada pela proporção ou definida com `--height`. Por exemplo, `--output-ratio A4-landscape --width 2200` cria uma página com 2200 pontos de largura e proporções de A4 na horizontal.
 
-O navegador aceita originais em 16:9, 4:3, 16:10, A4, Carta ou proporção personalizada. A saída pode acompanhar o original, usar pixels ou as medidas reais de A4, A3 e Carta em ambas as orientações. A proporção A5 está disponível apenas na CLI.
+O navegador aceita originais em 16:9, 4:3, 16:10, A4, Carta ou proporção personalizada. Para o PDF, você pode manter a proporção do original, definir as dimensões em pixels ou escolher o tamanho real de A4, A3 ou Carta em modo retrato ou paisagem. A proporção A5 está disponível apenas na CLI.
 
 ## Opções {#options}
 
@@ -94,7 +94,7 @@ O navegador aceita originais em 16:9, 4:3, 16:10, A4, Carta ou proporção perso
 
 ## Nova execução após o ajuste manual {#manual-correction-pass}
 
-Ajuste os cantos em `manual_review.html`, exporte `manual_quads.json` e passe o arquivo com `--manual`. Mantenha as extensões se os nomes coincidirem. Os pontos devem ter coordenadas finitas e formar um quadrilátero convexo dentro dos [limites permitidos](/docs/output-schema/#manual-corner-input). Superior esquerdo, superior direito, inferior direito e inferior esquerdo.
+Ajuste os cantos em `manual_review.html`, exporte `manual_quads.json` e passe o arquivo com `--manual`. Mantenha as extensões se os nomes coincidirem. Os pontos devem ter coordenadas finitas e formar um quadrilátero convexo dentro dos [limites permitidos](/docs/output-schema/#manual-corner-input). Comece pelo canto superior esquerdo e siga em sentido horário pelo superior direito, pelo inferior direito e pelo inferior esquerdo.
 
 ```bash
 slides-thief INPUT_DIRECTORY \

@@ -3,7 +3,7 @@
 
 export const PRODUCT_METADATA = {
   "name": "Slides Thief",
-  "version": "3.1.4",
+  "version": "3.2.0",
   "title": "Slide Photos to PDF – Free Perspective Correction | Slides Thief",
   "description": "Straighten angled photos of slides and documents, adjust the four corners and combine them into a PDF. Works in your browser with JPG, PNG, WebP and HEIC. No uploads.",
   "alternate_names": [
@@ -240,7 +240,8 @@ export const PRODUCT_METADATA = {
         "id": "letter",
         "kind": "document",
         "default_orientation": "portrait",
-        "label": "Letter"
+        "label": "Letter",
+        "label_key": "ratioLetter"
       },
       {
         "id": "custom",

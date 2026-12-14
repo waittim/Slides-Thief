@@ -70,7 +70,7 @@ JPEG / JPG、PNG、TIFF、HEIC / HEIF に対応します。HEIC と HEIF は mac
 
 画像は原稿の比率を保ち、用紙のプリセットでは余白が白になります。PDF の幅は `--width` の値をポイント単位で使い、高さは比率から計算するか `--height` で指定します。例えば `--output-ratio A4-landscape --width 2200` なら幅 2200 ポイントで横向き A4 の比率になります。
 
-ブラウザーの原稿は 16:9、4:3、16:10、A4、レター、任意の比率です。出力には原稿と同じ比率、ピクセル指定、縦または横向きの A4・A3・レターの実寸が選べます。A5 の比率は CLI 専用です。
+ウェブ版では原稿の縦横比に 16:9、4:3、16:10、A4、レター、または任意の比率を指定できます。出力には原稿と同じ比率、ピクセル指定、縦または横向きの A4・A3・レターの実寸が選べます。A5 の比率は CLI 専用です。
 
 ## オプション一覧 {#options}
 
@@ -83,7 +83,7 @@ JPEG / JPG、PNG、TIFF、HEIC / HEIF に対応します。HEIC と HEIF は mac
 | `--output-ratio` | `match-slide` | PDF ページの縦横比 |
 | `--ratio` | — | 両方の比率を一括指定する旧オプション。非推奨 |
 | `--width` | `2200` | 出力画像の幅（ピクセル） |
-| `--height` | — | 任意の出力高（ピクセル） |
+| `--height` | — | 出力画像の高さ（ピクセル、省略可） |
 | `--pdf-name` | `flattened_slides.pdf` | PDF ファイル名 |
 | `--manual` | — | ファイル名に元画像の 4 点を対応付けた JSON |
 | `--image-cache-pixels` | `32000000` | 処理間で保持する展開済み RGB 画素数の上限。`0` で画像全体のキャッシュを無効化 |
@@ -94,7 +94,7 @@ JPEG / JPG、PNG、TIFF、HEIC / HEIF に対応します。HEIC と HEIF は mac
 
 ## 手動で修正して再実行する {#manual-correction-pass}
 
-`manual_review.html` で四隅を調整し、`manual_quads.json` を書き出して `--manual` で指定します。同名の画像には拡張子を付けます。座標は[許容範囲](/docs/output-schema/#manual-corner-input)内の有限値で、凸四角形になるよう指定します。 左上、右上、右下、左下の順です。
+`manual_review.html` で四隅を調整し、`manual_quads.json` を書き出して `--manual` で指定します。同名の画像には拡張子を付けます。座標は[許容範囲](/docs/output-schema/#manual-corner-input)内の有限値で、凸四角形になるよう指定します。四隅の順序は左上、右上、右下、左下です。
 
 ```bash
 slides-thief INPUT_DIRECTORY \

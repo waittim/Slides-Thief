@@ -23,6 +23,19 @@ test("direct language URLs take priority, and switching keeps the imported deck"
   expect(failures).toEqual([]);
 });
 
+test("long translations fit the editor toolbar and settings on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const path of ["/fr/", "/pt-br/"]) {
+    await page.goto(path);
+    await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
+    await expect(page.locator(".reviewBar")).toBeInViewport({ ratio: 1 });
+    await page.locator(".settingsMenuToggle").click();
+    const menu = page.locator(".settingsMenuBody");
+    await expect(menu.locator(".settingsMenuLanguage select")).toBeVisible();
+    expect(await menu.evaluate((el) => el.scrollWidth - el.clientWidth), path).toBeLessThanOrEqual(1);
+  }
+});
+
 test("mobile guidance opens with the keyboard and leads to localized guides", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/v1", (route) => route.abort());

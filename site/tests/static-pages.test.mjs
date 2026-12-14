@@ -184,6 +184,29 @@ test("each guide has a distinct comparison and the sample PDFs open with the adv
   }
 });
 
+test("localized guides use the editor's button and enhancement labels", async () => {
+  const { guideRoutes, readingCopy } = await import("../app/catalog.ts");
+  const { copy } = await import("../app/i18n.ts");
+  const { homeLocales, homePath } = await import("../app/paths.ts");
+  const controls = {
+    "slide-photos-to-pdf/": ["generatePdf"],
+    "batch-slide-correction/": ["applyCorners", "applyToSelected"],
+    "document-scanner/": ["enhancementOriginal", "enhancementClean", "enhancementBw"],
+    "whiteboard-to-pdf/": ["enhancementOriginal", "enhancementClean"],
+  };
+  for (const locale of homeLocales) {
+    const text = copy[locale];
+    assert.ok(readingCopy[locale].caption.includes(text.trySample), locale + " sample caption");
+    for (const route of guideRoutes) {
+      const path = "../content/" + homePath(locale) + route.slice(0, -1) + ".md";
+      const guide = await readFile(new URL(path, import.meta.url), "utf8");
+      for (const key of ["runAuto", ...(controls[route] ?? [])]) {
+        assert.ok(guide.includes(text[key]), path + " should mention " + text[key]);
+      }
+    }
+  }
+});
+
 test("translated references keep CLI examples, options and defaults in sync", async () => {
   const { homeLocales, homePath } = await import("../app/paths.ts");
   const { parseManualQuadsJson, validateManualQuadForImage } = await import("../app/schemas/validators.ts");

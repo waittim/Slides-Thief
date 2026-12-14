@@ -61,7 +61,7 @@ JPEG / JPG, PNG, TIFF y HEIC / HEIF. Estos últimos requieren `sips` de macOS. L
 
 ## Proporciones {#ratios}
 
-`--source-ratio` define la relación de aspecto del original para detectar y corregir. `--output-ratio` solo cambia la página del PDF, sin mover las esquinas. Ambos admiten razones o decimales.
+`--source-ratio` define la relación de aspecto del original para detectar y corregir. `--output-ratio` solo cambia la página del PDF, sin mover las esquinas. Ambos admiten una relación de aspecto o un número decimal.
 
 - `--source-ratio` · `16:9`, `4:3`, `16:10`, `1.777`
 - `--output-ratio` · `match-slide`, `16:9`, `4:3`, `16:10`, `1.777`
@@ -70,7 +70,7 @@ JPEG / JPG, PNG, TIFF y HEIC / HEIF. Estos últimos requieren `sips` de macOS. L
 
 La diapositiva mantiene sus proporciones y los formatos de papel dejan márgenes blancos. El ancho del PDF en puntos toma el valor de `--width`. La altura se calcula por la proporción o se fija con `--height`. Por ejemplo, `--output-ratio A4-landscape --width 2200` crea una página de 2200 puntos de ancho con proporciones de A4 horizontal.
 
-La web admite originales 16:9, 4:3, 16:10, A4, Carta o personalizados. Puede igualar el original, definir píxeles o usar medidas reales de A4, A3 o Carta en ambas orientaciones. La proporción A5 solo está en la CLI.
+En el editor web puedes elegir 16:9, 4:3, 16:10, A4, Carta o una proporción personalizada para el original. Para el PDF puedes mantener esa proporción, indicar las dimensiones en píxeles o usar el tamaño real de A4, A3 o Carta en horizontal o vertical. La proporción A5 solo está en la CLI.
 
 ## Opciones {#options}
 
@@ -94,7 +94,7 @@ La web admite originales 16:9, 4:3, 16:10, A4, Carta o personalizados. Puede igu
 
 ## Segunda pasada con correcciones manuales {#manual-correction-pass}
 
-Ajusta las esquinas en `manual_review.html`, exporta `manual_quads.json` y pásalo con `--manual`. Conserva la extensión si coinciden los nombres. Los puntos deben ser finitos y formar un cuadrilátero convexo dentro de los [límites permitidos](/docs/output-schema/#manual-corner-input). Superior izquierda, superior derecha, inferior derecha e inferior izquierda.
+Ajusta las esquinas en `manual_review.html`, exporta `manual_quads.json` y pásalo con `--manual`. Conserva la extensión si coinciden los nombres. Las coordenadas deben ser números finitos y los cuatro puntos deben formar un cuadrilátero convexo dentro de los [límites permitidos](/docs/output-schema/#manual-corner-input). Indica primero la esquina superior izquierda y sigue en sentido horario por la superior derecha, la inferior derecha y la inferior izquierda.
 
 ```bash
 slides-thief INPUT_DIRECTORY \

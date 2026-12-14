@@ -20,7 +20,7 @@ O navegador converte HEIC e HEIF localmente. A [CLI](/docs/cli/) usa o `sips` do
 
 ## Por que o texto fica esticado? {#why-does-the-text-look-stretched}
 
-Se um círculo virar uma elipse, verifique a proporção do slide projetado. Teste 16:9, 4:3 ou 16:10 sem mover os cantos. O papel do PDF só altera a disposição na página.
+Se um círculo virar uma elipse, verifique a proporção do slide projetado. Teste 16:9, 4:3 ou 16:10 sem mover os cantos. O tamanho do papel no PDF só altera a disposição do conteúdo na página.
 
 ## Posso misturar fotos horizontais e verticais? {#can-i-mix-portrait-and-landscape-photos}
 
@@ -28,9 +28,9 @@ A orientação da câmera pode variar se os originais tiverem a mesma proporçã
 
 ## Como corrigir uma detecção errada? {#can-i-fix-an-incorrect-detection}
 
-Arraste os quatro pontos no editor. Na CLI, abra `manual_review.html`, exporte o JSON e [execute de novo](/docs/examples/) com `--manual`.
+Arraste os quatro pontos no editor. Na CLI, abra `manual_review.html`, ajuste os cantos, exporte o JSON e [execute de novo](/docs/examples/) com `--manual`.
 
-Se faltar um canto, alinhe os outros três e clique no ícone de brilhos ao lado das coordenadas do canto ausente. Confira as duas bordas vizinhas no [exemplo dos quatro cantos](/perspective-correction/).
+No editor web, se faltar um canto, alinhe os outros três e clique em ✨ ao lado das coordenadas do canto ausente. Confira as duas bordas vizinhas no [exemplo dos quatro cantos](/perspective-correction/).
 
 ## Por que meu celular fica lento? {#why-does-my-phone-slow-down}
 
@@ -42,11 +42,11 @@ O PDF contém imagens. Para selecionar texto, execute o reconhecimento de caract
 
 ## Posso retomar a edição depois de fechar a aba? {#can-i-resume-after-closing-the-tab}
 
-Ao recarregar, as fotos e edições não são restauradas. Baixe o PDF primeiro. Exporte os cantos em JSON e guarde os originais com os mesmos nomes. Ao voltar, importe as fotos antes do JSON. Anote a ordem e a proporção à parte.
+Ao recarregar, as fotos e edições não são restauradas. Baixe o PDF primeiro. Exporte as coordenadas dos cantos em JSON e guarde os originais com os mesmos nomes. Ao voltar, importe as fotos antes do JSON. Anote a ordem e a proporção à parte.
 
 ## Quais tamanhos de página posso escolher? {#which-output-ratios-are-available}
 
-No navegador, mantenha a proporção original, inclusive 16:10 ou personalizada, use as medidas reais de A4, A3 ou Carta em ambas as orientações ou indique dimensões em pixels. O preenchimento automático usa uma cor do slide ou branco se não conseguir identificá-la. A CLI também aceita A5 e valores numéricos. Os nomes de papel na CLI definem apenas proporções.
+No navegador, mantenha a proporção original, inclusive 16:10 ou personalizada, use as medidas reais de A4, A3 ou Carta em ambas as orientações ou indique dimensões em pixels. O preenchimento automático usa uma cor do slide ou branco se não conseguir identificá-la. A CLI também aceita A5 e valores numéricos. Na CLI, os formatos de papel definem apenas a proporção da página.
 
 ## Qual é a ordem dos cantos? {#what-is-the-corner-order}
 
@@ -61,4 +61,4 @@ Chinês simplificado e tradicional, inglês, espanhol, francês, alemão, japon�
 - `original` — Mantém a imagem corrigida sem tratamento adicional
 - `clean` — Ajusta levemente a nitidez e o contraste
 - `high-contrast` — Reforça o contraste de fotos com pouca luz
-- `bw` — Digitaliza em preto e branco, ajusta a iluminação local e reduz sombras sem perder os traços escuros. O antigo nome `--grayscale` está obsoleto. Os quatro modos também estão nos ajustes do navegador.
+- `bw` — Digitaliza em preto e branco, ajusta a iluminação local e reduz sombras sem perder os traços escuros. O antigo nome `--grayscale` está obsoleto. Os quatro modos também estão nas configurações do editor.
