@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On guides and documentation, enabled and disabled analytics settings are accessible from the article footer without a persistent status bar.
 - The analytics prompt has its own space below the editor and articles. You can collapse it without choosing, reach all editing controls and read the notice with consistent line spacing.
 
+### Security
+
+- Updated the web app’s copy of `semver` used by `sharp` from 7.8.5 to 7.8.6 to resolve a production dependency audit finding.
+
 ## [3.1.4] - 2026-12-12
 
 ### Fixed
