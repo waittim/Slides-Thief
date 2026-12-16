@@ -8,7 +8,7 @@ export default {
   beforeAlt: "Slide fotografado de lado, com uma borda escura ao redor",
   afterAlt: "O mesmo slide em 16:9 com texto e gráficos alinhados",
   caption: "Resultado do ajuste dos quatro cantos. Para praticar, clique em “Testar com um exemplo” no editor.",
-  notice: "Ao aceitar, você permite que o Google Analytics use cookies. Eles ficam ativos por padrão nos EUA, na Austrália e na Nova Zelândia. Nos demais locais ou se a região for desconhecida, o Google recebe apenas dados de visita sem cookies até sua escolha. A recusa interrompe a medição.",
+  notice: "No EEE, no Reino Unido e na Suíça, ou se a região for desconhecida, o Google Analytics só recebe dados de visita sem cookies até você decidir. Nos demais locais, os cookies de análise ficam ativos por padrão. Aceite para permitir esses cookies ou recuse para interromper a medição.",
   samplePdf: "Abrir PDF de exemplo",
   examples: {
     "slide-photos-to-pdf/": [

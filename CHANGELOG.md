@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Analytics cookies are now on by default in identified regions outside the EEA, UK and Switzerland, including Singapore and Hong Kong. Unknown locations and failed lookups still use cookieless measurement. Saved refusals continue to block analytics.
+
 ## [3.2.0] - 2026-12-15
 
 ### Added

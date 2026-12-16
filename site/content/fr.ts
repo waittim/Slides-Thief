@@ -8,7 +8,7 @@ export default {
   beforeAlt: "Diapositive photographiée de biais, entourée d’une bordure sombre",
   afterAlt: "La même diapositive au format 16:9 avec le texte et les graphiques à l’horizontale",
   caption: "Voici la diapositive après le réglage des quatre coins. Pour vous exercer, choisissez « Essayer avec un exemple » dans l’éditeur.",
-  notice: "Les cookies de Google Analytics sont activés par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs ou si votre position est inconnue, Google reçoit uniquement des données de visite sans cookies en attendant votre choix. Acceptez pour autoriser ces cookies ou refusez pour arrêter la mesure.",
+  notice: "Dans l’EEE, au Royaume-Uni et en Suisse, ou si votre position est inconnue, Google Analytics ne reçoit que des données de visite sans cookies en attendant votre choix. Ailleurs, les cookies de mesure sont activés par défaut. Acceptez pour autoriser ces cookies ou refusez pour arrêter la mesure.",
   samplePdf: "Ouvrir le PDF d’exemple",
   examples: {
     "slide-photos-to-pdf/": [

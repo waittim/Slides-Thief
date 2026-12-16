@@ -2,12 +2,17 @@
 
 This Cloudflare Worker gives the browser a binary decision before any Google
 Analytics tag loads. It returns `{"version":1,"defaultAllowed":boolean}`
-without a country code. Only `US`, `AU`, and `NZ` currently return `true`;
-unknown locations return `false`. Without a saved choice the editor and reading pages use cookieless GA4 signals
-if the decision is false, unavailable or invalid. A saved rejection disables the
-tag and takes priority over the region. No country is returned to the browser.
+without a country code. The EEA (including separately coded EU regions),
+the UK and Switzerland return `false`. All other recognized regions, including
+Singapore and Hong Kong, return `true`. The Worker checks ISO 3166-1 alpha-2
+codes plus `XK` so missing or unrecognized locations, including `XX` and `T1`,
+return `false`.
 
-The Worker must be deployed before the 3.0.0 web release. The included Wrangler
+Without a saved choice the editor and reading pages use cookieless GA4 signals
+if the decision is false, unavailable or invalid. A saved rejection disables the
+tag and takes priority over the region.
+
+Deploy the Worker together with the updated site notices. The included Wrangler
 configuration uses a `workers.dev` subdomain, so it does not require moving the
 existing `slidesthief.com` DNS or GitHub Pages origin. The deployed endpoint is
 `https://slides-thief-analytics-policy.zekun-wang.workers.dev/v1`. Set GitHub
@@ -38,7 +43,7 @@ with the Editor role, and store it only as a CI secret. The initial deployment
 needed product-level Worker creation access; later deployments can use a token
 limited to this existing Worker.
 
-Verify the production response from at least one `US` and one EEA/UK/CH
+Verify the production response from a Singapore or Hong Kong network and an EEA/UK/CH
 network, including its CORS and `Cache-Control: no-store` headers. Local
 `wrangler dev` and the Cloudflare dashboard preview do not provide a real
 `request.cf.country` value. Check the browser network panel for denied analytics storage and no custom app events
@@ -46,7 +51,7 @@ before acceptance in a consent-required region or during a policy outage. Verify
 that a saved rejection prevents any Google tag request on later visits. The consent banner's **View details** button
 opens the app's About dialog; the choice can be changed there later.
 
-If any origin or country is added to the allowlists, review the privacy
+If the allowed origins or regional rules change, review the privacy
 implications first and update this file, the worker tests, and
 `docs/privacy.md` together. The country decision is based on the network
 location reported by Cloudflare and may differ from a visitor's residence.

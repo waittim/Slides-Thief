@@ -8,7 +8,7 @@ export default {
   beforeAlt: "Schräg fotografierte Projektionsfläche mit dunklem Rand",
   afterAlt: "Dieselbe Folie im Format 16:9 mit waagerechtem Text und ausgerichteten Diagrammen",
   caption: "So sieht die Folie nach der Korrektur der vier Eckpunkte aus. Wählen Sie im Editor „Beispielbild ausprobieren“, um selbst zu üben.",
-  notice: "In den USA, in Australien und in Neuseeland verwendet Google Analytics standardmäßig Cookies. In anderen Regionen oder bei unbekanntem Standort erhält Google bis zu Ihrer Entscheidung nur Besuchsdaten ohne Cookies. Mit Ihrer Zustimmung erlauben Sie Analyse-Cookies. Wenn Sie ablehnen, endet die Messung.",
+  notice: "Im EWR, im Vereinigten Königreich, in der Schweiz und bei unbekanntem Standort erhält Google Analytics bis zu Ihrer Entscheidung nur Besuchsdaten ohne Cookies. In anderen Regionen sind Analyse-Cookies standardmäßig aktiviert. Mit Ihrer Zustimmung erlauben Sie Analyse-Cookies. Wenn Sie ablehnen, endet die Messung.",
   samplePdf: "Beispiel-PDF öffnen",
   examples: {
     "slide-photos-to-pdf/": [

@@ -8,7 +8,7 @@ export default {
   beforeAlt: "An angled projection with a dark border around the slide",
   afterAlt: "The same slide straightened to 16:9 with level text and charts",
   caption: "The sample shows how adjusting the four corners straightens a slide. Select “Try a sample photo” in the editor to practice.",
-  notice: "Google Analytics uses cookies by default in the US, Australia and New Zealand. Elsewhere, or if your location is unknown, Google receives limited visit data without cookies until you choose. Accept to allow analytics cookies. Reject to stop analytics.",
+  notice: "In the EEA, the UK and Switzerland, or if your location is unknown, Google Analytics receives limited visit data without cookies until you choose. Analytics cookies are on by default elsewhere. Accept to allow analytics cookies. Reject to stop analytics.",
   samplePdf: "Open sample PDF",
   examples: {
     "slide-photos-to-pdf/": [

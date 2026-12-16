@@ -8,7 +8,7 @@ export default {
   beforeAlt: "斜めから撮影した台形のスライドと周囲の暗い余白",
   afterAlt: "16:9 に補正され、文字とグラフが水平になったスライド",
   caption: "四隅を合わせた補正例です。エディターで「サンプル画像を試す」を選ぶと、同じ操作を試せます。",
-  notice: "許可すると Google Analytics が解析用 Cookie を使用します。米国、オーストラリア、ニュージーランドでは初期設定で有効です。その他の地域や地域が不明な場合は、選択するまで Cookie を使わずに訪問情報だけを Google に送信します。拒否すると計測を停止します。",
+  notice: "欧州経済領域（EEA）、英国、スイス、または地域が不明な場合は、選択するまで Cookie を使わずに訪問情報だけを Google Analytics に送信します。その他の地域では解析用 Cookie が初期設定で有効です。許可すると解析用 Cookie を使用し、拒否すると計測を停止します。",
   samplePdf: "サンプル PDF を開く",
   examples: {
     "slide-photos-to-pdf/": [

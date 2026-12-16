@@ -8,7 +8,7 @@ export default {
   beforeAlt: "斜拍的投影画面呈梯形，四周有深色背景",
   afterAlt: "四边已对齐的 16:9 幻灯片，图表和文字恢复正常比例",
   caption: "内置示例图经四角校正后的效果。打开工具，选择“尝试示例图片”即可练习。",
-  notice: "在美国、澳大利亚和新西兰，Google Analytics 默认使用统计 Cookie。在其他地区或无法确定所在地区时，您做出选择前只会发送不含 Cookie 的访问信息。接受后可使用统计 Cookie，拒绝后停止统计。",
+  notice: "在欧洲经济区（EEA）、英国、瑞士以及地区未知的情况下，Google Analytics 在您做出选择前只会收到不含 Cookie 的访问信息。其他地区默认启用统计 Cookie。接受后可使用统计 Cookie，拒绝后停止统计。",
   samplePdf: "打开示例 PDF",
   examples: {
     "slide-photos-to-pdf/": [

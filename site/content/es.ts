@@ -8,7 +8,7 @@ export default {
   beforeAlt: "Diapositiva fotografiada en ángulo con un borde oscuro alrededor",
   afterAlt: "La misma diapositiva en formato 16:9 con el texto y los gráficos alineados",
   caption: "Resultado de ajustar las cuatro esquinas. Para practicar, pulsa «Probar con un ejemplo» en el editor.",
-  notice: "Al aceptar, permites las cookies de Google Analytics. Se activan por defecto en EE. UU., Australia y Nueva Zelanda. En otros lugares o si se desconoce tu ubicación, Google solo recibe datos de la visita sin cookies hasta que elijas. Al rechazar, se detiene la medición.",
+  notice: "En el EEE, el Reino Unido y Suiza, o si se desconoce tu ubicación, Google Analytics solo recibe datos de la visita sin cookies hasta que elijas. En los demás lugares, las cookies de análisis se activan por defecto. Acepta para permitirlas o rechaza para detener la medición.",
   samplePdf: "Abrir PDF de ejemplo",
   examples: {
     "slide-photos-to-pdf/": [

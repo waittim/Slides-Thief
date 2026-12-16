@@ -106,9 +106,10 @@ Guides and docs in the static build work without the application bundle.
   referrers are excluded. Reading pages use their catalog paths and a small
   script that runs independently of the editor. The standalone privacy notice
   has no analytics script.
-- A saved refusal prevents loading GA4. The US, Australia and New Zealand
-  default to full measurement. Other and unknown locations use Consent Mode
-  with analytics storage denied and no app events until acceptance. Consent
+- A saved refusal prevents loading GA4. In the EEA, UK and Switzerland, and
+  when the location is unknown or the lookup fails, Consent Mode denies
+  analytics storage and blocks app events until acceptance. All other
+  identified regions default to full measurement. Consent
   expires in 180 days. A refusal persists until changed or local data is cleared.
   Keep advertising consent denied in every mode.
 

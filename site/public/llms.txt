@@ -4,7 +4,7 @@
 
 Browser processing is local; source photos are not uploaded. Corner order is top-left, top-right, bottom-right, bottom-left. Web UI languages: zh-CN, zh-TW, en, es, fr, de, ja, ko, pt-BR. License: MIT.
 
-A saved rejection blocks GA4. Without a choice, the US, Australia and New Zealand default to full analytics. All other and unknown regions send cookieless Google signals until a decision. Change the setting in About or on a reading page. App events contain counts, corner-adjustment events, and fixed error codes, never filenames, file sizes, or raw errors. Disable automatic file-download measurement in the Google Analytics data stream.
+A saved rejection blocks GA4. Without a choice, the EEA, UK and Switzerland use cookieless Google signals, as do unknown locations and failed lookups. All other identified regions default to full analytics. Change the setting in About or on a reading page. App events contain counts, corner-adjustment events, and fixed error codes, never filenames, file sizes, or raw errors. Disable automatic file-download measurement in the Google Analytics data stream.
 
 <!-- BEGIN GENERATED: llms-core-en -->
 - Web formats: JPEG / JPG, PNG, WebP, HEIC / HEIF. CLI formats: JPEG / JPG, PNG, TIFF, HEIC / HEIF.

@@ -8,7 +8,7 @@ export default {
   beforeAlt: "從側面拍攝的投影片呈梯形，四周有深色邊框",
   afterAlt: "校正為 16:9 的投影片，文字與圖表已水平對齊",
   caption: "這是範例圖片經過四角校正的結果。在編輯器中按「試用範例圖片」就能練習。",
-  notice: "接受後，Google Analytics 可使用統計 Cookie。美國、澳洲和紐西蘭預設啟用。其他地區或無法判定位置時，在您選擇前只會向 Google 傳送不含 Cookie 的瀏覽訊號。拒絕後即停止統計。",
+  notice: "在歐洲經濟區（EEA）、英國、瑞士以及地區不明的情況下，Google Analytics 在您做出選擇前只會收到不含 Cookie 的瀏覽資訊。其他地區預設啟用統計 Cookie。接受後可使用統計 Cookie，拒絕後即停止統計。",
   samplePdf: "開啟範例 PDF",
   examples: {
     "slide-photos-to-pdf/": [
