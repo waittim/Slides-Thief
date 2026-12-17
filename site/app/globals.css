@@ -2677,8 +2677,16 @@ canvas {
 
   .settings {
     width: auto;
+    /* Reserve the settings toggle's height so the prerendered top bar does not grow on hydration. */
+    min-height: var(--control-height-touch);
     overflow: visible;
     padding: 0;
+  }
+
+  /* SlideSidebar drops these on mobile while it is empty; hide them before hydration too. */
+  .sidebar.sidebarEmpty > .sectionHead,
+  .sidebar.sidebarEmpty > .sidebarFilePicker {
+    display: none;
   }
 
   .settingsMenu {
