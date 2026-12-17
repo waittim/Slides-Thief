@@ -53,8 +53,9 @@ test("server-renders the Slides Thief workspace shell with SEO metadata", async 
   assert.match(html, /Auto straighten/);
   assert.match(html, /Generate PDF/);
   assert.match(html, /Straighten slide photos and combine them into a PDF/);
-  assert.match(html, /<div class="productInfo"><details><summary>/);
-  assert.doesNotMatch(html, /class="productInfo"[^>]*(?:aria-hidden|inert)/);
+  assert.match(html, /<nav class="helpLinks"[^>]*>.*?href="\/guides\/"/s);
+  assert.match(html, /<noscript>.*?href="\/zh-cn\/".*?href="\/privacy.html".*?<\/noscript>/s);
+  assert.doesNotMatch(html, /class="productInstructions"/);
   assert.doesNotMatch(html, /导出角点/);
   assert.match(html, /class="settings"/);
   assert.match(html, /<div class="settingsMenu" role="region"/);
@@ -124,6 +125,10 @@ test("server pages serve the same localized metadata and articles as Pages", asy
     assert.equal(head.match(/rel="canonical"/g)?.length, 1);
     assert.equal(head.match(/<title>/g)?.length, 1);
     assert.ok(html.includes(page.heading), page.path);
+    if (page.kind === "home") {
+      assert.ok(head.includes('name="description" content="' + page.description + '"'), page.path);
+      assert.ok(head.includes('"description":"' + page.description + '"'), page.path);
+    }
     assert.equal(head.match(/<link rel="alternate" hrefLang=/gi)?.length, 10);
   }
   assert.equal((await render({}, "/missing-locale/")).status, 404);

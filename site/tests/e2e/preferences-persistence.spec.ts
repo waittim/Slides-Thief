@@ -23,11 +23,13 @@ test("persists explicit user locale choice across reload without being overwritt
 
   const langSelect = page.locator("label.languageSetting select:visible").first();
   await expect(langSelect).toBeVisible();
+  const upload = page.locator(".canvasEmptyState").getByRole("button", { name: "点击选择或拖入照片", exact: true });
 
   // Explicitly select Simplified Chinese
   await langSelect.selectOption("zh-CN");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.getByRole("button", { name: "点击选择或拖入照片", exact: true })).toBeVisible();
+  await expect(upload).toBeVisible();
+  await expect(upload).toHaveAccessibleDescription("支持 JPG、PNG、WebP、HEIC/HEIF");
 
   // Reload page
   await page.reload();
@@ -35,7 +37,9 @@ test("persists explicit user locale choice across reload without being overwritt
   // Language should remain zh-CN after reload
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page.locator("label.languageSetting select:visible").first()).toHaveValue("zh-CN");
-  await expect(page.getByRole("button", { name: "点击选择或拖入照片", exact: true })).toBeVisible();
+  await expect(upload).toBeVisible();
+  await expect(upload).toHaveAccessibleDescription("支持 JPG、PNG、WebP、HEIC/HEIF");
+  await expect(page.getByRole("link", { name: "使用教程" })).toHaveAttribute("href", "/zh-cn/guides/");
 });
 
 test("persists export settings, enhancement mode, and target filename across reload", async ({ page }) => {

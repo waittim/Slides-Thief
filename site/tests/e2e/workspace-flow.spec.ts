@@ -933,7 +933,7 @@ test("displays guided empty state on initial load and loads sample slide on clic
   await expect(emptyState.getByText("Straighten slide photos and combine them into a PDF")).toBeVisible();
   await expect(emptyState.getByText(/100% local processing/i)).toBeVisible();
   await expect(emptyState.locator(".emptyWorkflow")).toBeVisible();
-  await expect(emptyState.locator(".emptyTipsCard")).toBeVisible();
+  await expect(page.getByText("JPG, PNG, WebP, HEIC/HEIF", { exact: true })).toBeVisible();
 
   // Try sample image button in canvas empty state
   const sampleBtn = emptyState.getByRole("button", { name: "Try a sample photo" });

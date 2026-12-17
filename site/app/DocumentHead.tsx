@@ -5,7 +5,7 @@ import { localUrl, publicUrl } from "./paths";
 const themeScript = `try{var p=JSON.parse(localStorage.getItem("slides_thief_user_preferences")||"{}");if(p.theme==="dark"||p.theme==="light"||p.theme==="auto"){document.documentElement.dataset.theme=p.theme;}}catch(e){}`;
 const viewport = "width=device-width, initial-scale=1, viewport-fit=cover";
 
-export function DocumentHead({ page, staticBuild = false }: { page: Page; staticBuild?: boolean }) {
+export function DocumentHead({ page, staticBuild = false, urlFor = localUrl }: { page: Page; staticBuild?: boolean; urlFor?: typeof localUrl }) {
   const { title, locale, description, path, alternates, markdown } = page;
   const url = publicUrl(path);
   const isApp = page.kind === "home";
@@ -16,7 +16,11 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
     "@type": page.kind === "guide" ? "TechArticle" : "WebPage",
     name: page.heading, headline: page.heading, url, description, inLanguage: locale,
     image: page.kind === "guide" ? image : undefined,
-    about: { "@id": publicUrl("#software") },
+    ...(page.kind === "privacy" ? {
+      dateModified: "2026-12-16",
+      isPartOf: { "@id": publicUrl("#software") },
+      publisher: { "@type": "Person", name: "Zekun Wang" },
+    } : { about: { "@id": publicUrl("#software") } }),
     author: { "@type": "Person", name: "Zekun Wang" },
   };
 
@@ -40,16 +44,16 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
         <link key={lang} rel="alternate" hrefLang={lang} href={publicUrl(alternate)} />
       )}
       <link rel="alternate" hrefLang="x-default" href={publicUrl(alternates.en)} />
-      {markdown && <link rel="alternate" href={localUrl(markdown)} type="text/markdown" title="Markdown" />}
-      <link rel="describedby" href={localUrl("llms.txt")} type="text/plain" title="LLM site index" />
-      <link rel="service-doc" href={localUrl("llms-full.txt")} type="text/plain" title="Full agent reference" />
-      <link rel="sitemap" href={localUrl("sitemap.xml")} type="application/xml" />
-      <link rel="icon" href={localUrl("favicon.svg")} />
-      <link rel="apple-touch-icon" href={localUrl("apple-touch-icon.png")} />
-      <link rel="mask-icon" href={localUrl("safari-pinned-tab.svg")} color="#20211f" />
+      {markdown && <link rel="alternate" href={urlFor(markdown)} type="text/markdown" title="Markdown" />}
+      <link rel="describedby" href={urlFor("llms.txt")} type="text/plain" title="LLM site index" />
+      <link rel="service-doc" href={urlFor("llms-full.txt")} type="text/plain" title="Full agent reference" />
+      <link rel="sitemap" href={urlFor("sitemap.xml")} type="application/xml" />
+      <link rel="icon" href={urlFor("favicon.svg")} />
+      <link rel="apple-touch-icon" href={urlFor("apple-touch-icon.png")} />
+      <link rel="mask-icon" href={urlFor("safari-pinned-tab.svg")} color="#20211f" />
       {isApp ? (
         <>
-          <link rel="manifest" href={localUrl("manifest.webmanifest")} />
+          <link rel="manifest" href={urlFor("manifest.webmanifest")} />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -57,8 +61,9 @@ export function DocumentHead({ page, staticBuild = false }: { page: Page; static
         </>
       ) : (
         <>
-          <link rel="stylesheet" href={localUrl("privacy.css")} />
-          <link rel="stylesheet" href={localUrl("reading.css")} />
+          {staticBuild && <link rel="stylesheet" href={urlFor("ui.css")} />}
+          <link rel="stylesheet" href={urlFor("reading.css")} />
+          <script defer src={urlFor("reading-preferences.js")} />
         </>
       )}
       <meta name="theme-color" content="#20211f" />

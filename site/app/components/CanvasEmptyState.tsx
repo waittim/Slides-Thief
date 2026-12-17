@@ -1,6 +1,6 @@
 import React from "react";
 import { ProductInfo } from "../ProductInfo";
-import type { LocaleCopy, LocaleValue } from "../i18n.ts";
+import type { LocaleCopy } from "../i18n.ts";
 import { Button } from "./ui/Button.tsx";
 import { Icon } from "./ui/Icon.tsx";
 
@@ -131,7 +131,6 @@ function WorkflowArrow() {
 
 export interface CanvasEmptyStateProps {
   text: LocaleCopy;
-  setLocale?: (locale: LocaleValue) => void;
   isMobile?: boolean;
   onUpload?: () => void;
   onLoadSample?: () => void;
@@ -140,12 +139,13 @@ export interface CanvasEmptyStateProps {
 
 export function CanvasEmptyState({
   text,
-  setLocale,
   isMobile = false,
   onUpload,
   onLoadSample,
   busy = false,
 }: CanvasEmptyStateProps) {
+  const formatsId = React.useId();
+
   return (
     <div className="canvasEmptyState" role="region" aria-label={text.emptyTitle}>
       {/* Header Banner */}
@@ -163,6 +163,7 @@ export function CanvasEmptyState({
           variant="accent"
           size={isMobile ? "touch" : "md"}
           className="emptyActionBtn emptyUploadBtn"
+          aria-describedby={formatsId}
           disabled={busy}
           onClick={onUpload}
         >
@@ -182,6 +183,7 @@ export function CanvasEmptyState({
             <span>{text.trySample}</span>
           </Button>
         )}
+        <p className="emptyFormats" id={formatsId}>{text.dropSubtitle}</p>
       </div>
 
       {/* 3-Step Workflow: Outcome-Driven Visual Strip (hidden on mobile to save screen space) */}
@@ -357,55 +359,7 @@ export function CanvasEmptyState({
       </div>
     )}
 
-      {/* Photography Tips Card */}
-      <details className="emptyTipsCard">
-        <summary className="emptyTipsTitleRow">
-          <Icon name="info.circle" size={16} className="emptyTipsIcon" />
-          <span className="emptyTipsTitle">{text.tipsHeading}</span>
-          <Icon name="chevron.down" size={14} className="emptyTipsChevron" />
-        </summary>
-
-        <div className="emptyTipsGrid">
-          <div className="emptyTipItem">
-            <div className="emptyTipBadge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2m-10 0H5a2 2 0 0 1-2-2v-2" />
-              </svg>
-            </div>
-            <div className="emptyTipContent">
-              <strong className="emptyTipName">{text.tipCornersTitle}</strong>
-              <p className="emptyTipExplain">{text.tipCornersDesc}</p>
-            </div>
-          </div>
-
-          <div className="emptyTipItem">
-            <div className="emptyTipBadge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41" />
-              </svg>
-            </div>
-            <div className="emptyTipContent">
-              <strong className="emptyTipName">{text.tipOcclusionTitle}</strong>
-              <p className="emptyTipExplain">{text.tipOcclusionDesc}</p>
-            </div>
-          </div>
-
-          <div className="emptyTipItem">
-            <div className="emptyTipBadge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a10 10 0 0 0 0 20z" />
-              </svg>
-            </div>
-            <div className="emptyTipContent">
-              <strong className="emptyTipName">{text.tipContrastTitle}</strong>
-              <p className="emptyTipExplain">{text.tipContrastDesc}</p>
-            </div>
-          </div>
-        </div>
-      </details>
-      <ProductInfo text={text} setLocale={setLocale} />
+      <ProductInfo text={text} />
     </div>
   );
 }

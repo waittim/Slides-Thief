@@ -60,7 +60,9 @@ test("emits a GitHub Pages compatible static app", async () => {
 });
 
 test("the sitemap lists readable pages with working links, unique metadata and reciprocal languages", async () => {
-  const { pages } = await import("../app/catalog.ts");
+  const { pages, privacyPages } = await import("../app/catalog.ts");
+  const allPages = [...pages, ...privacyPages];
+  const { copy } = await import("../app/i18n.ts");
   const { homeLocales, homePath, publicUrl } = await import("../app/paths.ts");
   const root = new URL("../dist-pages/", import.meta.url);
   const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
@@ -70,28 +72,31 @@ test("the sitemap lists readable pages with working links, unique metadata and r
   assert.equal(pages.filter((p) => p.kind === "doc").length, 5 * homeLocales.length);
   assert.equal(pages.filter((p) => p.kind === "guides").length, homeLocales.length);
   assert.equal(new Set(urls).size, urls.length);
-  assert.deepEqual(urls.sort(), [...pages.map((page) => publicUrl(page.path)), publicUrl("privacy.html")].sort());
+  assert.equal(privacyPages.length, homeLocales.length);
+  assert.deepEqual(urls.sort(), allPages.map((page) => publicUrl(page.path)).sort());
 
   const titles = new Set();
   const contents = new Map();
   const links = new Map();
   for (const url of urls) {
     const relative = new URL(url).pathname.slice(1);
-    const html = await readFile(new URL(relative === "privacy.html" ? relative : relative + "index.html", root), "utf8");
+    const html = await readFile(new URL(relative.endsWith(".html") ? relative : relative + "index.html", root), "utf8");
     contents.set(url, html);
     assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/);
     assert.equal(html.match(/<h1\b/g)?.length, 1, url);
     assert.equal(html.match(/rel="canonical"/g)?.length, 1, url);
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
     assert.doesNotMatch(html, /noindex/i);
-    const page = pages.find((entry) => entry.path === relative);
-    if (!page) continue;
+    const page = allPages.find((entry) => entry.path === relative);
+    assert.ok(page, url);
     assert.ok(html.includes('<html lang="' + page.locale + '"'), url);
     assert.ok(html.includes("<title>" + page.title + "</title>"), url);
     assert.ok(!titles.has(page.title), url);
     titles.add(page.title);
     assert.ok(html.includes('name="description" content="' + page.description + '"'), url);
     assert.ok(html.includes(page.heading), url);
+    assert.ok(html.includes('class="brandText">' + copy[page.locale].brandName + '</'), url);
+    assert.match(html, /class="mark"[^>]*>\s*<svg/);
     assert.ok(html.includes('property="og:url" content="' + url + '"'), url);
     assert.match(html, /property="og:image" content="https:\/\/slidesthief\.com\//);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
@@ -115,15 +120,44 @@ test("the sitemap lists readable pages with working links, unique metadata and r
       assert.equal(langs[locale], publicUrl(homePath(locale) + page.alternates.en), url);
     }
     const prefix = "/" + homePath(page.locale);
-    if (page.kind === "home") {
-      assert.match(html, /class="productInfo"><details><summary>/);
+    if (page.kind === "privacy") {
+      assert.doesNotMatch(html, /googletagmanager|reading-analytics|data-analytics|type="module"|\{(?:email|policy|about|analytics)\}/i);
+      assert.equal(schema.description, page.description);
+      assert.equal(schema["@type"], "WebPage");
+      assert.match(schema.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(html.match(/<section>/g)?.length, 5, url);
+      assert.match(html, /mailto:support@slidesthief\.com/);
+      assert.match(html, /https:\/\/policies.google.com\/privacy/);
+      assert.match(html, /180/);
+      assert.match(html, /HEIC\/HEIF/);
+      const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], url).href);
+      assert.deepEqual(scripts, [publicUrl("reading-preferences.js")], url);
+      const switcher = html.match(/<details class="readingLanguages".*?<\/details>/s)[0];
+      const destinations = [...switcher.matchAll(/<a href="([^"]+)"/g)].map(m => new URL(m[1], url).href);
+      assert.deepEqual(destinations.sort(), privacyPages.map(entry => publicUrl(entry.path)).sort(), url);
+    } else if (page.kind === "home") {
+      assert.equal(schema.description, page.description, url);
+      assert.ok(schema.featureList.includes(copy[page.locale].dropSubtitle), url);
+      assert.match(html, /class="emptyFormats"[^>]*>[^<]*HEIC\/HEIF/);
+      assert.doesNotMatch(html, /class="productInstructions"/);
+      const fallback = html.match(/<noscript>(.*?)<\/noscript>/s)[1];
+      for (const locale of homeLocales) {
+        assert.ok(fallback.includes('href="/' + homePath(locale) + '"'), url);
+      }
+      assert.ok(fallback.includes('href="' + prefix + 'privacy.html"'), url);
       const help = html.match(/<nav class="helpLinks".*?<\/nav>/s)[0];
       for (const path of ["guides/", "docs/", "docs/faq/"]) assert.ok(help.includes('href="' + prefix + path + '"'), url);
       assert.match(html, /class="emptyWorkflow"/);
     } else {
       assert.match(html, /<script type="module"[^>]*src="\/assets\/reading-analytics-[\w-]+\.js"/);
       assert.ok(html.includes('data-analytics-path="' + page.path + '"'));
+      const privacyLinks = [...html.matchAll(/<a href="([^"]*privacy\.html)"/g)];
+      assert.ok(privacyLinks.length >= 2, url);
+      for (const [, href] of privacyLinks) assert.equal(href, prefix + "privacy.html", url);
       assert.doesNotMatch(html, /src="\/assets\/index-[\w-]+\.js"/);
+      assert.match(html, /href="\/ui.css"/);
+      assert.match(html, /src="\/reading-preferences.js"/);
+      assert.match(html, /class="readingPrefs".*?class="themeSetting".*?class="languageSetting"/s);
       const switcher = html.match(/<details class="readingLanguages".*?<\/details>/s)[0];
       for (const locale of homeLocales) {
         assert.ok(switcher.includes('href="/' + page.alternates[locale] + '"'), url);
@@ -134,6 +168,10 @@ test("the sitemap lists readable pages with working links, unique metadata and r
         assert.equal(pages.find((target) => target.path === href.slice(1))?.locale, page.locale, url + " -> " + href);
       }
       if (page.kind === "guides") {
+        const text = copy[page.locale];
+        for (const tip of [text.tipsHeading, text.tipCornersTitle, text.tipOcclusionTitle, text.tipContrastTitle]) {
+          assert.ok(main.includes(tip), url);
+        }
         const guideLinks = [...main.matchAll(/<li><h2><a href="([^"]+)"/g)].map((m) => m[1]);
         assert.equal(guideLinks.length, 6, url);
         assert.deepEqual(guideLinks.slice(0, 3), ["slide-photos-to-pdf/", "perspective-correction/", "batch-slide-correction/"]

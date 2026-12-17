@@ -15,4 +15,4 @@ O Slides Thief corrige a perspectiva das fotos de slides e junta as imagens em u
 ## Informações do produto {#product-information}
 
 - [Metadados do produto](/metadata/product.json)
-- [Privacidade (em inglês)](/privacy.html)
+- [Privacidade](/pt-br/privacy.html)

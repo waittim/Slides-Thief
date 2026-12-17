@@ -15,4 +15,4 @@ Slides Thief는 비스듬히 찍은 슬라이드를 보정해 하나의 PDF로 �
 ## 제품 정보 {#product-information}
 
 - [제품 메타데이터](/metadata/product.json)
-- [개인정보 처리방침(영어)](/privacy.html)
+- [개인정보 처리방침](/ko/privacy.html)

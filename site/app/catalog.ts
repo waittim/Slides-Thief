@@ -1,5 +1,6 @@
 import { copy, type LocaleValue } from "./i18n.ts";
-import { homeLocales, homePath } from "./paths.ts";
+import { homeLocales, homePath, privacyPath } from "./paths.ts";
+import { privacyNotices } from "../content/privacy/index.ts";
 import en from "../content/en.ts";
 import zhCN from "../content/zh-cn.ts";
 import zhTW from "../content/zh-tw.ts";
@@ -11,7 +12,7 @@ import ko from "../content/ko.ts";
 import ptBR from "../content/pt-br.ts";
 
 export type Page = {
-  kind: "home" | "doc" | "guides" | "guide";
+  kind: "home" | "doc" | "guides" | "guide" | "privacy";
   locale: LocaleValue;
   path: string;
   title: string;
@@ -91,3 +92,13 @@ for (const suffix of Object.keys(en.pages) as (keyof typeof en.pages)[]) {
 }
 
 export const pageByPath = new Map(pages.map((page) => [page.path, page]));
+
+// Static files stay outside the router so they never inherit a reading analytics client.
+export const privacyPages: Page[] = homeLocales.map((locale) => {
+  const { heading, description } = privacyNotices[locale];
+  return {
+    kind: "privacy", locale, path: privacyPath(locale), alternates: variants(privacyPath("en")),
+    title: heading + " | Slides Thief", heading, description,
+    markdown: locale === "en" ? "privacy.md" : undefined,
+  };
+});

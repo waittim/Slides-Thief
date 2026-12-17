@@ -92,6 +92,11 @@ Guides and docs in the static build work without the application bundle.
   from the repository root. Run `node scripts/export-guide-images.mjs` in `site/`
   to recreate the comparisons and sample PDFs from the built-in sample and
   [teaching fixtures](scripts/guide-inputs/README.md).
+- Edit the nine privacy translations in `content/privacy/`. The About dialog and
+  static notices share this copy. Run `npm run privacy` after changing the copy,
+  date or shared header, and include the generated HTML in the change.
+  The English URL stays at `/privacy.html`. Other locales use their existing
+  prefix, for example `/zh-cn/privacy.html`.
 - Run `npm run sitemap` after adding routes. Both builds check for drift.
   `npm run test:pages` validates internal links, fragment targets, canonical URLs
   and reciprocal language annotations, including the default language.
@@ -118,7 +123,7 @@ Guides and docs in the static build work without the application bundle.
 GitHub Pages cannot set custom HTTP `Link` headers. Both builds instead advertise
 machine-readable surfaces with HTML `<link>` tags:
 
-- `alternate` (`text/markdown`) → `/index.md` on the home page, `/privacy.md` on the privacy notice
+- `alternate` (`text/markdown`) → `/index.md` on the home page, `/privacy.md` on the English privacy notice
 - `describedby` → `/llms.txt`
 - `service-doc` → `/llms-full.txt`
 - `sitemap` → `/sitemap.xml`

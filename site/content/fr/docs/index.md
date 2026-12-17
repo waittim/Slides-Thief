@@ -15,4 +15,4 @@ Slides Thief redresse les photos de diapositives et les réunit dans un PDF. Dan
 ## Informations sur le produit {#product-information}
 
 - [Métadonnées du produit](/metadata/product.json)
-- [Confidentialité (en anglais)](/privacy.html)
+- [Confidentialité](/fr/privacy.html)

@@ -4,7 +4,7 @@ O editor é gratuito e dispensa cadastro. Os arquivos PDF e JPEG saem sem marca-
 
 ## As fotos são enviadas para um servidor? {#are-photos-uploaded}
 
-Não. O navegador processa os originais no seu aparelho. As estatísticas de uso dependem da sua região e da sua escolha. O [aviso de privacidade em inglês](/privacy.html) explica quais eventos são registrados e como desativar a medição.
+Não. O navegador processa os originais no seu aparelho. As estatísticas de uso dependem da sua região e da sua escolha. O [aviso de privacidade](/pt-br/privacy.html) explica quais eventos são registrados e como desativar a medição.
 
 ## Quais formatos são aceitos? {#which-formats-are-supported}
 

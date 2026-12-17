@@ -1,6 +1,6 @@
 {
   "name": "slides-thief-web",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build:schemas": "node scripts/build-schemas.mjs",
-    "build:assets": "npm run build:schemas && npm run sitemap -- --check",
+    "build:assets": "npm run build:schemas && npm run sitemap -- --check && npm run privacy -- --check",
     "build": "npm run build:assets && vinext build",
     "build:pages": "npm run build:assets && vite build --config vite.pages.config.ts",
     "preview:pages": "vite preview --config vite.pages.config.ts --host 127.0.0.1",
@@ -21,6 +21,7 @@
     "test:pages": "GITHUB_PAGES_BASE=/ npm run build:pages && node --test tests/static-pages.test.mjs",
     "benchmark:detection": "node scripts/evaluate-detection.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern dist-pages --ignore-pattern .next --max-warnings=0",
+    "privacy": "node --experimental-strip-types scripts/build-privacy.mjs",
     "sitemap": "node --experimental-strip-types scripts/build-sitemap.mjs"
   },
   "dependencies": {

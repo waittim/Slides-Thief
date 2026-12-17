@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-16
+
+### Added
+
+- The privacy notice is available in all nine languages, both in the About dialog and on dedicated pages. Each page has its own shareable URL, language links and search metadata. The original English URL stays at `/privacy.html`.
+- The standalone notices work without JavaScript and make no analytics or region lookup requests.
+- You can change the theme and language on guides, documentation and privacy pages. The editor remembers your choices.
+
 ### Changed
 
+- The editor now shows supported file formats below the import controls. Photography tips moved to the guides, and the home screen links directly to guides, FAQs and documentation.
+- The editor and reading pages share the slide logo, localized product name, buttons, colors and preference controls.
 - Analytics cookies are now on by default in identified regions outside the EEA, UK and Switzerland, including Singapore and Hong Kong. Unknown locations and failed lookups still use cookieless measurement. Saved refusals continue to block analytics.
 
 ## [3.2.0] - 2026-12-15
@@ -336,7 +346,8 @@ Initial public line of Slides Thief (CLI + browser-local web app). Remained at
 - Local usage shifted toward the CLI for advanced batch work; browser app became the primary interactive surface.
 - Project packaging moved to `pyproject.toml` / `src` layout.
 
-[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/waittim/Slides-Thief/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/waittim/Slides-Thief/compare/v3.1.4...v3.2.0
 [3.1.4]: https://github.com/waittim/Slides-Thief/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/waittim/Slides-Thief/compare/v3.1.2...v3.1.3

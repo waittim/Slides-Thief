@@ -1,6 +1,8 @@
+import { ReadingHeader } from "./ReadingHeader";
+import { Button, ButtonLink } from "./components/ui/Button";
 import { Marked, Renderer, type Tokens } from "marked";
 import { guideExample, guideRoutes, pageByPath, pages, readingCopy, type Page } from "./catalog";
-import { homePath, localeOptions, localUrl, publicUrl } from "./paths";
+import { homePath, localUrl, privacyPath, publicUrl } from "./paths";
 import { analyticsConsentCopy, copy } from "./i18n";
 
 // Only checked-in documents enter the renderer. Never render user input here.
@@ -30,7 +32,7 @@ class DocRenderer extends Renderer {
       const path = link.pathname.slice(1);
       const target = pageByPath.get(path) ?? pages.find((entry) => entry.markdown === path);
       const file = path === "metadata/product.json" ? "product-metadata.json" : path;
-      token.href = localUrl(target?.alternates[this.locale] ?? (path === "docs/privacy.md" ? "privacy.html" : file)) + link.hash;
+      token.href = localUrl(target?.alternates[this.locale] ?? (path === "docs/privacy.md" ? privacyPath(this.locale) : file)) + link.hash;
     }
     return super.link(token);
   }
@@ -76,27 +78,12 @@ function ReadingContent({ page }: { page: Page }) {
   const text = copy[locale];
   const labels = readingCopy[locale];
   const home = localUrl(homePath(locale));
-  const language = localeOptions.find((item) => item.value === locale)?.label;
   const navigation = [
     ["guides/", text.guides], ["docs/", text.docs], ["docs/faq/", text.faq], ["docs/cli/", "CLI"],
   ];
   return (
     <div className="readingContent">
-      <header className="siteHeader">
-        <div className="siteHeaderInner">
-          <a className="brand" href={home}><span className="brandMark" aria-hidden="true">ST</span>Slides Thief</a>
-          <details className="readingLanguages">
-            <summary aria-label={text.language + " · " + language}>{language}</summary>
-            <nav aria-label={text.language}>
-              {localeOptions.map(({ value, label }) => (
-                <a key={value} href={localUrl(alternates[value])} hrefLang={value} lang={value}
-                  aria-current={locale === value ? "page" : undefined}>{label}</a>
-              ))}
-            </nav>
-          </details>
-          <a className="backLink" href={home}>{labels.open}</a>
-        </div>
-      </header>
+      <ReadingHeader page={page} />
       <main className="readingMain">
         <nav className="readingNav" aria-label={labels.navigation}>
           {navigation.map(([path, label]) => (
@@ -117,11 +104,21 @@ function ReadingContent({ page }: { page: Page }) {
               ))}
             </ul>
           ) : <div className="readingBody" dangerouslySetInnerHTML={{ __html: bodyHtml(page) }} />}
+          {kind === "guides" && (
+            <section className="readingBody">
+              <h2>{text.tipsHeading}</h2>
+              <ul>
+                <li><strong>{text.tipCornersTitle}</strong> {text.tipCornersDesc}</li>
+                <li><strong>{text.tipOcclusionTitle}</strong> {text.tipOcclusionDesc}</li>
+                <li><strong>{text.tipContrastTitle}</strong> {text.tipContrastDesc}</li>
+              </ul>
+            </section>
+          )}
         </article>
         <footer className="readingFooter">
-          <a href={home}>{labels.start}</a>
+          <ButtonLink href={home}>{labels.start}</ButtonLink>
           {page.markdown && <a href={localUrl(page.markdown)} type="text/markdown">Markdown</a>}
-          <a href={localUrl("privacy.html")} hrefLang="en">{labels.privacy}</a>
+          <a href={localUrl(privacyPath(locale))} hrefLang={locale}>{labels.privacy}</a>
           <button type="button" hidden data-analytics-settings="" aria-controls="reading-analytics" aria-expanded="false">
             {analyticsConsentCopy[locale].title}
           </button>
@@ -142,9 +139,9 @@ export function ReadingPage({ page }: { page: Page }) {
         <summary>{analytics.title} · <span /></summary>
         <p>{readingCopy[page.locale].notice}</p>
         <div>
-          <a href={localUrl("privacy.html")} hrefLang="en" title={analytics.privacyNotice}>{readingCopy[page.locale].privacy}</a>
-          <button type="button" data-reject="">{analytics.reject}</button>
-          <button type="button" data-accept="">{analytics.accept}</button>
+          <a href={localUrl(privacyPath(page.locale))} hrefLang={page.locale} title={analytics.privacyNotice}>{readingCopy[page.locale].privacy}</a>
+          <Button size="touch" data-reject="">{analytics.reject}</Button>
+          <Button size="touch" variant="accent" data-accept="">{analytics.accept}</Button>
         </div>
       </details>
     </div>

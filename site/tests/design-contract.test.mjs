@@ -53,12 +53,14 @@ function yamlNestedValue(frontmatter, sectionName, objectName, propertyName) {
   return value;
 }
 
-const [css, design, sidecarText] = await Promise.all([
+const [ui, workspace, design, sidecarText] = await Promise.all([
+  readFile(new URL("../public/ui.css", import.meta.url), "utf8"),
   readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   readFile(new URL("../../DESIGN.md", import.meta.url), "utf8"),
   readFile(new URL("../../.impeccable/design.json", import.meta.url), "utf8"),
 ]);
 
+const css = ui + workspace;
 const frontmatter = design.match(/^---\n([\s\S]*?)\n---/)?.[1];
 assert.ok(frontmatter, "expected DESIGN.md YAML frontmatter");
 const sidecar = JSON.parse(sidecarText);

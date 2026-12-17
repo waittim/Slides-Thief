@@ -1,4 +1,5 @@
 import React from "react";
+import { Brand } from "./Brand";
 import {
   DEFAULT_PDF_BASENAME,
   PDF_BASENAME_MAX_LENGTH,
@@ -82,7 +83,6 @@ export function Header({
   runAutoWithSettings,
   setIsInfoOpen,
 }: HeaderProps) {
-  const Brand = hasSlides ? "h1" : "span";
   const validation = validatePdfBaseName(pdfBaseName);
   const hasError = !validation.isValid;
   const errorMessage = hasError ? getPdfBaseNameErrorMessage(validation.reason, text) : "";
@@ -197,17 +197,7 @@ export function Header({
 
   return (
     <header className="topbar" aria-hidden={isInfoOpen || undefined} inert={isInfoOpen ? true : undefined}>
-      <div className="brand">
-        <div className="mark" aria-label={text.brandMark} role="img">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 10.5L24 8.5V21.5L8 23.5V10.5Z" fill="var(--logo-slide, #F5F7F2)" />
-            <path d="M11 13.625L21 12.375V13.375L11 14.625Z" fill="var(--logo-lines, #64717A)" />
-            <path d="M11 16.125L19 15.125V16.125L11 17.125Z" fill="var(--logo-lines, #64717A)" />
-            <path d="M11 18.625L16 18.0V19.0L11 19.625Z" fill="var(--logo-lines, #64717A)" />
-          </svg>
-        </div>
-        <Brand className="brandText">{text.brandName}</Brand>
-      </div>
+      <Brand text={text} heading={hasSlides} />
       <div className="settings">
         {isMobile ? (
           <details

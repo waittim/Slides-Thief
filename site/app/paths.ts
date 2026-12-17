@@ -20,3 +20,4 @@ export const localUrl = (path: string) => (import.meta.env?.BASE_URL || "/") + p
 export const homeLocales = localeOptions.map(({ value }) => value);
 export const localeForPath = (path: string) => homeLocales.find((locale) => homePath(locale) === path);
 export const guidePath = (locale: LocaleValue) => homePath(locale) + "guides/";
+export const privacyPath = (locale: LocaleValue) => homePath(locale) + "privacy.html";

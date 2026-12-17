@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { formatSlideError, type LocaleCopy, type LocaleValue } from "../i18n";
+import { formatSlideError, type LocaleCopy } from "../i18n";
 import { canRestoreAutoDetection } from "../lib/slide-transitions";
 import { displayFileName } from "../lib/slide-utils";
 import type { HandlePosition, SlideItem } from "../lib/types";
@@ -9,7 +9,6 @@ import { CanvasEmptyState } from "./CanvasEmptyState";
 import { ReviewModeBanner, type ReviewModeBannerProps } from "./ReviewModeBanner";
 
 export interface CanvasQuadEditorProps {
-  setLocale?: (locale: LocaleValue) => void;
   onUpload?: () => void;
   onLoadSample?: () => void;
   stageRef: React.RefObject<HTMLDivElement | null>;
@@ -54,7 +53,6 @@ export interface CanvasQuadEditorProps {
 }
 
 export function CanvasQuadEditor({
-  setLocale,
   onUpload,
   onLoadSample,
   stageRef,
@@ -604,7 +602,6 @@ export function CanvasQuadEditor({
               </div>
             ) : slides.length === 0 ? (
               <CanvasEmptyState
-                setLocale={setLocale}
                 text={text}
                 isMobile={isMobile}
                 onUpload={onUpload}

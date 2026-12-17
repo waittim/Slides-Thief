@@ -39,7 +39,7 @@ test("other UI primitives namespace their generated classes", async () => {
 });
 
 test("Button variant and size rules allow page-purpose classes to win the cascade", async () => {
-  const css = await readAppFile("app/globals.css");
+  const css = await readAppFile("public/ui.css") + await readAppFile("app/globals.css");
   const ghostVariantIndex = css.indexOf(".uiButton--ghost {");
   const selectPurposeIndex = css.indexOf(".slideSelectButton {");
   const dangerVariantIndex = css.indexOf(".uiButton--danger {");

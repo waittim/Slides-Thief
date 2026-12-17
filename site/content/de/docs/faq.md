@@ -4,7 +4,7 @@ Der Editor ist kostenlos und ohne Anmeldung nutzbar. Er fügt PDF- und JPEG-Date
 
 ## Werden meine Fotos hochgeladen? {#are-photos-uploaded}
 
-Nein. Der Browser verarbeitet die Originale auf Ihrem Gerät. Die Nutzungsstatistik hängt von Ihrer Region und Ihrer Wahl ab. Der [englische Datenschutzhinweis](/privacy.html) erklärt, welche Ereignisse erfasst werden und wie Sie die Messung abschalten.
+Nein. Der Browser verarbeitet die Originale auf Ihrem Gerät. Die Nutzungsstatistik hängt von Ihrer Region und Ihrer Wahl ab. Der [Datenschutzhinweis](/de/privacy.html) erklärt, welche Ereignisse erfasst werden und wie Sie die Messung abschalten.
 
 ## Welche Formate werden unterstützt? {#which-formats-are-supported}
 

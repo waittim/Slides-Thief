@@ -518,7 +518,7 @@ export function SlideSidebar({
           >
             <span className="dropzoneContent">
               <strong>{slides.length > 0 ? text.addMorePhotos : isMobile ? text.uploadTitle : text.dropTitle}</strong>
-              {!isMobile && <span>{text.dropSubtitle}</span>}
+              {!isMobile && slides.length > 0 && <span>{text.dropSubtitle}</span>}
             </span>
           </button>
         {selectedBatchIds && selectedBatchIds.size > 0 ? (

@@ -4,7 +4,7 @@ El editor es gratuito y no requiere cuenta. Exporta PDF y JPEG sin marcas de agu
 
 ## ¿Se suben mis fotos? {#are-photos-uploaded}
 
-No. El navegador procesa los originales en tu dispositivo. Las estadísticas dependen de tu ubicación y tu elección. El [aviso de privacidad en inglés](/privacy.html) explica qué se mide y cómo desactivarlo.
+No. El navegador procesa los originales en tu dispositivo. Las estadísticas dependen de tu ubicación y tu elección. El [aviso de privacidad](/es/privacy.html) explica qué se mide y cómo desactivarlo.
 
 ## ¿Qué formatos se admiten? {#which-formats-are-supported}
 

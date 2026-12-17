@@ -18,3 +18,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   return <button ref={ref} className={combinedClassName} type={type} {...props}>{children}</button>;
 });
+
+export function ButtonLink({ className = "", ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return <a className={`uiButton uiButton--accent uiButton--md ${className}`.trim()} {...props} />;
+}

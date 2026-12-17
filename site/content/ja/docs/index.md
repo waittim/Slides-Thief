@@ -15,4 +15,4 @@ Slides Thief は斜めから撮影したスライドを補正し、1 つの PDF 
 ## 製品情報 {#product-information}
 
 - [製品メタデータ](/metadata/product.json)
-- [プライバシーに関する説明（英語）](/privacy.html)
+- [プライバシーに関する説明](/ja/privacy.html)

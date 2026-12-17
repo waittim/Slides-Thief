@@ -15,4 +15,4 @@ Slides Thief entzerrt fotografierte Folien und fasst die Bilder in einem PDF zus
 ## Produktinformationen {#product-information}
 
 - [Produktmetadaten](/metadata/product.json)
-- [Datenschutz (Englisch)](/privacy.html)
+- [Datenschutz](/de/privacy.html)

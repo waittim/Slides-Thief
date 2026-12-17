@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { analyticsConsentCopy, type LocaleCopy, type LocaleValue } from "../i18n";
-import { localUrl } from "../paths";
 import { PRODUCT_METADATA } from "../product-metadata";
 import { PrivacyNoticeContent } from "./PrivacyNoticeContent";
 import { Button, Icon, ModalShell, Switch } from "./ui";
@@ -184,7 +183,6 @@ export function AboutModal({
           locale={text.locale}
           openExternalLabel={openExternalLabel}
           privacyNoticeUpdatedLabel={privacyNoticeUpdatedLabel}
-          standaloneUrl={localUrl("privacy.html")}
           googlePolicyUrl="https://policies.google.com/privacy"
           supportEmail="support@slidesthief.com"
         />

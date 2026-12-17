@@ -15,4 +15,4 @@ Slides Thief 可將斜拍的投影片拉正，再合併為 PDF。網頁版在瀏
 ## 產品資訊 {#product-information}
 
 - [產品中繼資料](/metadata/product.json)
-- [隱私權說明（英文）](/privacy.html)
+- [隱私權說明](/zh-tw/privacy.html)

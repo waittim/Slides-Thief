@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { pages } from "../app/catalog.ts";
+import { pages, privacyPages } from "../app/catalog.ts";
 import { publicUrl } from "../app/paths.ts";
 
-const paths = [...pages.map((page) => page.path), "privacy.html"];
+const paths = [...pages, ...privacyPages].map((page) => page.path);
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

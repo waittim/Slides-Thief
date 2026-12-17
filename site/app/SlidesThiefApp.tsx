@@ -1248,7 +1248,6 @@ export function SlidesThiefApp({ initialLocale = "en" }: { initialLocale?: Local
   const editorView = (
     <CanvasQuadEditor
       key="editor"
-      setLocale={setLocale}
       onUpload={() => inputRef.current?.click()}
       onLoadSample={handleLoadSample}
       isReviewMode={isReviewMode}

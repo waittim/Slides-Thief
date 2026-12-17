@@ -15,4 +15,4 @@ PPT捕手能把斜拍的幻灯片拉正，再按顺序合并为 PDF。想逐页�
 ## 产品信息 {#product-information}
 
 - [产品元数据](/metadata/product.json)
-- [隐私说明（英文）](/privacy.html)
+- [隐私说明](/zh-cn/privacy.html)

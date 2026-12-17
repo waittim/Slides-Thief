@@ -4,7 +4,7 @@ L’éditeur est gratuit et accessible sans compte. Aucun filigrane n’est ajou
 
 ## Les photos sont-elles envoyées en ligne ? {#are-photos-uploaded}
 
-Non. Le navigateur traite les originaux sur votre appareil. La mesure d’audience dépend de votre région et de votre choix. L’[avis de confidentialité en anglais](/privacy.html) détaille les événements mesurés et la marche à suivre pour désactiver la mesure.
+Non. Le navigateur traite les originaux sur votre appareil. La mesure d’audience dépend de votre région et de votre choix. L’[avis de confidentialité](/fr/privacy.html) détaille les événements mesurés et la marche à suivre pour désactiver la mesure.
 
 ## Quels formats sont acceptés ? {#which-formats-are-supported}
 

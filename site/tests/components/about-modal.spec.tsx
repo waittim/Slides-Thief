@@ -87,22 +87,22 @@ test("navigates into in-app privacy notice and back to about view without naviga
 
   await privacyNoticeBtn.click();
 
-  // Verify privacy view is active inside the modal with English content
+  // Verify privacy view is active inside the modal in the selected language
   await expect(component.locator(".modalPrivacyArticle")).toBeVisible();
   await expect(component.locator(".modalTitle h3")).toHaveText("本站隐私说明");
-  await expect(component.locator(".modalPrivacyArticle")).toHaveAttribute("lang", "en");
+  await expect(component.locator(".modalPrivacyArticle")).toHaveAttribute("lang", "zh-CN");
   await expect(component.locator(".modalPrivacyArticleHeader")).toHaveAttribute("lang", "zh-CN");
   await expect(component.locator(".modalPrivacyOpenExternal")).toContainText("在新窗口打开");
   await expect(component.locator(".modalPrivacySectionTitle")).toHaveText([
-    "Who operates this site and how to contact us",
-    "Photos and PDFs",
-    "Usage analytics",
-    "Your choice and retention",
-    "Your rights",
+    "运营者与联系方式",
+    "照片和 PDF",
+    "使用统计",
+    "您的选择与数据保留期限",
+    "您的权利",
   ]);
 
   // Verify there is only one standalone escape hatch link (no duplicates)
-  const externalLinks = component.locator('a[href="/privacy.html"]');
+  const externalLinks = component.locator('a[href="/zh-cn/privacy.html"]');
   await expect(externalLinks).toHaveCount(1);
   await expect(externalLinks).toBeVisible();
   await expect(externalLinks).toHaveAttribute("target", "_blank");

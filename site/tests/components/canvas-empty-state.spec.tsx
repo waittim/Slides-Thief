@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/experimental-ct-react";
 import { CanvasEmptyStateHarness } from "./CanvasEmptyStateHarness";
 
-test("renders the 3-step workflow diagram, action buttons, and photography tips", async ({ mount }) => {
+test("renders the 3-step workflow diagram, action buttons, and import formats", async ({ mount }) => {
   const component = await mount(<CanvasEmptyStateHarness initialLocale="en" />);
 
   // Title and privacy badge
@@ -25,14 +25,9 @@ test("renders the 3-step workflow diagram, action buttons, and photography tips"
   await expect(uploadBtn).toBeVisible();
   await expect(sampleBtn).toBeVisible();
 
-  // Photography tips
-  const tips = component.getByText("Tips for taking clear photos");
-  await expect(tips).toBeVisible();
-  await expect(component.getByText("Keep all 4 corners visible")).toBeHidden();
-  await tips.click();
-  await expect(component.getByText("Keep all 4 corners visible")).toBeVisible();
-  await expect(component.getByText("Avoid glare and obstructions")).toBeVisible();
-  await expect(component.getByText("Make the edges stand out")).toBeVisible();
+  await expect(uploadBtn).toHaveAccessibleDescription("JPG, PNG, WebP, HEIC/HEIF");
+  await expect(component.locator(".helpLinks a")).toHaveCount(3);
+  await expect(component.locator("details")).toHaveCount(0);
 });
 
 test("clicking upload and try sample image buttons dispatches actions", async ({ mount }) => {
@@ -69,7 +64,7 @@ test("renders localized copy correctly in Simplified Chinese", async ({ mount })
   await expect(component.getByText("2. 校正四角")).toBeVisible();
   await expect(component.getByText("3. 生成 PDF")).toBeVisible();
   await expect(component.getByRole("button", { name: "尝试示例图片" })).toBeVisible();
-  await expect(component.getByText("怎样拍更容易校正")).toBeVisible();
+  await expect(component.getByText("支持 JPG、PNG、WebP、HEIC/HEIF")).toBeVisible();
 });
 
 test("renders localized copy correctly in Japanese", async ({ mount }) => {
@@ -81,7 +76,7 @@ test("renders localized copy correctly in Japanese", async ({ mount }) => {
   await expect(component.getByText("2. 四隅を合わせる")).toBeVisible();
   await expect(component.getByText("3. PDF にまとめる")).toBeVisible();
   await expect(component.getByRole("button", { name: "サンプル画像を試す" })).toBeVisible();
-  await expect(component.getByText("きれいに補正するための撮影のコツ")).toBeVisible();
+  await expect(component.getByText("JPG、PNG、WebP、HEIC/HEIF に対応")).toBeVisible();
 });
 
 test("hides 3-step workflow on mobile to save screen space", async ({ mount, page }) => {
@@ -94,7 +89,7 @@ test("hides 3-step workflow on mobile to save screen space", async ({ mount, pag
   await expect(component.locator(".emptyWorkflow")).toBeHidden();
 });
 
-test("provides comfortable title-to-button spacing and vertically centered photography tips on mobile", async ({ mount, page }) => {
+test("shows import formats directly below the upload button on mobile", async ({ mount, page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const component = await mount(<CanvasEmptyStateHarness initialLocale="zh-CN" isMobile={true} />);
 
@@ -110,16 +105,8 @@ test("provides comfortable title-to-button spacing and vertically centered photo
     expect(spacing).toBeLessThanOrEqual(22);
   }
 
-  const card = component.locator(".emptyTipsCard");
-  const summary = component.locator(".emptyTipsTitleRow");
-  const cardBox = await card.boundingBox();
-  const summaryBox = await summary.boundingBox();
-  expect(cardBox).not.toBeNull();
-  expect(summaryBox).not.toBeNull();
-  if (cardBox && summaryBox) {
-    const topSpace = summaryBox.y - cardBox.y;
-    const bottomSpace = (cardBox.y + cardBox.height) - (summaryBox.y + summaryBox.height);
-    expect(Math.abs(topSpace - bottomSpace)).toBeLessThanOrEqual(1);
-  }
+  const formats = await component.locator(".emptyFormats").boundingBox();
+  const sample = await component.locator(".emptySampleBtn").boundingBox();
+  expect(formats!.y).toBeGreaterThanOrEqual(uploadBox!.y + uploadBox!.height);
+  expect(formats!.y + formats!.height).toBeLessThanOrEqual(sample!.y);
 });
-

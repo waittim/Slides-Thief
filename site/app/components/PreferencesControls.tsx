@@ -1,7 +1,8 @@
 import React from "react";
-import { localeOptions, type LocaleCopy, type LocaleValue } from "../i18n";
+import type { LocaleCopy, LocaleValue } from "../i18n";
 import type { ThemeValue } from "../lib/types";
-import { Button, Icon, Select } from "./ui";
+import { Button, Icon } from "./ui";
+import { PreferenceFields } from "./PreferenceFields";
 
 export interface PreferencesControlsProps {
   disabled?: boolean;
@@ -43,24 +44,10 @@ export function PreferencesControls({
         <Icon name="info.circle" size={18} />
         <span className="infoButtonLabel">{text.infoTitle}</span>
       </Button>
-      <label className={`themeSetting${isMenu ? " settingsMenuTheme" : ""}`}>
-        <span>{text.theme}</span>
-        <Select disabled={disabled} value={theme} onChange={(event) => setTheme(event.target.value as ThemeValue)}>
-          <option value="auto">{text.auto}</option>
-          <option value="light">{text.light}</option>
-          <option value="dark">{text.dark}</option>
-        </Select>
-      </label>
-      <label className={`languageSetting${isMenu ? " settingsMenuLanguage" : ""}`}>
-        <span>{text.language}</span>
-        <Select disabled={disabled} value={locale} onChange={(event) => setLocale(event.target.value as LocaleValue)}>
-          {localeOptions.map((option) => (
-            <option key={option.value} value={option.value} lang={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      </label>
+      <PreferenceFields text={text} isMenu={isMenu} disabled={disabled}
+        themeProps={{ value: theme, onChange: (event) => setTheme(event.target.value as ThemeValue) }}
+        languageProps={{ value: locale, onChange: (event) => setLocale(event.target.value as LocaleValue) }}
+      />
     </>
   );
 }

@@ -36,7 +36,7 @@ test("long translations fit the editor toolbar and settings on narrow screens", 
   }
 });
 
-test("mobile guidance opens with the keyboard and leads to localized guides", async ({ page }) => {
+test("mobile home links directly to localized guides with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/v1", (route) => route.abort());
   await page.goto("/zh-cn/");
@@ -45,20 +45,15 @@ test("mobile guidance opens with the keyboard and leads to localized guides", as
   await page.locator(".settingsMenuToggle").click();
   await page.locator(".settingsMenuLanguage select").click({ trial: true });
   await page.locator(".settingsMenuToggle").click();
-  await page.locator(".productInfo summary").click();
-  await expect(page.locator(".productInstructions")).toBeVisible();
-  await page.locator(".productInfo summary").press("Enter");
-  await expect(page.locator(".productInstructions")).toBeHidden();
-  await page.locator(".productInfo summary").press("Enter");
-  await expect(page.locator(".productInstructions ol li")).toHaveCount(3);
-  await expect(page.locator(".productInstructions")).toBeVisible();
-  await page.getByRole("link", { name: "使用教程" }).click();
+  await expect(page.locator(".emptyUploadBtn")).toHaveAccessibleDescription("支持 JPG、PNG、WebP、HEIC/HEIF");
+  await expect(page.locator(".canvasEmptyState a")).toHaveText(["使用教程", "常见问题", "文档"]);
+  await page.getByRole("link", { name: "使用教程" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "怎样拍更容易校正" })).toBeVisible();
   await expect(page).toHaveURL(/\/zh-cn\/guides\/$/);
   await page.getByRole("link", { name: /HEIC/ }).click();
   await expect(page.locator("h1")).toContainText("iPhone");
   await expect(page.getByRole("link", { name: "打开示例 PDF" })).toHaveAttribute("href", "/examples/moon.pdf");
-  await page.locator(".readingLanguages summary").press("Enter");
-  await page.getByRole("link", { name: "English" }).click();
+  await page.getByRole("combobox", { name: "语言" }).selectOption("en");
   await expect(page).toHaveURL(/\/heic-to-pdf\/$/);
   await expect(page.locator("h1")).toContainText("Convert iPhone");
   await expect(page.getByRole("link", { name: "Open sample PDF" })).toHaveAttribute("href", "/examples/moon.pdf");
@@ -73,7 +68,7 @@ test("prerendered navigation works before editor controls become interactive", a
     await expect(page.locator(".prefsBar .themeSetting select")).toBeDisabled();
     await expect(page.locator("#pdf-base-name-input")).toBeDisabled();
     await expect(page.locator(".emptyUploadBtn")).toBeDisabled();
-    await page.locator(".productInfo summary").click();
+    await expect(page.getByRole("link", { name: "Site privacy notice" })).toHaveAttribute("href", "/privacy.html");
     await page.getByRole("link", { name: "简体中文" }).click();
     await expect(page).toHaveURL(/\/zh-cn\/$/);
     await page.getByRole("link", { name: "使用教程" }).click();
@@ -136,6 +131,86 @@ test("localized reading pages keep the current topic and work without scripts on
     await page.locator('a[href$="#manual-corner-input"]').click();
     await expect(page).toHaveURL(/\/de\/docs\/output-schema\/#manual-corner-input$/);
     await expect(page.locator("#manual-corner-input")).toBeInViewport();
+  } finally {
+    await page.close();
+  }
+});
+
+test("shared controls preserve the theme, original article, and saved editor settings", async ({ page }) => {
+  const key = "slides_thief_user_preferences";
+  await page.goto("/zh-cn/");
+  await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
+  const logo = await page.locator(".brand .mark svg").innerHTML();
+  await page.locator("#pdf-base-name-input").fill("lecture");
+  await page.locator(".prefsBar .themeSetting select").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const darkAccent = "rgb(50, 200, 186)";
+  await expect(page.locator(".emptyUploadBtn")).toHaveCSS("background-color", darkAccent);
+  await page.getByRole("link", { name: "常见问题" }).click();
+  await expect(page.locator(".brandText")).toHaveText("Slides Thief · PPT捕手");
+  expect(await page.locator(".brand .mark svg").innerHTML()).toEqual(logo);
+  await expect(page.locator(".backLink")).toHaveCSS("background-color", darkAccent);
+  await expect(page.locator(".themeSetting select")).toHaveValue("dark");
+  await page.locator(".languageSetting select").selectOption("fr");
+  await expect(page).toHaveURL(/\/fr\/docs\/faq\/$/);
+  await expect(page.locator(".themeSetting select")).toHaveValue("dark");
+  await page.locator(".themeSetting select").selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.locator('.readingFooter a[href="/fr/privacy.html"]').click();
+  await expect(page.locator("h1")).toHaveText("Avis de confidentialité");
+  await expect(page.locator(".themeSetting select")).toHaveValue("light");
+  await page.locator(".themeSetting select").selectOption("dark");
+  await page.locator(".backLink").click();
+  await expect(page.locator(".app")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await expect(page.locator(".prefsBar .themeSetting select")).toHaveValue("dark");
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!).pdfBaseName, key)).toBe("lecture");
+});
+
+test("all privacy translations switch in place without analytics or region requests", async ({ page, baseURL }) => {
+  const requests: string[] = [];
+  const origin = new URL(baseURL!).origin;
+  const assets = new Set(["/ui.css", "/reading.css", "/reading-preferences.js", "/favicon.svg"]);
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    const notice = request.isNavigationRequest() && url.pathname.endsWith("/privacy.html");
+    if (url.origin !== origin || url.search || !(notice || assets.has(url.pathname))) {
+      requests.push(request.url());
+    }
+  });
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/privacy.html");
+  await expect(page.locator("h1")).toHaveText("Privacy notice");
+  const languages = page.locator(".languageSetting select");
+  const locales = await languages.locator("option").evaluateAll(options => options.map(option => option.getAttribute("value")!));
+  expect(locales).toHaveLength(9);
+  for (const locale of [...locales.filter(lang => lang !== "en"), "en"]) {
+    const path = (locale === "en" ? "/" : "/" + locale.toLowerCase() + "/") + "privacy.html";
+    await languages.selectOption(locale);
+    await expect(page).toHaveURL(new URL(path, baseURL!).href);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(languages).toHaveValue(locale);
+    await expect(page.locator(".privacyCard h2")).toHaveCount(5);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://slidesthief.com" + path);
+    await expect(page.locator(".backLink")).toHaveJSProperty("href", new URL(".", page.url()).href);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(await page.evaluate(() => "dataLayer" in window)).toBe(false);
+  }
+  expect(requests).toEqual([]);
+});
+
+test("privacy text and language navigation work with scripts disabled", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 640 } });
+  try {
+    await page.goto("/zh-cn/docs/faq/");
+    await page.locator('.readingBody a[href="/zh-cn/privacy.html"]').click();
+    await expect(page.locator("h1")).toHaveText("隐私说明");
+    await expect(page.locator(".privacyCard")).toContainText("照片和 PDF");
+    await page.locator(".readingLanguages summary").click();
+    await page.getByRole("link", { name: "日本語" }).click();
+    await expect(page).toHaveURL(/\/ja\/privacy\.html$/);
+    await expect(page.locator("h1")).toHaveText("プライバシーに関する説明");
+    await expect(page.locator(".privacyCard")).toContainText("利用者の権利");
   } finally {
     await page.close();
   }

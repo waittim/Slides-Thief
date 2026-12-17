@@ -15,4 +15,4 @@ Slides Thief endereza fotos de diapositivas y las reúne en un PDF. En el navega
 ## Información del producto {#product-information}
 
 - [Metadatos del producto](/metadata/product.json)
-- [Privacidad (en inglés)](/privacy.html)
+- [Privacidad](/es/privacy.html)
