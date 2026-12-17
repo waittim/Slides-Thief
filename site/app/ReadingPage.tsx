@@ -1,4 +1,7 @@
 import { ReadingHeader } from "./ReadingHeader";
+import { CorrectionDiagram, WorkflowIcon } from "./components/DocsIllustrations";
+import { GuideIllustration } from "./components/GuideIllustration";
+import { Icon } from "./components/ui/Icon";
 import { Button, ButtonLink } from "./components/ui/Button";
 import { Marked, Renderer, type Tokens } from "marked";
 import { guideExample, guideRoutes, pageByPath, pages, readingCopy, type Page } from "./catalog";
@@ -40,13 +43,29 @@ class DocRenderer extends Renderer {
   html() { return ""; }
 }
 
-function bodyHtml(page: Page) {
-  const markdown = new Marked().setOptions({ renderer: new DocRenderer(page.locale) });
+function bodySource(page: Page) {
   const name = page.alternates.en === "docs/" ? page.path + "index" : page.path.slice(0, -1);
   const source = page.markdown ? docs["../../" + page.markdown] : articles["../content/" + name + ".md"];
   if (!source) throw new Error("Missing content for " + page.path);
-  const body = source.replace(/^# [^\n]+\n/, "").replace(/<!-- .*? -->\n/g, "");
-  return markdown.parse(body, { async: false });
+  return source.replace(/^# [^\n]+\n/, "").replace(/<!-- .*? -->\n/g, "");
+}
+
+function renderMarkdown(page: Page, source = bodySource(page)) {
+  const markdown = new Marked().setOptions({ renderer: new DocRenderer(page.locale) });
+  return { __html: markdown.parse(source, { async: false }) };
+}
+
+function docsIndex(page: Page) {
+  // Keep the published Markdown as the source of localized headings, anchors and links.
+  const sections = bodySource(page).split(/^(?=## )/m);
+  if (sections.length !== 4) return null; // Use the regular article layout for a different structure.
+  const [intro, browser, python, product] = sections;
+  return {
+    intro: renderMarkdown(page, intro),
+    browser: renderMarkdown(page, browser),
+    python: renderMarkdown(page, python),
+    product: renderMarkdown(page, product),
+  };
 }
 
 function Example({ page }: { page: Page }) {
@@ -61,6 +80,7 @@ function Example({ page }: { page: Page }) {
           <a href={localUrl(path)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={localUrl(path)} width={width} height={height} alt={alt} />
+            {page.kind === "guides" && i === 0 && <Icon name="arrow.right" size={20} />}
           </a>
           <span>{i === 0 ? labels.before : labels.after}</span>
         </div>
@@ -73,16 +93,55 @@ function Example({ page }: { page: Page }) {
   );
 }
 
+function GuideIndex({ page }: { page: Page }) {
+  const { locale, heading, description } = page;
+  const text = copy[locale];
+  const labels = readingCopy[locale];
+  return (
+    <>
+      <header className="guideIntro">
+        <div>
+          <h1>{heading}</h1>
+          <p className="readingLead">{description}</p>
+        </div>
+        <Example page={page} />
+      </header>
+      <ul className="guideIndex">
+        {guideRoutes.map((route) => {
+          const [title, summary] = labels.guideCards?.[route] ?? labels.pages[route];
+          return (
+            <li key={route}>
+              <h2><a href={localUrl(homePath(locale) + route)}>{title}</a></h2>
+              <p>{summary}</p>
+              <GuideIllustration route={route} />
+              <Icon name="arrow.right" size={18} />
+            </li>
+          );
+        })}
+      </ul>
+      <section className="guideTips">
+        <h2>{text.tipsHeading}</h2>
+        <ul>
+          <li><strong>{text.tipCornersTitle}</strong> {text.tipCornersDesc}</li>
+          <li><strong>{text.tipOcclusionTitle}</strong> {text.tipOcclusionDesc}</li>
+          <li><strong>{text.tipContrastTitle}</strong> {text.tipContrastDesc}</li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
 function ReadingContent({ page }: { page: Page }) {
   const { locale, heading, kind, alternates } = page;
   const text = copy[locale];
   const labels = readingCopy[locale];
   const home = localUrl(homePath(locale));
+  const index = alternates.en === "docs/" ? docsIndex(page) : null;
   const navigation = [
     ["guides/", text.guides], ["docs/", text.docs], ["docs/faq/", text.faq], ["docs/cli/", "CLI"],
   ];
   return (
-    <div className="readingContent">
+    <div className="readingContent" data-reading-index={index ? "docs" : kind === "guides" ? "guides" : undefined}>
       <ReadingHeader page={page} />
       <main className="readingMain">
         <nav className="readingNav" aria-label={labels.navigation}>
@@ -91,34 +150,36 @@ function ReadingContent({ page }: { page: Page }) {
           ))}
         </nav>
         <article>
-          <h1>{heading}</h1>
-          {kind !== "doc" && <p className="readingLead">{page.description}</p>}
-          {kind !== "doc" && <Example page={page} />}
-          {kind === "guides" ? (
-            <ul className="guideIndex">
-              {guideRoutes.map((route) => pageByPath.get(homePath(locale) + route)!).map((entry) => (
-                <li key={entry.path}>
-                  <h2><a href={localUrl(entry.path)}>{entry.heading}</a></h2>
-                  <p>{entry.description}</p>
-                </li>
-              ))}
-            </ul>
-          ) : <div className="readingBody" dangerouslySetInnerHTML={{ __html: bodyHtml(page) }} />}
-          {kind === "guides" && (
-            <section className="readingBody">
-              <h2>{text.tipsHeading}</h2>
-              <ul>
-                <li><strong>{text.tipCornersTitle}</strong> {text.tipCornersDesc}</li>
-                <li><strong>{text.tipOcclusionTitle}</strong> {text.tipOcclusionDesc}</li>
-                <li><strong>{text.tipContrastTitle}</strong> {text.tipContrastDesc}</li>
-              </ul>
-            </section>
+          {index ? (
+            <>
+              <header className="docsIntro">
+                <h1>{heading}</h1>
+                <div className="readingBody" dangerouslySetInnerHTML={index.intro} />
+                <CorrectionDiagram />
+              </header>
+              <div className="docsWorkflows">
+                {(["browser", "python"] as const).map((workflow) => (
+                  <section key={workflow}>
+                    <WorkflowIcon workflow={workflow} />
+                    <div dangerouslySetInnerHTML={index[workflow]} />
+                  </section>
+                ))}
+              </div>
+            </>
+          ) : kind === "guides" ? <GuideIndex page={page} /> : (
+            <>
+              <h1>{heading}</h1>
+              {kind === "guide" && <p className="readingLead">{page.description}</p>}
+              {kind === "guide" && <Example page={page} />}
+              <div className="readingBody" dangerouslySetInnerHTML={renderMarkdown(page)} />
+            </>
           )}
         </article>
         <footer className="readingFooter">
-          <ButtonLink href={home}>{labels.start}</ButtonLink>
+          {index ? <div className="docsProduct" dangerouslySetInnerHTML={index.product} />
+            : <ButtonLink href={home}>{labels.start}</ButtonLink>}
           {page.markdown && <a href={localUrl(page.markdown)} type="text/markdown">Markdown</a>}
-          <a href={localUrl(privacyPath(locale))} hrefLang={locale}>{labels.privacy}</a>
+          {!index && <a href={localUrl(privacyPath(locale))} hrefLang={locale}>{labels.privacy}</a>}
           <button type="button" hidden data-analytics-settings="" aria-controls="reading-analytics" aria-expanded="false">
             {analyticsConsentCopy[locale].title}
           </button>

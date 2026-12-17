@@ -22,7 +22,7 @@ export type Page = {
   heading: string;
 };
 
-type GuideRoute = Exclude<keyof typeof en.pages, "guides/" | `docs/${string}`>;
+export type GuideRoute = Exclude<keyof typeof en.pages, "guides/" | `docs/${string}`>;
 type ImageSpec = readonly [file: string, width: number, height: number];
 type ExampleSpec = { before: ImageSpec; after: ImageSpec; pdf?: string };
 
@@ -39,11 +39,13 @@ export const guideRoutes = Object.keys(examples) as GuideRoute[];
 const sample: ExampleSpec = { before: ["angled", 960, 640], after: ["corrected", 960, 540] };
 
 type ReadingCopy = {
-  [K in keyof typeof en]: K extends "pages"
+  [K in Exclude<keyof typeof en, "guideCards">]: K extends "pages"
     ? Record<keyof typeof en.pages, readonly [string, string]>
     : K extends "examples"
       ? Record<GuideRoute, readonly [beforeAlt: string, afterAlt: string, caption: string]>
       : string;
+} & {
+  guideCards?: Partial<Record<GuideRoute, readonly [title: string, summary: string]>>;
 };
 
 export const readingCopy: Record<LocaleValue, ReadingCopy> = {

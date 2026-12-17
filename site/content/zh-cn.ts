@@ -42,6 +42,14 @@ export default {
       "对照阴影里的小字 12 和 13。若细线消失，请保留彩色版。原图由 AI 生成，校正由 PPT捕手在浏览器内完成。",
     ],
   },
+  guideCards: {
+    "slide-photos-to-pdf/": ["课堂 PPT 照片合并为 PDF", "拉正课件照片，调整页序，再按平板阅读或纸张打印的需要选择页面尺寸。"],
+    "perspective-correction/": ["用四个角校正透视", "用放大镜对齐四角。如果有一个角没拍到，可以沿着两条边找到它。"],
+    "batch-slide-correction/": ["批量校正同一机位的照片", "给整组照片套用相同的角点，找出拍摄角度变化的几张，单独调整。"],
+    "heic-to-pdf/": ["iPhone HEIC 照片转 PDF", "在本机导入 HEIC 照片，校正后检查 PDF 有没有裁掉边缘或拉伸图形。"],
+    "whiteboard-to-pdf/": ["白板笔记转 PDF", "拍摄时避开反光，按白板比例校正画面，让浅色笔迹和图表清晰可读。"],
+    "document-scanner/": ["用手机扫描纸质文档", "拉正纸张，减轻阴影，保留彩色标记，按 A4 或 Letter 尺寸导出 PDF。"],
+  },
   pages: {
     "guides/": [
       "照片校正与 PDF 导出教程",

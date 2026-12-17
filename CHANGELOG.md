@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-17
+
+### Changed
+
+- The [guides](https://slidesthief.com/guides/) now show six illustrated links alongside a before-and-after example and photography tips. The Simplified Chinese guide directory uses shorter titles and summaries.
+- The [documentation](https://slidesthief.com/docs/) separates browser editing from Python batch processing and illustrates how perspective correction works. Both directories adapt to small screens and dark mode in all nine languages.
+
+### Fixed
+
+- The mobile editor keeps its toolbar at a consistent height while loading, so the page no longer jumps when the controls become interactive.
+
 ## [3.3.0] - 2026-12-16
 
 ### Added
@@ -346,7 +357,8 @@ Initial public line of Slides Thief (CLI + browser-local web app). Remained at
 - Local usage shifted toward the CLI for advanced batch work; browser app became the primary interactive surface.
 - Project packaging moved to `pyproject.toml` / `src` layout.
 
-[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.3.1...HEAD
+[3.3.1]: https://github.com/waittim/Slides-Thief/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/waittim/Slides-Thief/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/waittim/Slides-Thief/compare/v3.1.4...v3.2.0
 [3.1.4]: https://github.com/waittim/Slides-Thief/compare/v3.1.3...v3.1.4

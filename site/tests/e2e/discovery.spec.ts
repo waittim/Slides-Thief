@@ -81,7 +81,7 @@ test("prerendered navigation works before editor controls become interactive", a
 test("guide comparisons keep their proportions without scripts on narrow screens", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 640 } });
   try {
-    for (const path of ["/de/batch-slide-correction/", "/ja/document-scanner/", "/zh-cn/slide-photos-to-pdf/"]) {
+    for (const path of ["/de/batch-slide-correction/", "/ja/document-scanner/", "/zh-cn/slide-photos-to-pdf/", "/zh-cn/guides/"]) {
       await page.goto(path);
       const images = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>(".comparison img"), (img) => ({
         width: img.naturalWidth, height: img.naturalHeight, displayed: img.clientHeight,
@@ -92,6 +92,33 @@ test("guide comparisons keep their proportions without scripts on narrow screens
       expect(Math.abs(images[0].displayed - images[1].displayed)).toBeLessThanOrEqual(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     }
+    const cards = page.locator(".guideIndex li");
+    await expect(cards).toHaveCount(6);
+    expect(await page.locator(".readingContent").evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    await cards.first().click({ position: { x: 10, y: 10 } });
+    await expect(page).toHaveURL(/\/zh-cn\/slide-photos-to-pdf\/$/);
+  } finally {
+    await page.close();
+  }
+});
+
+test("the docs index keeps both workflows and their links usable without scripts", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    await page.goto("/zh-cn/docs/");
+    const browserGroup = page.locator("section:has(#edit-photos-in-the-browser)");
+    const pythonGroup = page.locator("section:has(#process-a-folder-with-python)");
+    await expect(browserGroup.getByRole("link")).toHaveCount(3);
+    await expect(pythonGroup.getByRole("link")).toHaveCount(3);
+    expect((await browserGroup.boundingBox())!.y).toBe((await pythonGroup.boundingBox())!.y);
+    await page.setViewportSize({ width: 320, height: 640 });
+    const first = (await browserGroup.boundingBox())!;
+    expect((await pythonGroup.boundingBox())!.y).toBeGreaterThanOrEqual(first.y + first.height);
+    expect(await page.locator(".readingContent").evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    await expect(page.locator("footer #product-information")).toBeVisible();
+    await expect(page.getByRole("link", { name: "隐私说明" })).toHaveAttribute("href", "/zh-cn/privacy.html");
+    await pythonGroup.getByRole("link", { name: "批处理示例" }).click();
+    await expect(page).toHaveURL(/\/zh-cn\/docs\/examples\/$/);
   } finally {
     await page.close();
   }
