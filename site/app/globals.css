@@ -3264,9 +3264,7 @@ canvas {
 
 /* Modal card with scale-in animation */
 .modalCard {
-  background: light-dark(rgba(255, 255, 255, 0.9), rgba(28, 33, 38, 0.85));
-  backdrop-filter: blur(36px) saturate(190%);
-  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  background: var(--panel);
   border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
   border-radius: var(--component-modal-radius);
   width: 90%;
@@ -3771,6 +3769,9 @@ canvas {
 
 /* Confirmation Modal styles */
 .confirmModalCard {
+  background: light-dark(rgba(255, 255, 255, 0.9), rgba(28, 33, 38, 0.85));
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
   max-width: 420px;
 }
 
