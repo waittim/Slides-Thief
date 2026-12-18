@@ -2,7 +2,7 @@
 # Edit metadata/product.json and regenerate.
 
 PRODUCT_METADATA = {'name': 'Slides Thief',
- 'version': '3.3.2',
+ 'version': '3.3.3',
  'title': 'Slide Photos to PDF – Free Perspective Correction | Slides Thief',
  'description': 'Straighten angled photos of slides and documents, adjust the four corners and combine them into a '
                 'PDF. Works in your browser with JPG, PNG, WebP and HEIC. No uploads.',

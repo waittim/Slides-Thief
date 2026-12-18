@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.3] - 2026-12-17
+
+### Fixed
+
+- Removed the faint rectangular shadow outside imported photos. You can still drag corners beyond the photo edges.
+
 ## [3.3.2] - 2026-12-17
 
 ### Fixed
@@ -363,7 +369,8 @@ Initial public line of Slides Thief (CLI + browser-local web app). Remained at
 - Local usage shifted toward the CLI for advanced batch work; browser app became the primary interactive surface.
 - Project packaging moved to `pyproject.toml` / `src` layout.
 
-[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.3.2...HEAD
+[Unreleased]: https://github.com/waittim/Slides-Thief/compare/v3.3.3...HEAD
+[3.3.3]: https://github.com/waittim/Slides-Thief/compare/v3.3.2...v3.3.3
 [3.3.2]: https://github.com/waittim/Slides-Thief/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/waittim/Slides-Thief/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/waittim/Slides-Thief/compare/v3.2.0...v3.3.0

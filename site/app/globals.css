@@ -2077,7 +2077,6 @@ canvas {
   display: block;
   max-width: none;
   background: transparent;
-  box-shadow: var(--shadow);
   cursor: default;
   touch-action: pan-x pan-y;
 }

@@ -91,6 +91,7 @@ test("imports, auto-detects, edits, undoes/redoes, and exports a PDF", async ({ 
 
   await page.locator('input[type="file"]').setInputFiles(fixture);
   await expect(page.locator("button.slideSelectButton").filter({ hasText: "light-slide-dark-wall.png" })).toBeVisible();
+  await expect(page.locator(".canvasWrap > canvas")).toHaveCSS("box-shadow", "none");
 
   await page.getByRole("button", { name: "Auto straighten" }).click();
   const firstCorner = page.getByRole("button", { name: /Corner 1:/ });
